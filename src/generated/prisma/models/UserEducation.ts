@@ -27,6 +27,7 @@ export type AggregateUserEducation = {
 export type UserEducationMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   degree: string | null
   fieldOfStudy: string | null
   institution: string | null
@@ -39,6 +40,7 @@ export type UserEducationMinAggregateOutputType = {
 export type UserEducationMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   degree: string | null
   fieldOfStudy: string | null
   institution: string | null
@@ -51,6 +53,7 @@ export type UserEducationMaxAggregateOutputType = {
 export type UserEducationCountAggregateOutputType = {
   id: number
   userId: number
+  cvId: number
   degree: number
   fieldOfStudy: number
   institution: number
@@ -65,6 +68,7 @@ export type UserEducationCountAggregateOutputType = {
 export type UserEducationMinAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   degree?: true
   fieldOfStudy?: true
   institution?: true
@@ -77,6 +81,7 @@ export type UserEducationMinAggregateInputType = {
 export type UserEducationMaxAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   degree?: true
   fieldOfStudy?: true
   institution?: true
@@ -89,6 +94,7 @@ export type UserEducationMaxAggregateInputType = {
 export type UserEducationCountAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   degree?: true
   fieldOfStudy?: true
   institution?: true
@@ -174,6 +180,7 @@ export type UserEducationGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type UserEducationGroupByOutputType = {
   id: string
   userId: string
+  cvId: string | null
   degree: string
   fieldOfStudy: string
   institution: string
@@ -207,6 +214,7 @@ export type UserEducationWhereInput = {
   NOT?: Prisma.UserEducationWhereInput | Prisma.UserEducationWhereInput[]
   id?: Prisma.StringFilter<"UserEducation"> | string
   userId?: Prisma.StringFilter<"UserEducation"> | string
+  cvId?: Prisma.StringNullableFilter<"UserEducation"> | string | null
   degree?: Prisma.StringFilter<"UserEducation"> | string
   fieldOfStudy?: Prisma.StringFilter<"UserEducation"> | string
   institution?: Prisma.StringFilter<"UserEducation"> | string
@@ -215,11 +223,13 @@ export type UserEducationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"UserEducation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserEducation"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
 }
 
 export type UserEducationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   degree?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   institution?: Prisma.SortOrder
@@ -228,14 +238,17 @@ export type UserEducationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  cv?: Prisma.UserCVOrderByWithRelationInput
 }
 
 export type UserEducationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_degree_fieldOfStudy_institution_gradDate?: Prisma.UserEducationUserIdDegreeFieldOfStudyInstitutionGradDateCompoundUniqueInput
   AND?: Prisma.UserEducationWhereInput | Prisma.UserEducationWhereInput[]
   OR?: Prisma.UserEducationWhereInput[]
   NOT?: Prisma.UserEducationWhereInput | Prisma.UserEducationWhereInput[]
   userId?: Prisma.StringFilter<"UserEducation"> | string
+  cvId?: Prisma.StringNullableFilter<"UserEducation"> | string | null
   degree?: Prisma.StringFilter<"UserEducation"> | string
   fieldOfStudy?: Prisma.StringFilter<"UserEducation"> | string
   institution?: Prisma.StringFilter<"UserEducation"> | string
@@ -244,11 +257,13 @@ export type UserEducationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"UserEducation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserEducation"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
+}, "id" | "userId_degree_fieldOfStudy_institution_gradDate">
 
 export type UserEducationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   degree?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   institution?: Prisma.SortOrder
@@ -267,6 +282,7 @@ export type UserEducationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserEducationScalarWhereWithAggregatesInput | Prisma.UserEducationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"UserEducation"> | string
   userId?: Prisma.StringWithAggregatesFilter<"UserEducation"> | string
+  cvId?: Prisma.StringNullableWithAggregatesFilter<"UserEducation"> | string | null
   degree?: Prisma.StringWithAggregatesFilter<"UserEducation"> | string
   fieldOfStudy?: Prisma.StringWithAggregatesFilter<"UserEducation"> | string
   institution?: Prisma.StringWithAggregatesFilter<"UserEducation"> | string
@@ -286,11 +302,13 @@ export type UserEducationCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutEducationsInput
+  cv?: Prisma.UserCVCreateNestedOneWithoutEducationsInput
 }
 
 export type UserEducationUncheckedCreateInput = {
   id?: string
   userId: string
+  cvId?: string | null
   degree: string
   fieldOfStudy: string
   institution: string
@@ -310,11 +328,13 @@ export type UserEducationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutEducationsNestedInput
+  cv?: Prisma.UserCVUpdateOneWithoutEducationsNestedInput
 }
 
 export type UserEducationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   degree?: Prisma.StringFieldUpdateOperationsInput | string
   fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
   institution?: Prisma.StringFieldUpdateOperationsInput | string
@@ -327,6 +347,7 @@ export type UserEducationUncheckedUpdateInput = {
 export type UserEducationCreateManyInput = {
   id?: string
   userId: string
+  cvId?: string | null
   degree: string
   fieldOfStudy: string
   institution: string
@@ -350,6 +371,7 @@ export type UserEducationUpdateManyMutationInput = {
 export type UserEducationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   degree?: Prisma.StringFieldUpdateOperationsInput | string
   fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
   institution?: Prisma.StringFieldUpdateOperationsInput | string
@@ -369,9 +391,18 @@ export type UserEducationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserEducationUserIdDegreeFieldOfStudyInstitutionGradDateCompoundUniqueInput = {
+  userId: string
+  degree: string
+  fieldOfStudy: string
+  institution: string
+  gradDate: Date | string
+}
+
 export type UserEducationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   degree?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   institution?: Prisma.SortOrder
@@ -384,6 +415,7 @@ export type UserEducationCountOrderByAggregateInput = {
 export type UserEducationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   degree?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   institution?: Prisma.SortOrder
@@ -396,6 +428,7 @@ export type UserEducationMaxOrderByAggregateInput = {
 export type UserEducationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   degree?: Prisma.SortOrder
   fieldOfStudy?: Prisma.SortOrder
   institution?: Prisma.SortOrder
@@ -447,6 +480,48 @@ export type UserEducationUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserEducationScalarWhereInput | Prisma.UserEducationScalarWhereInput[]
 }
 
+export type UserEducationCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserEducationCreateWithoutCvInput, Prisma.UserEducationUncheckedCreateWithoutCvInput> | Prisma.UserEducationCreateWithoutCvInput[] | Prisma.UserEducationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserEducationCreateOrConnectWithoutCvInput | Prisma.UserEducationCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserEducationCreateManyCvInputEnvelope
+  connect?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+}
+
+export type UserEducationUncheckedCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserEducationCreateWithoutCvInput, Prisma.UserEducationUncheckedCreateWithoutCvInput> | Prisma.UserEducationCreateWithoutCvInput[] | Prisma.UserEducationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserEducationCreateOrConnectWithoutCvInput | Prisma.UserEducationCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserEducationCreateManyCvInputEnvelope
+  connect?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+}
+
+export type UserEducationUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserEducationCreateWithoutCvInput, Prisma.UserEducationUncheckedCreateWithoutCvInput> | Prisma.UserEducationCreateWithoutCvInput[] | Prisma.UserEducationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserEducationCreateOrConnectWithoutCvInput | Prisma.UserEducationCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserEducationUpsertWithWhereUniqueWithoutCvInput | Prisma.UserEducationUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserEducationCreateManyCvInputEnvelope
+  set?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  disconnect?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  delete?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  connect?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  update?: Prisma.UserEducationUpdateWithWhereUniqueWithoutCvInput | Prisma.UserEducationUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserEducationUpdateManyWithWhereWithoutCvInput | Prisma.UserEducationUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserEducationScalarWhereInput | Prisma.UserEducationScalarWhereInput[]
+}
+
+export type UserEducationUncheckedUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserEducationCreateWithoutCvInput, Prisma.UserEducationUncheckedCreateWithoutCvInput> | Prisma.UserEducationCreateWithoutCvInput[] | Prisma.UserEducationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserEducationCreateOrConnectWithoutCvInput | Prisma.UserEducationCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserEducationUpsertWithWhereUniqueWithoutCvInput | Prisma.UserEducationUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserEducationCreateManyCvInputEnvelope
+  set?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  disconnect?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  delete?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  connect?: Prisma.UserEducationWhereUniqueInput | Prisma.UserEducationWhereUniqueInput[]
+  update?: Prisma.UserEducationUpdateWithWhereUniqueWithoutCvInput | Prisma.UserEducationUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserEducationUpdateManyWithWhereWithoutCvInput | Prisma.UserEducationUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserEducationScalarWhereInput | Prisma.UserEducationScalarWhereInput[]
+}
+
 export type UserEducationCreateWithoutUserInput = {
   id?: string
   degree: string
@@ -456,10 +531,12 @@ export type UserEducationCreateWithoutUserInput = {
   gradDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  cv?: Prisma.UserCVCreateNestedOneWithoutEducationsInput
 }
 
 export type UserEducationUncheckedCreateWithoutUserInput = {
   id?: string
+  cvId?: string | null
   degree: string
   fieldOfStudy: string
   institution: string
@@ -501,6 +578,7 @@ export type UserEducationScalarWhereInput = {
   NOT?: Prisma.UserEducationScalarWhereInput | Prisma.UserEducationScalarWhereInput[]
   id?: Prisma.StringFilter<"UserEducation"> | string
   userId?: Prisma.StringFilter<"UserEducation"> | string
+  cvId?: Prisma.StringNullableFilter<"UserEducation"> | string | null
   degree?: Prisma.StringFilter<"UserEducation"> | string
   fieldOfStudy?: Prisma.StringFilter<"UserEducation"> | string
   institution?: Prisma.StringFilter<"UserEducation"> | string
@@ -510,8 +588,59 @@ export type UserEducationScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"UserEducation"> | Date | string
 }
 
+export type UserEducationCreateWithoutCvInput = {
+  id?: string
+  degree: string
+  fieldOfStudy: string
+  institution: string
+  description?: string | null
+  gradDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutEducationsInput
+}
+
+export type UserEducationUncheckedCreateWithoutCvInput = {
+  id?: string
+  userId: string
+  degree: string
+  fieldOfStudy: string
+  institution: string
+  description?: string | null
+  gradDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserEducationCreateOrConnectWithoutCvInput = {
+  where: Prisma.UserEducationWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserEducationCreateWithoutCvInput, Prisma.UserEducationUncheckedCreateWithoutCvInput>
+}
+
+export type UserEducationCreateManyCvInputEnvelope = {
+  data: Prisma.UserEducationCreateManyCvInput | Prisma.UserEducationCreateManyCvInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserEducationUpsertWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserEducationWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserEducationUpdateWithoutCvInput, Prisma.UserEducationUncheckedUpdateWithoutCvInput>
+  create: Prisma.XOR<Prisma.UserEducationCreateWithoutCvInput, Prisma.UserEducationUncheckedCreateWithoutCvInput>
+}
+
+export type UserEducationUpdateWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserEducationWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserEducationUpdateWithoutCvInput, Prisma.UserEducationUncheckedUpdateWithoutCvInput>
+}
+
+export type UserEducationUpdateManyWithWhereWithoutCvInput = {
+  where: Prisma.UserEducationScalarWhereInput
+  data: Prisma.XOR<Prisma.UserEducationUpdateManyMutationInput, Prisma.UserEducationUncheckedUpdateManyWithoutCvInput>
+}
+
 export type UserEducationCreateManyUserInput = {
   id?: string
+  cvId?: string | null
   degree: string
   fieldOfStudy: string
   institution: string
@@ -530,10 +659,12 @@ export type UserEducationUpdateWithoutUserInput = {
   gradDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cv?: Prisma.UserCVUpdateOneWithoutEducationsNestedInput
 }
 
 export type UserEducationUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   degree?: Prisma.StringFieldUpdateOperationsInput | string
   fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
   institution?: Prisma.StringFieldUpdateOperationsInput | string
@@ -545,6 +676,55 @@ export type UserEducationUncheckedUpdateWithoutUserInput = {
 
 export type UserEducationUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  degree?: Prisma.StringFieldUpdateOperationsInput | string
+  fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
+  institution?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserEducationCreateManyCvInput = {
+  id?: string
+  userId: string
+  degree: string
+  fieldOfStudy: string
+  institution: string
+  description?: string | null
+  gradDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserEducationUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  degree?: Prisma.StringFieldUpdateOperationsInput | string
+  fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
+  institution?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEducationsNestedInput
+}
+
+export type UserEducationUncheckedUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  degree?: Prisma.StringFieldUpdateOperationsInput | string
+  fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
+  institution?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gradDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserEducationUncheckedUpdateManyWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   degree?: Prisma.StringFieldUpdateOperationsInput | string
   fieldOfStudy?: Prisma.StringFieldUpdateOperationsInput | string
   institution?: Prisma.StringFieldUpdateOperationsInput | string
@@ -559,6 +739,7 @@ export type UserEducationUncheckedUpdateManyWithoutUserInput = {
 export type UserEducationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   degree?: boolean
   fieldOfStudy?: boolean
   institution?: boolean
@@ -567,11 +748,13 @@ export type UserEducationSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserEducation$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userEducation"]>
 
 export type UserEducationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   degree?: boolean
   fieldOfStudy?: boolean
   institution?: boolean
@@ -580,11 +763,13 @@ export type UserEducationSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserEducation$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userEducation"]>
 
 export type UserEducationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   degree?: boolean
   fieldOfStudy?: boolean
   institution?: boolean
@@ -593,11 +778,13 @@ export type UserEducationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserEducation$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userEducation"]>
 
 export type UserEducationSelectScalar = {
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   degree?: boolean
   fieldOfStudy?: boolean
   institution?: boolean
@@ -607,25 +794,30 @@ export type UserEducationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserEducationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "degree" | "fieldOfStudy" | "institution" | "description" | "gradDate" | "createdAt" | "updatedAt", ExtArgs["result"]["userEducation"]>
+export type UserEducationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "cvId" | "degree" | "fieldOfStudy" | "institution" | "description" | "gradDate" | "createdAt" | "updatedAt", ExtArgs["result"]["userEducation"]>
 export type UserEducationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserEducation$cvArgs<ExtArgs>
 }
 export type UserEducationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserEducation$cvArgs<ExtArgs>
 }
 export type UserEducationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserEducation$cvArgs<ExtArgs>
 }
 
 export type $UserEducationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserEducation"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    cv: Prisma.$UserCVPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    cvId: string | null
     degree: string
     fieldOfStudy: string
     institution: string
@@ -1028,6 +1220,7 @@ readonly fields: UserEducationFieldRefs;
 export interface Prisma__UserEducationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  cv<T extends Prisma.UserEducation$cvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserEducation$cvArgs<ExtArgs>>): Prisma.Prisma__UserCVClient<runtime.Types.Result.GetResult<Prisma.$UserCVPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1059,6 +1252,7 @@ export interface Prisma__UserEducationClient<T, Null = never, ExtArgs extends ru
 export interface UserEducationFieldRefs {
   readonly id: Prisma.FieldRef<"UserEducation", 'String'>
   readonly userId: Prisma.FieldRef<"UserEducation", 'String'>
+  readonly cvId: Prisma.FieldRef<"UserEducation", 'String'>
   readonly degree: Prisma.FieldRef<"UserEducation", 'String'>
   readonly fieldOfStudy: Prisma.FieldRef<"UserEducation", 'String'>
   readonly institution: Prisma.FieldRef<"UserEducation", 'String'>
@@ -1464,6 +1658,25 @@ export type UserEducationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many UserEducations to delete.
    */
   limit?: number
+}
+
+/**
+ * UserEducation.cv
+ */
+export type UserEducation$cvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCV
+   */
+  select?: Prisma.UserCVSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCV
+   */
+  omit?: Prisma.UserCVOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCVInclude<ExtArgs> | null
+  where?: Prisma.UserCVWhereInput
 }
 
 /**
