@@ -250,10 +250,10 @@ export class UserRepository {
     }
 
     static async getAllUserCertifications(userId: string): Promise<UserCertification[]> {
-        const userCertificaitons = await prisma.userCertification.findMany({
+        const userCertifications = await prisma.userCertification.findMany({
             where: { userId }
         });
-        return userCertificaitons;
+        return userCertifications;
     }
 
 
@@ -326,6 +326,7 @@ export class UserRepository {
     }
 
     static async saveExtractedData(parsedData: ParsedCvData, fileInfo: ReturnedSaveToStorageType, userId: string): Promise<UserCV> {
+        console.log("parseddata", parsedData);
         return await prisma.$transaction(async (tx) => {
             let savedCV: UserCV;
             try {
@@ -347,7 +348,6 @@ export class UserRepository {
 
                 throw error;
             }
-
             await tx.userSkill.createMany({
                 data: parsedData.skills.map((row) => ({
                     userId: userId,
@@ -412,8 +412,8 @@ export class UserRepository {
 
     }
 
-    static async getUserCVById(userId: string, cvId: string): Promise<UserCV | null> {
-        const userCV =  prisma.userCV.findFirst({
+    static async getUserCVById(userId: string, cvId: string): Promise<UserCV> {
+        const userCV =  await prisma.userCV.findUnique({
             where: {
                 id: cvId,
                 userId,
@@ -425,7 +425,7 @@ export class UserRepository {
         return userCV;
     }
 
-    static async deleteUserMetada(userId: string, cvId: string): Promise<string> {
+    static async deleteUserMetadata(userId: string, cvId: string): Promise<string> {
             return await prisma.$transaction(async (tx) => {
                 const cv = await tx.userCV.findFirst({
                     where: {

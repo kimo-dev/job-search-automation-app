@@ -48,3 +48,4 @@ src/app/generated/prisma
 .agents/
 .claude/
 .windsurf/
+storage/

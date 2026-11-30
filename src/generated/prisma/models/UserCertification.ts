@@ -27,6 +27,7 @@ export type AggregateUserCertification = {
 export type UserCertificationMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   certName: string | null
   issuer: string | null
   issuedAt: Date | null
@@ -37,6 +38,7 @@ export type UserCertificationMinAggregateOutputType = {
 export type UserCertificationMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   certName: string | null
   issuer: string | null
   issuedAt: Date | null
@@ -47,6 +49,7 @@ export type UserCertificationMaxAggregateOutputType = {
 export type UserCertificationCountAggregateOutputType = {
   id: number
   userId: number
+  cvId: number
   certName: number
   issuer: number
   issuedAt: number
@@ -59,6 +62,7 @@ export type UserCertificationCountAggregateOutputType = {
 export type UserCertificationMinAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   certName?: true
   issuer?: true
   issuedAt?: true
@@ -69,6 +73,7 @@ export type UserCertificationMinAggregateInputType = {
 export type UserCertificationMaxAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   certName?: true
   issuer?: true
   issuedAt?: true
@@ -79,6 +84,7 @@ export type UserCertificationMaxAggregateInputType = {
 export type UserCertificationCountAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   certName?: true
   issuer?: true
   issuedAt?: true
@@ -162,6 +168,7 @@ export type UserCertificationGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type UserCertificationGroupByOutputType = {
   id: string
   userId: string
+  cvId: string | null
   certName: string
   issuer: string
   issuedAt: Date | null
@@ -193,42 +200,50 @@ export type UserCertificationWhereInput = {
   NOT?: Prisma.UserCertificationWhereInput | Prisma.UserCertificationWhereInput[]
   id?: Prisma.StringFilter<"UserCertification"> | string
   userId?: Prisma.StringFilter<"UserCertification"> | string
+  cvId?: Prisma.StringNullableFilter<"UserCertification"> | string | null
   certName?: Prisma.StringFilter<"UserCertification"> | string
   issuer?: Prisma.StringFilter<"UserCertification"> | string
   issuedAt?: Prisma.DateTimeNullableFilter<"UserCertification"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UserCertification"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserCertification"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
 }
 
 export type UserCertificationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   certName?: Prisma.SortOrder
   issuer?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  cv?: Prisma.UserCVOrderByWithRelationInput
 }
 
 export type UserCertificationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_certName_issuer_issuedAt?: Prisma.UserCertificationUserIdCertNameIssuerIssuedAtCompoundUniqueInput
   AND?: Prisma.UserCertificationWhereInput | Prisma.UserCertificationWhereInput[]
   OR?: Prisma.UserCertificationWhereInput[]
   NOT?: Prisma.UserCertificationWhereInput | Prisma.UserCertificationWhereInput[]
   userId?: Prisma.StringFilter<"UserCertification"> | string
+  cvId?: Prisma.StringNullableFilter<"UserCertification"> | string | null
   certName?: Prisma.StringFilter<"UserCertification"> | string
   issuer?: Prisma.StringFilter<"UserCertification"> | string
   issuedAt?: Prisma.DateTimeNullableFilter<"UserCertification"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UserCertification"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserCertification"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
+}, "id" | "userId_certName_issuer_issuedAt">
 
 export type UserCertificationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   certName?: Prisma.SortOrder
   issuer?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -245,6 +260,7 @@ export type UserCertificationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserCertificationScalarWhereWithAggregatesInput | Prisma.UserCertificationScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"UserCertification"> | string
   userId?: Prisma.StringWithAggregatesFilter<"UserCertification"> | string
+  cvId?: Prisma.StringNullableWithAggregatesFilter<"UserCertification"> | string | null
   certName?: Prisma.StringWithAggregatesFilter<"UserCertification"> | string
   issuer?: Prisma.StringWithAggregatesFilter<"UserCertification"> | string
   issuedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"UserCertification"> | Date | string | null
@@ -260,11 +276,13 @@ export type UserCertificationCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCertificationsInput
+  cv?: Prisma.UserCVCreateNestedOneWithoutCertificationsInput
 }
 
 export type UserCertificationUncheckedCreateInput = {
   id?: string
   userId: string
+  cvId?: string | null
   certName: string
   issuer: string
   issuedAt?: Date | string | null
@@ -280,11 +298,13 @@ export type UserCertificationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCertificationsNestedInput
+  cv?: Prisma.UserCVUpdateOneWithoutCertificationsNestedInput
 }
 
 export type UserCertificationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   certName?: Prisma.StringFieldUpdateOperationsInput | string
   issuer?: Prisma.StringFieldUpdateOperationsInput | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -295,6 +315,7 @@ export type UserCertificationUncheckedUpdateInput = {
 export type UserCertificationCreateManyInput = {
   id?: string
   userId: string
+  cvId?: string | null
   certName: string
   issuer: string
   issuedAt?: Date | string | null
@@ -314,6 +335,7 @@ export type UserCertificationUpdateManyMutationInput = {
 export type UserCertificationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   certName?: Prisma.StringFieldUpdateOperationsInput | string
   issuer?: Prisma.StringFieldUpdateOperationsInput | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -331,9 +353,17 @@ export type UserCertificationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserCertificationUserIdCertNameIssuerIssuedAtCompoundUniqueInput = {
+  userId: string
+  certName: string
+  issuer: string
+  issuedAt: Date | string
+}
+
 export type UserCertificationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   certName?: Prisma.SortOrder
   issuer?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
@@ -344,6 +374,7 @@ export type UserCertificationCountOrderByAggregateInput = {
 export type UserCertificationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   certName?: Prisma.SortOrder
   issuer?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
@@ -354,6 +385,7 @@ export type UserCertificationMaxOrderByAggregateInput = {
 export type UserCertificationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   certName?: Prisma.SortOrder
   issuer?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
@@ -403,6 +435,48 @@ export type UserCertificationUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserCertificationScalarWhereInput | Prisma.UserCertificationScalarWhereInput[]
 }
 
+export type UserCertificationCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserCertificationCreateWithoutCvInput, Prisma.UserCertificationUncheckedCreateWithoutCvInput> | Prisma.UserCertificationCreateWithoutCvInput[] | Prisma.UserCertificationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserCertificationCreateOrConnectWithoutCvInput | Prisma.UserCertificationCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserCertificationCreateManyCvInputEnvelope
+  connect?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+}
+
+export type UserCertificationUncheckedCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserCertificationCreateWithoutCvInput, Prisma.UserCertificationUncheckedCreateWithoutCvInput> | Prisma.UserCertificationCreateWithoutCvInput[] | Prisma.UserCertificationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserCertificationCreateOrConnectWithoutCvInput | Prisma.UserCertificationCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserCertificationCreateManyCvInputEnvelope
+  connect?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+}
+
+export type UserCertificationUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCertificationCreateWithoutCvInput, Prisma.UserCertificationUncheckedCreateWithoutCvInput> | Prisma.UserCertificationCreateWithoutCvInput[] | Prisma.UserCertificationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserCertificationCreateOrConnectWithoutCvInput | Prisma.UserCertificationCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserCertificationUpsertWithWhereUniqueWithoutCvInput | Prisma.UserCertificationUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserCertificationCreateManyCvInputEnvelope
+  set?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  disconnect?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  delete?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  connect?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  update?: Prisma.UserCertificationUpdateWithWhereUniqueWithoutCvInput | Prisma.UserCertificationUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserCertificationUpdateManyWithWhereWithoutCvInput | Prisma.UserCertificationUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserCertificationScalarWhereInput | Prisma.UserCertificationScalarWhereInput[]
+}
+
+export type UserCertificationUncheckedUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCertificationCreateWithoutCvInput, Prisma.UserCertificationUncheckedCreateWithoutCvInput> | Prisma.UserCertificationCreateWithoutCvInput[] | Prisma.UserCertificationUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserCertificationCreateOrConnectWithoutCvInput | Prisma.UserCertificationCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserCertificationUpsertWithWhereUniqueWithoutCvInput | Prisma.UserCertificationUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserCertificationCreateManyCvInputEnvelope
+  set?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  disconnect?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  delete?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  connect?: Prisma.UserCertificationWhereUniqueInput | Prisma.UserCertificationWhereUniqueInput[]
+  update?: Prisma.UserCertificationUpdateWithWhereUniqueWithoutCvInput | Prisma.UserCertificationUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserCertificationUpdateManyWithWhereWithoutCvInput | Prisma.UserCertificationUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserCertificationScalarWhereInput | Prisma.UserCertificationScalarWhereInput[]
+}
+
 export type UserCertificationCreateWithoutUserInput = {
   id?: string
   certName: string
@@ -410,10 +484,12 @@ export type UserCertificationCreateWithoutUserInput = {
   issuedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  cv?: Prisma.UserCVCreateNestedOneWithoutCertificationsInput
 }
 
 export type UserCertificationUncheckedCreateWithoutUserInput = {
   id?: string
+  cvId?: string | null
   certName: string
   issuer: string
   issuedAt?: Date | string | null
@@ -453,6 +529,7 @@ export type UserCertificationScalarWhereInput = {
   NOT?: Prisma.UserCertificationScalarWhereInput | Prisma.UserCertificationScalarWhereInput[]
   id?: Prisma.StringFilter<"UserCertification"> | string
   userId?: Prisma.StringFilter<"UserCertification"> | string
+  cvId?: Prisma.StringNullableFilter<"UserCertification"> | string | null
   certName?: Prisma.StringFilter<"UserCertification"> | string
   issuer?: Prisma.StringFilter<"UserCertification"> | string
   issuedAt?: Prisma.DateTimeNullableFilter<"UserCertification"> | Date | string | null
@@ -460,8 +537,55 @@ export type UserCertificationScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"UserCertification"> | Date | string
 }
 
+export type UserCertificationCreateWithoutCvInput = {
+  id?: string
+  certName: string
+  issuer: string
+  issuedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCertificationsInput
+}
+
+export type UserCertificationUncheckedCreateWithoutCvInput = {
+  id?: string
+  userId: string
+  certName: string
+  issuer: string
+  issuedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserCertificationCreateOrConnectWithoutCvInput = {
+  where: Prisma.UserCertificationWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCertificationCreateWithoutCvInput, Prisma.UserCertificationUncheckedCreateWithoutCvInput>
+}
+
+export type UserCertificationCreateManyCvInputEnvelope = {
+  data: Prisma.UserCertificationCreateManyCvInput | Prisma.UserCertificationCreateManyCvInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserCertificationUpsertWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserCertificationWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserCertificationUpdateWithoutCvInput, Prisma.UserCertificationUncheckedUpdateWithoutCvInput>
+  create: Prisma.XOR<Prisma.UserCertificationCreateWithoutCvInput, Prisma.UserCertificationUncheckedCreateWithoutCvInput>
+}
+
+export type UserCertificationUpdateWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserCertificationWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserCertificationUpdateWithoutCvInput, Prisma.UserCertificationUncheckedUpdateWithoutCvInput>
+}
+
+export type UserCertificationUpdateManyWithWhereWithoutCvInput = {
+  where: Prisma.UserCertificationScalarWhereInput
+  data: Prisma.XOR<Prisma.UserCertificationUpdateManyMutationInput, Prisma.UserCertificationUncheckedUpdateManyWithoutCvInput>
+}
+
 export type UserCertificationCreateManyUserInput = {
   id?: string
+  cvId?: string | null
   certName: string
   issuer: string
   issuedAt?: Date | string | null
@@ -476,10 +600,12 @@ export type UserCertificationUpdateWithoutUserInput = {
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cv?: Prisma.UserCVUpdateOneWithoutCertificationsNestedInput
 }
 
 export type UserCertificationUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   certName?: Prisma.StringFieldUpdateOperationsInput | string
   issuer?: Prisma.StringFieldUpdateOperationsInput | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -489,6 +615,47 @@ export type UserCertificationUncheckedUpdateWithoutUserInput = {
 
 export type UserCertificationUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  certName?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserCertificationCreateManyCvInput = {
+  id?: string
+  userId: string
+  certName: string
+  issuer: string
+  issuedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserCertificationUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  certName?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCertificationsNestedInput
+}
+
+export type UserCertificationUncheckedUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  certName?: Prisma.StringFieldUpdateOperationsInput | string
+  issuer?: Prisma.StringFieldUpdateOperationsInput | string
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserCertificationUncheckedUpdateManyWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   certName?: Prisma.StringFieldUpdateOperationsInput | string
   issuer?: Prisma.StringFieldUpdateOperationsInput | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -501,39 +668,46 @@ export type UserCertificationUncheckedUpdateManyWithoutUserInput = {
 export type UserCertificationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   certName?: boolean
   issuer?: boolean
   issuedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserCertification$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userCertification"]>
 
 export type UserCertificationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   certName?: boolean
   issuer?: boolean
   issuedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserCertification$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userCertification"]>
 
 export type UserCertificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   certName?: boolean
   issuer?: boolean
   issuedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserCertification$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userCertification"]>
 
 export type UserCertificationSelectScalar = {
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   certName?: boolean
   issuer?: boolean
   issuedAt?: boolean
@@ -541,25 +715,30 @@ export type UserCertificationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserCertificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "certName" | "issuer" | "issuedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["userCertification"]>
+export type UserCertificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "cvId" | "certName" | "issuer" | "issuedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["userCertification"]>
 export type UserCertificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserCertification$cvArgs<ExtArgs>
 }
 export type UserCertificationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserCertification$cvArgs<ExtArgs>
 }
 export type UserCertificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserCertification$cvArgs<ExtArgs>
 }
 
 export type $UserCertificationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserCertification"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    cv: Prisma.$UserCVPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    cvId: string | null
     certName: string
     issuer: string
     issuedAt: Date | null
@@ -960,6 +1139,7 @@ readonly fields: UserCertificationFieldRefs;
 export interface Prisma__UserCertificationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  cv<T extends Prisma.UserCertification$cvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserCertification$cvArgs<ExtArgs>>): Prisma.Prisma__UserCVClient<runtime.Types.Result.GetResult<Prisma.$UserCVPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -991,6 +1171,7 @@ export interface Prisma__UserCertificationClient<T, Null = never, ExtArgs extend
 export interface UserCertificationFieldRefs {
   readonly id: Prisma.FieldRef<"UserCertification", 'String'>
   readonly userId: Prisma.FieldRef<"UserCertification", 'String'>
+  readonly cvId: Prisma.FieldRef<"UserCertification", 'String'>
   readonly certName: Prisma.FieldRef<"UserCertification", 'String'>
   readonly issuer: Prisma.FieldRef<"UserCertification", 'String'>
   readonly issuedAt: Prisma.FieldRef<"UserCertification", 'DateTime'>
@@ -1394,6 +1575,25 @@ export type UserCertificationDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many UserCertifications to delete.
    */
   limit?: number
+}
+
+/**
+ * UserCertification.cv
+ */
+export type UserCertification$cvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCV
+   */
+  select?: Prisma.UserCVSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCV
+   */
+  omit?: Prisma.UserCVOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCVInclude<ExtArgs> | null
+  where?: Prisma.UserCVWhereInput
 }
 
 /**

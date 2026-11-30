@@ -106,7 +106,7 @@ model UserExperience {
 
 
   @@unique([userId, companyName, startDate])
-  @@unique([userId, cvId])
+  @@index([userId, cvId])
 }
 
 model UserEducation {
@@ -125,7 +125,7 @@ model UserEducation {
   cv          UserCV? @relation(fields: [cvId], references: [id])
 
   @@unique([userId, degree, fieldOfStudy, institution, gradDate])
-  @@unique([userId, cvId])
+  @@index([userId, cvId])
 
 }
 
@@ -143,7 +143,7 @@ model UserCertification {
   cv          UserCV? @relation(fields: [cvId], references: [id])
 
   @@unique([userId, certName, issuer, issuedAt])
-  @@unique([userId, cvId])
+  @@index([userId, cvId])
 
 
 }

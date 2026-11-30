@@ -37,6 +37,7 @@ export type UserSkillSumAggregateOutputType = {
 export type UserSkillMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   skillName: string | null
   proficiency: string | null
   yearsExp: number | null
@@ -47,6 +48,7 @@ export type UserSkillMinAggregateOutputType = {
 export type UserSkillMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   skillName: string | null
   proficiency: string | null
   yearsExp: number | null
@@ -57,6 +59,7 @@ export type UserSkillMaxAggregateOutputType = {
 export type UserSkillCountAggregateOutputType = {
   id: number
   userId: number
+  cvId: number
   skillName: number
   proficiency: number
   yearsExp: number
@@ -77,6 +80,7 @@ export type UserSkillSumAggregateInputType = {
 export type UserSkillMinAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   skillName?: true
   proficiency?: true
   yearsExp?: true
@@ -87,6 +91,7 @@ export type UserSkillMinAggregateInputType = {
 export type UserSkillMaxAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   skillName?: true
   proficiency?: true
   yearsExp?: true
@@ -97,6 +102,7 @@ export type UserSkillMaxAggregateInputType = {
 export type UserSkillCountAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   skillName?: true
   proficiency?: true
   yearsExp?: true
@@ -194,6 +200,7 @@ export type UserSkillGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 export type UserSkillGroupByOutputType = {
   id: string
   userId: string
+  cvId: string | null
   skillName: string
   proficiency: string
   yearsExp: number
@@ -227,42 +234,50 @@ export type UserSkillWhereInput = {
   NOT?: Prisma.UserSkillWhereInput | Prisma.UserSkillWhereInput[]
   id?: Prisma.StringFilter<"UserSkill"> | string
   userId?: Prisma.StringFilter<"UserSkill"> | string
+  cvId?: Prisma.StringNullableFilter<"UserSkill"> | string | null
   skillName?: Prisma.StringFilter<"UserSkill"> | string
   proficiency?: Prisma.StringFilter<"UserSkill"> | string
   yearsExp?: Prisma.IntFilter<"UserSkill"> | number
   createdAt?: Prisma.DateTimeFilter<"UserSkill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserSkill"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
 }
 
 export type UserSkillOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   skillName?: Prisma.SortOrder
   proficiency?: Prisma.SortOrder
   yearsExp?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  cv?: Prisma.UserCVOrderByWithRelationInput
 }
 
 export type UserSkillWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_skillName?: Prisma.UserSkillUserIdSkillNameCompoundUniqueInput
   AND?: Prisma.UserSkillWhereInput | Prisma.UserSkillWhereInput[]
   OR?: Prisma.UserSkillWhereInput[]
   NOT?: Prisma.UserSkillWhereInput | Prisma.UserSkillWhereInput[]
   userId?: Prisma.StringFilter<"UserSkill"> | string
+  cvId?: Prisma.StringNullableFilter<"UserSkill"> | string | null
   skillName?: Prisma.StringFilter<"UserSkill"> | string
   proficiency?: Prisma.StringFilter<"UserSkill"> | string
   yearsExp?: Prisma.IntFilter<"UserSkill"> | number
   createdAt?: Prisma.DateTimeFilter<"UserSkill"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserSkill"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
+}, "id" | "userId_skillName">
 
 export type UserSkillOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   skillName?: Prisma.SortOrder
   proficiency?: Prisma.SortOrder
   yearsExp?: Prisma.SortOrder
@@ -281,6 +296,7 @@ export type UserSkillScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserSkillScalarWhereWithAggregatesInput | Prisma.UserSkillScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"UserSkill"> | string
   userId?: Prisma.StringWithAggregatesFilter<"UserSkill"> | string
+  cvId?: Prisma.StringNullableWithAggregatesFilter<"UserSkill"> | string | null
   skillName?: Prisma.StringWithAggregatesFilter<"UserSkill"> | string
   proficiency?: Prisma.StringWithAggregatesFilter<"UserSkill"> | string
   yearsExp?: Prisma.IntWithAggregatesFilter<"UserSkill"> | number
@@ -296,11 +312,13 @@ export type UserSkillCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutSkillsInput
+  cv?: Prisma.UserCVCreateNestedOneWithoutSkillsInput
 }
 
 export type UserSkillUncheckedCreateInput = {
   id?: string
   userId: string
+  cvId?: string | null
   skillName: string
   proficiency: string
   yearsExp: number
@@ -316,11 +334,13 @@ export type UserSkillUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutSkillsNestedInput
+  cv?: Prisma.UserCVUpdateOneWithoutSkillsNestedInput
 }
 
 export type UserSkillUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skillName?: Prisma.StringFieldUpdateOperationsInput | string
   proficiency?: Prisma.StringFieldUpdateOperationsInput | string
   yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -331,6 +351,7 @@ export type UserSkillUncheckedUpdateInput = {
 export type UserSkillCreateManyInput = {
   id?: string
   userId: string
+  cvId?: string | null
   skillName: string
   proficiency: string
   yearsExp: number
@@ -350,6 +371,7 @@ export type UserSkillUpdateManyMutationInput = {
 export type UserSkillUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skillName?: Prisma.StringFieldUpdateOperationsInput | string
   proficiency?: Prisma.StringFieldUpdateOperationsInput | string
   yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -367,9 +389,15 @@ export type UserSkillOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserSkillUserIdSkillNameCompoundUniqueInput = {
+  userId: string
+  skillName: string
+}
+
 export type UserSkillCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   skillName?: Prisma.SortOrder
   proficiency?: Prisma.SortOrder
   yearsExp?: Prisma.SortOrder
@@ -384,6 +412,7 @@ export type UserSkillAvgOrderByAggregateInput = {
 export type UserSkillMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   skillName?: Prisma.SortOrder
   proficiency?: Prisma.SortOrder
   yearsExp?: Prisma.SortOrder
@@ -394,6 +423,7 @@ export type UserSkillMaxOrderByAggregateInput = {
 export type UserSkillMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   skillName?: Prisma.SortOrder
   proficiency?: Prisma.SortOrder
   yearsExp?: Prisma.SortOrder
@@ -447,6 +477,48 @@ export type UserSkillUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserSkillScalarWhereInput | Prisma.UserSkillScalarWhereInput[]
 }
 
+export type UserSkillCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserSkillCreateWithoutCvInput, Prisma.UserSkillUncheckedCreateWithoutCvInput> | Prisma.UserSkillCreateWithoutCvInput[] | Prisma.UserSkillUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserSkillCreateOrConnectWithoutCvInput | Prisma.UserSkillCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserSkillCreateManyCvInputEnvelope
+  connect?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+}
+
+export type UserSkillUncheckedCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserSkillCreateWithoutCvInput, Prisma.UserSkillUncheckedCreateWithoutCvInput> | Prisma.UserSkillCreateWithoutCvInput[] | Prisma.UserSkillUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserSkillCreateOrConnectWithoutCvInput | Prisma.UserSkillCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserSkillCreateManyCvInputEnvelope
+  connect?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+}
+
+export type UserSkillUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserSkillCreateWithoutCvInput, Prisma.UserSkillUncheckedCreateWithoutCvInput> | Prisma.UserSkillCreateWithoutCvInput[] | Prisma.UserSkillUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserSkillCreateOrConnectWithoutCvInput | Prisma.UserSkillCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserSkillUpsertWithWhereUniqueWithoutCvInput | Prisma.UserSkillUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserSkillCreateManyCvInputEnvelope
+  set?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  disconnect?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  delete?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  connect?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  update?: Prisma.UserSkillUpdateWithWhereUniqueWithoutCvInput | Prisma.UserSkillUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserSkillUpdateManyWithWhereWithoutCvInput | Prisma.UserSkillUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserSkillScalarWhereInput | Prisma.UserSkillScalarWhereInput[]
+}
+
+export type UserSkillUncheckedUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserSkillCreateWithoutCvInput, Prisma.UserSkillUncheckedCreateWithoutCvInput> | Prisma.UserSkillCreateWithoutCvInput[] | Prisma.UserSkillUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserSkillCreateOrConnectWithoutCvInput | Prisma.UserSkillCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserSkillUpsertWithWhereUniqueWithoutCvInput | Prisma.UserSkillUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserSkillCreateManyCvInputEnvelope
+  set?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  disconnect?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  delete?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  connect?: Prisma.UserSkillWhereUniqueInput | Prisma.UserSkillWhereUniqueInput[]
+  update?: Prisma.UserSkillUpdateWithWhereUniqueWithoutCvInput | Prisma.UserSkillUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserSkillUpdateManyWithWhereWithoutCvInput | Prisma.UserSkillUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserSkillScalarWhereInput | Prisma.UserSkillScalarWhereInput[]
+}
+
 export type UserSkillCreateWithoutUserInput = {
   id?: string
   skillName: string
@@ -454,10 +526,12 @@ export type UserSkillCreateWithoutUserInput = {
   yearsExp: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  cv?: Prisma.UserCVCreateNestedOneWithoutSkillsInput
 }
 
 export type UserSkillUncheckedCreateWithoutUserInput = {
   id?: string
+  cvId?: string | null
   skillName: string
   proficiency: string
   yearsExp: number
@@ -497,6 +571,7 @@ export type UserSkillScalarWhereInput = {
   NOT?: Prisma.UserSkillScalarWhereInput | Prisma.UserSkillScalarWhereInput[]
   id?: Prisma.StringFilter<"UserSkill"> | string
   userId?: Prisma.StringFilter<"UserSkill"> | string
+  cvId?: Prisma.StringNullableFilter<"UserSkill"> | string | null
   skillName?: Prisma.StringFilter<"UserSkill"> | string
   proficiency?: Prisma.StringFilter<"UserSkill"> | string
   yearsExp?: Prisma.IntFilter<"UserSkill"> | number
@@ -504,8 +579,55 @@ export type UserSkillScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"UserSkill"> | Date | string
 }
 
+export type UserSkillCreateWithoutCvInput = {
+  id?: string
+  skillName: string
+  proficiency: string
+  yearsExp: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSkillsInput
+}
+
+export type UserSkillUncheckedCreateWithoutCvInput = {
+  id?: string
+  userId: string
+  skillName: string
+  proficiency: string
+  yearsExp: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserSkillCreateOrConnectWithoutCvInput = {
+  where: Prisma.UserSkillWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserSkillCreateWithoutCvInput, Prisma.UserSkillUncheckedCreateWithoutCvInput>
+}
+
+export type UserSkillCreateManyCvInputEnvelope = {
+  data: Prisma.UserSkillCreateManyCvInput | Prisma.UserSkillCreateManyCvInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserSkillUpsertWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserSkillWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserSkillUpdateWithoutCvInput, Prisma.UserSkillUncheckedUpdateWithoutCvInput>
+  create: Prisma.XOR<Prisma.UserSkillCreateWithoutCvInput, Prisma.UserSkillUncheckedCreateWithoutCvInput>
+}
+
+export type UserSkillUpdateWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserSkillWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserSkillUpdateWithoutCvInput, Prisma.UserSkillUncheckedUpdateWithoutCvInput>
+}
+
+export type UserSkillUpdateManyWithWhereWithoutCvInput = {
+  where: Prisma.UserSkillScalarWhereInput
+  data: Prisma.XOR<Prisma.UserSkillUpdateManyMutationInput, Prisma.UserSkillUncheckedUpdateManyWithoutCvInput>
+}
+
 export type UserSkillCreateManyUserInput = {
   id?: string
+  cvId?: string | null
   skillName: string
   proficiency: string
   yearsExp: number
@@ -520,10 +642,12 @@ export type UserSkillUpdateWithoutUserInput = {
   yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cv?: Prisma.UserCVUpdateOneWithoutSkillsNestedInput
 }
 
 export type UserSkillUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skillName?: Prisma.StringFieldUpdateOperationsInput | string
   proficiency?: Prisma.StringFieldUpdateOperationsInput | string
   yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -533,6 +657,47 @@ export type UserSkillUncheckedUpdateWithoutUserInput = {
 
 export type UserSkillUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skillName?: Prisma.StringFieldUpdateOperationsInput | string
+  proficiency?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserSkillCreateManyCvInput = {
+  id?: string
+  userId: string
+  skillName: string
+  proficiency: string
+  yearsExp: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserSkillUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  skillName?: Prisma.StringFieldUpdateOperationsInput | string
+  proficiency?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSkillsNestedInput
+}
+
+export type UserSkillUncheckedUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  skillName?: Prisma.StringFieldUpdateOperationsInput | string
+  proficiency?: Prisma.StringFieldUpdateOperationsInput | string
+  yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserSkillUncheckedUpdateManyWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   skillName?: Prisma.StringFieldUpdateOperationsInput | string
   proficiency?: Prisma.StringFieldUpdateOperationsInput | string
   yearsExp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -545,39 +710,46 @@ export type UserSkillUncheckedUpdateManyWithoutUserInput = {
 export type UserSkillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   skillName?: boolean
   proficiency?: boolean
   yearsExp?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserSkill$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userSkill"]>
 
 export type UserSkillSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   skillName?: boolean
   proficiency?: boolean
   yearsExp?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserSkill$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userSkill"]>
 
 export type UserSkillSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   skillName?: boolean
   proficiency?: boolean
   yearsExp?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserSkill$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userSkill"]>
 
 export type UserSkillSelectScalar = {
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   skillName?: boolean
   proficiency?: boolean
   yearsExp?: boolean
@@ -585,25 +757,30 @@ export type UserSkillSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserSkillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "skillName" | "proficiency" | "yearsExp" | "createdAt" | "updatedAt", ExtArgs["result"]["userSkill"]>
+export type UserSkillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "cvId" | "skillName" | "proficiency" | "yearsExp" | "createdAt" | "updatedAt", ExtArgs["result"]["userSkill"]>
 export type UserSkillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserSkill$cvArgs<ExtArgs>
 }
 export type UserSkillIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserSkill$cvArgs<ExtArgs>
 }
 export type UserSkillIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserSkill$cvArgs<ExtArgs>
 }
 
 export type $UserSkillPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserSkill"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    cv: Prisma.$UserCVPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    cvId: string | null
     skillName: string
     proficiency: string
     yearsExp: number
@@ -1004,6 +1181,7 @@ readonly fields: UserSkillFieldRefs;
 export interface Prisma__UserSkillClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  cv<T extends Prisma.UserSkill$cvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserSkill$cvArgs<ExtArgs>>): Prisma.Prisma__UserCVClient<runtime.Types.Result.GetResult<Prisma.$UserCVPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1035,6 +1213,7 @@ export interface Prisma__UserSkillClient<T, Null = never, ExtArgs extends runtim
 export interface UserSkillFieldRefs {
   readonly id: Prisma.FieldRef<"UserSkill", 'String'>
   readonly userId: Prisma.FieldRef<"UserSkill", 'String'>
+  readonly cvId: Prisma.FieldRef<"UserSkill", 'String'>
   readonly skillName: Prisma.FieldRef<"UserSkill", 'String'>
   readonly proficiency: Prisma.FieldRef<"UserSkill", 'String'>
   readonly yearsExp: Prisma.FieldRef<"UserSkill", 'Int'>
@@ -1438,6 +1617,25 @@ export type UserSkillDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many UserSkills to delete.
    */
   limit?: number
+}
+
+/**
+ * UserSkill.cv
+ */
+export type UserSkill$cvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCV
+   */
+  select?: Prisma.UserCVSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCV
+   */
+  omit?: Prisma.UserCVOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCVInclude<ExtArgs> | null
+  where?: Prisma.UserCVWhereInput
 }
 
 /**

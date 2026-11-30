@@ -240,6 +240,10 @@ export type UserCVWhereInput = {
   parsedAt?: Prisma.DateTimeFilter<"UserCV"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"UserCV"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserCV"> | Date | string
+  skills?: Prisma.UserSkillListRelationFilter
+  experiences?: Prisma.UserExperienceListRelationFilter
+  educations?: Prisma.UserEducationListRelationFilter
+  certifications?: Prisma.UserCertificationListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -252,6 +256,10 @@ export type UserCVOrderByWithRelationInput = {
   parsedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  skills?: Prisma.UserSkillOrderByRelationAggregateInput
+  experiences?: Prisma.UserExperienceOrderByRelationAggregateInput
+  educations?: Prisma.UserEducationOrderByRelationAggregateInput
+  certifications?: Prisma.UserCertificationOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -267,6 +275,10 @@ export type UserCVWhereUniqueInput = Prisma.AtLeast<{
   parsedAt?: Prisma.DateTimeFilter<"UserCV"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"UserCV"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserCV"> | Date | string
+  skills?: Prisma.UserSkillListRelationFilter
+  experiences?: Prisma.UserExperienceListRelationFilter
+  educations?: Prisma.UserEducationListRelationFilter
+  certifications?: Prisma.UserCertificationListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
 
@@ -308,6 +320,10 @@ export type UserCVCreateInput = {
   parsedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  skills?: Prisma.UserSkillCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationCreateNestedManyWithoutCvInput
   user: Prisma.UserCreateNestedOneWithoutUserCVInput
 }
 
@@ -320,6 +336,10 @@ export type UserCVUncheckedCreateInput = {
   parsedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceUncheckedCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationUncheckedCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationUncheckedCreateNestedManyWithoutCvInput
 }
 
 export type UserCVUpdateInput = {
@@ -330,6 +350,10 @@ export type UserCVUpdateInput = {
   parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUpdateManyWithoutCvNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutUserCVNestedInput
 }
 
@@ -342,6 +366,10 @@ export type UserCVUncheckedUpdateInput = {
   parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUncheckedUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUncheckedUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUncheckedUpdateManyWithoutCvNestedInput
 }
 
 export type UserCVCreateManyInput = {
@@ -462,6 +490,70 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type UserCVCreateNestedOneWithoutSkillsInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutSkillsInput, Prisma.UserCVUncheckedCreateWithoutSkillsInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutSkillsInput
+  connect?: Prisma.UserCVWhereUniqueInput
+}
+
+export type UserCVUpdateOneWithoutSkillsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutSkillsInput, Prisma.UserCVUncheckedCreateWithoutSkillsInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutSkillsInput
+  upsert?: Prisma.UserCVUpsertWithoutSkillsInput
+  disconnect?: Prisma.UserCVWhereInput | boolean
+  delete?: Prisma.UserCVWhereInput | boolean
+  connect?: Prisma.UserCVWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserCVUpdateToOneWithWhereWithoutSkillsInput, Prisma.UserCVUpdateWithoutSkillsInput>, Prisma.UserCVUncheckedUpdateWithoutSkillsInput>
+}
+
+export type UserCVCreateNestedOneWithoutExperiencesInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutExperiencesInput, Prisma.UserCVUncheckedCreateWithoutExperiencesInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutExperiencesInput
+  connect?: Prisma.UserCVWhereUniqueInput
+}
+
+export type UserCVUpdateOneWithoutExperiencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutExperiencesInput, Prisma.UserCVUncheckedCreateWithoutExperiencesInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutExperiencesInput
+  upsert?: Prisma.UserCVUpsertWithoutExperiencesInput
+  disconnect?: Prisma.UserCVWhereInput | boolean
+  delete?: Prisma.UserCVWhereInput | boolean
+  connect?: Prisma.UserCVWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserCVUpdateToOneWithWhereWithoutExperiencesInput, Prisma.UserCVUpdateWithoutExperiencesInput>, Prisma.UserCVUncheckedUpdateWithoutExperiencesInput>
+}
+
+export type UserCVCreateNestedOneWithoutEducationsInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutEducationsInput, Prisma.UserCVUncheckedCreateWithoutEducationsInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutEducationsInput
+  connect?: Prisma.UserCVWhereUniqueInput
+}
+
+export type UserCVUpdateOneWithoutEducationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutEducationsInput, Prisma.UserCVUncheckedCreateWithoutEducationsInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutEducationsInput
+  upsert?: Prisma.UserCVUpsertWithoutEducationsInput
+  disconnect?: Prisma.UserCVWhereInput | boolean
+  delete?: Prisma.UserCVWhereInput | boolean
+  connect?: Prisma.UserCVWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserCVUpdateToOneWithWhereWithoutEducationsInput, Prisma.UserCVUpdateWithoutEducationsInput>, Prisma.UserCVUncheckedUpdateWithoutEducationsInput>
+}
+
+export type UserCVCreateNestedOneWithoutCertificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutCertificationsInput, Prisma.UserCVUncheckedCreateWithoutCertificationsInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutCertificationsInput
+  connect?: Prisma.UserCVWhereUniqueInput
+}
+
+export type UserCVUpdateOneWithoutCertificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCVCreateWithoutCertificationsInput, Prisma.UserCVUncheckedCreateWithoutCertificationsInput>
+  connectOrCreate?: Prisma.UserCVCreateOrConnectWithoutCertificationsInput
+  upsert?: Prisma.UserCVUpsertWithoutCertificationsInput
+  disconnect?: Prisma.UserCVWhereInput | boolean
+  delete?: Prisma.UserCVWhereInput | boolean
+  connect?: Prisma.UserCVWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserCVUpdateToOneWithWhereWithoutCertificationsInput, Prisma.UserCVUpdateWithoutCertificationsInput>, Prisma.UserCVUncheckedUpdateWithoutCertificationsInput>
+}
+
 export type UserCVCreateWithoutUserInput = {
   id?: string
   fileUrl: string
@@ -470,6 +562,10 @@ export type UserCVCreateWithoutUserInput = {
   parsedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  skills?: Prisma.UserSkillCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationCreateNestedManyWithoutCvInput
 }
 
 export type UserCVUncheckedCreateWithoutUserInput = {
@@ -480,6 +576,10 @@ export type UserCVUncheckedCreateWithoutUserInput = {
   parsedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceUncheckedCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationUncheckedCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationUncheckedCreateNestedManyWithoutCvInput
 }
 
 export type UserCVCreateOrConnectWithoutUserInput = {
@@ -506,6 +606,10 @@ export type UserCVUpdateWithoutUserInput = {
   parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUpdateManyWithoutCvNestedInput
 }
 
 export type UserCVUncheckedUpdateWithoutUserInput = {
@@ -516,8 +620,356 @@ export type UserCVUncheckedUpdateWithoutUserInput = {
   parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUncheckedUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUncheckedUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUncheckedUpdateManyWithoutCvNestedInput
 }
 
+export type UserCVCreateWithoutSkillsInput = {
+  id?: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  experiences?: Prisma.UserExperienceCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationCreateNestedManyWithoutCvInput
+  user: Prisma.UserCreateNestedOneWithoutUserCVInput
+}
+
+export type UserCVUncheckedCreateWithoutSkillsInput = {
+  id?: string
+  userId: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  experiences?: Prisma.UserExperienceUncheckedCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationUncheckedCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationUncheckedCreateNestedManyWithoutCvInput
+}
+
+export type UserCVCreateOrConnectWithoutSkillsInput = {
+  where: Prisma.UserCVWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutSkillsInput, Prisma.UserCVUncheckedCreateWithoutSkillsInput>
+}
+
+export type UserCVUpsertWithoutSkillsInput = {
+  update: Prisma.XOR<Prisma.UserCVUpdateWithoutSkillsInput, Prisma.UserCVUncheckedUpdateWithoutSkillsInput>
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutSkillsInput, Prisma.UserCVUncheckedCreateWithoutSkillsInput>
+  where?: Prisma.UserCVWhereInput
+}
+
+export type UserCVUpdateToOneWithWhereWithoutSkillsInput = {
+  where?: Prisma.UserCVWhereInput
+  data: Prisma.XOR<Prisma.UserCVUpdateWithoutSkillsInput, Prisma.UserCVUncheckedUpdateWithoutSkillsInput>
+}
+
+export type UserCVUpdateWithoutSkillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.UserExperienceUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUpdateManyWithoutCvNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserCVNestedInput
+}
+
+export type UserCVUncheckedUpdateWithoutSkillsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.UserExperienceUncheckedUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUncheckedUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUncheckedUpdateManyWithoutCvNestedInput
+}
+
+export type UserCVCreateWithoutExperiencesInput = {
+  id?: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.UserSkillCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationCreateNestedManyWithoutCvInput
+  user: Prisma.UserCreateNestedOneWithoutUserCVInput
+}
+
+export type UserCVUncheckedCreateWithoutExperiencesInput = {
+  id?: string
+  userId: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationUncheckedCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationUncheckedCreateNestedManyWithoutCvInput
+}
+
+export type UserCVCreateOrConnectWithoutExperiencesInput = {
+  where: Prisma.UserCVWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutExperiencesInput, Prisma.UserCVUncheckedCreateWithoutExperiencesInput>
+}
+
+export type UserCVUpsertWithoutExperiencesInput = {
+  update: Prisma.XOR<Prisma.UserCVUpdateWithoutExperiencesInput, Prisma.UserCVUncheckedUpdateWithoutExperiencesInput>
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutExperiencesInput, Prisma.UserCVUncheckedCreateWithoutExperiencesInput>
+  where?: Prisma.UserCVWhereInput
+}
+
+export type UserCVUpdateToOneWithWhereWithoutExperiencesInput = {
+  where?: Prisma.UserCVWhereInput
+  data: Prisma.XOR<Prisma.UserCVUpdateWithoutExperiencesInput, Prisma.UserCVUncheckedUpdateWithoutExperiencesInput>
+}
+
+export type UserCVUpdateWithoutExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUpdateManyWithoutCvNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserCVNestedInput
+}
+
+export type UserCVUncheckedUpdateWithoutExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUncheckedUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUncheckedUpdateManyWithoutCvNestedInput
+}
+
+export type UserCVCreateWithoutEducationsInput = {
+  id?: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.UserSkillCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationCreateNestedManyWithoutCvInput
+  user: Prisma.UserCreateNestedOneWithoutUserCVInput
+}
+
+export type UserCVUncheckedCreateWithoutEducationsInput = {
+  id?: string
+  userId: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceUncheckedCreateNestedManyWithoutCvInput
+  certifications?: Prisma.UserCertificationUncheckedCreateNestedManyWithoutCvInput
+}
+
+export type UserCVCreateOrConnectWithoutEducationsInput = {
+  where: Prisma.UserCVWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutEducationsInput, Prisma.UserCVUncheckedCreateWithoutEducationsInput>
+}
+
+export type UserCVUpsertWithoutEducationsInput = {
+  update: Prisma.XOR<Prisma.UserCVUpdateWithoutEducationsInput, Prisma.UserCVUncheckedUpdateWithoutEducationsInput>
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutEducationsInput, Prisma.UserCVUncheckedCreateWithoutEducationsInput>
+  where?: Prisma.UserCVWhereInput
+}
+
+export type UserCVUpdateToOneWithWhereWithoutEducationsInput = {
+  where?: Prisma.UserCVWhereInput
+  data: Prisma.XOR<Prisma.UserCVUpdateWithoutEducationsInput, Prisma.UserCVUncheckedUpdateWithoutEducationsInput>
+}
+
+export type UserCVUpdateWithoutEducationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUpdateManyWithoutCvNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserCVNestedInput
+}
+
+export type UserCVUncheckedUpdateWithoutEducationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUncheckedUpdateManyWithoutCvNestedInput
+  certifications?: Prisma.UserCertificationUncheckedUpdateManyWithoutCvNestedInput
+}
+
+export type UserCVCreateWithoutCertificationsInput = {
+  id?: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.UserSkillCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationCreateNestedManyWithoutCvInput
+  user: Prisma.UserCreateNestedOneWithoutUserCVInput
+}
+
+export type UserCVUncheckedCreateWithoutCertificationsInput = {
+  id?: string
+  userId: string
+  fileUrl: string
+  fileName: string
+  fileSize: number
+  parsedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  skills?: Prisma.UserSkillUncheckedCreateNestedManyWithoutCvInput
+  experiences?: Prisma.UserExperienceUncheckedCreateNestedManyWithoutCvInput
+  educations?: Prisma.UserEducationUncheckedCreateNestedManyWithoutCvInput
+}
+
+export type UserCVCreateOrConnectWithoutCertificationsInput = {
+  where: Prisma.UserCVWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutCertificationsInput, Prisma.UserCVUncheckedCreateWithoutCertificationsInput>
+}
+
+export type UserCVUpsertWithoutCertificationsInput = {
+  update: Prisma.XOR<Prisma.UserCVUpdateWithoutCertificationsInput, Prisma.UserCVUncheckedUpdateWithoutCertificationsInput>
+  create: Prisma.XOR<Prisma.UserCVCreateWithoutCertificationsInput, Prisma.UserCVUncheckedCreateWithoutCertificationsInput>
+  where?: Prisma.UserCVWhereInput
+}
+
+export type UserCVUpdateToOneWithWhereWithoutCertificationsInput = {
+  where?: Prisma.UserCVWhereInput
+  data: Prisma.XOR<Prisma.UserCVUpdateWithoutCertificationsInput, Prisma.UserCVUncheckedUpdateWithoutCertificationsInput>
+}
+
+export type UserCVUpdateWithoutCertificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUpdateManyWithoutCvNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutUserCVNestedInput
+}
+
+export type UserCVUncheckedUpdateWithoutCertificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  fileName?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSize?: Prisma.IntFieldUpdateOperationsInput | number
+  parsedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  skills?: Prisma.UserSkillUncheckedUpdateManyWithoutCvNestedInput
+  experiences?: Prisma.UserExperienceUncheckedUpdateManyWithoutCvNestedInput
+  educations?: Prisma.UserEducationUncheckedUpdateManyWithoutCvNestedInput
+}
+
+
+/**
+ * Count Type UserCVCountOutputType
+ */
+
+export type UserCVCountOutputType = {
+  skills: number
+  experiences: number
+  educations: number
+  certifications: number
+}
+
+export type UserCVCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  skills?: boolean | UserCVCountOutputTypeCountSkillsArgs
+  experiences?: boolean | UserCVCountOutputTypeCountExperiencesArgs
+  educations?: boolean | UserCVCountOutputTypeCountEducationsArgs
+  certifications?: boolean | UserCVCountOutputTypeCountCertificationsArgs
+}
+
+/**
+ * UserCVCountOutputType without action
+ */
+export type UserCVCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCVCountOutputType
+   */
+  select?: Prisma.UserCVCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCVCountOutputType without action
+ */
+export type UserCVCountOutputTypeCountSkillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserSkillWhereInput
+}
+
+/**
+ * UserCVCountOutputType without action
+ */
+export type UserCVCountOutputTypeCountExperiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserExperienceWhereInput
+}
+
+/**
+ * UserCVCountOutputType without action
+ */
+export type UserCVCountOutputTypeCountEducationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserEducationWhereInput
+}
+
+/**
+ * UserCVCountOutputType without action
+ */
+export type UserCVCountOutputTypeCountCertificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCertificationWhereInput
+}
 
 
 export type UserCVSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -529,7 +981,12 @@ export type UserCVSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   parsedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  skills?: boolean | Prisma.UserCV$skillsArgs<ExtArgs>
+  experiences?: boolean | Prisma.UserCV$experiencesArgs<ExtArgs>
+  educations?: boolean | Prisma.UserCV$educationsArgs<ExtArgs>
+  certifications?: boolean | Prisma.UserCV$certificationsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCVCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userCV"]>
 
 export type UserCVSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -569,7 +1026,12 @@ export type UserCVSelectScalar = {
 
 export type UserCVOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fileUrl" | "fileName" | "fileSize" | "parsedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["userCV"]>
 export type UserCVInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  skills?: boolean | Prisma.UserCV$skillsArgs<ExtArgs>
+  experiences?: boolean | Prisma.UserCV$experiencesArgs<ExtArgs>
+  educations?: boolean | Prisma.UserCV$educationsArgs<ExtArgs>
+  certifications?: boolean | Prisma.UserCV$certificationsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCVCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserCVIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -581,6 +1043,10 @@ export type UserCVIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $UserCVPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserCV"
   objects: {
+    skills: Prisma.$UserSkillPayload<ExtArgs>[]
+    experiences: Prisma.$UserExperiencePayload<ExtArgs>[]
+    educations: Prisma.$UserEducationPayload<ExtArgs>[]
+    certifications: Prisma.$UserCertificationPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -986,6 +1452,10 @@ readonly fields: UserCVFieldRefs;
  */
 export interface Prisma__UserCVClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  skills<T extends Prisma.UserCV$skillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserCV$skillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSkillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  experiences<T extends Prisma.UserCV$experiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserCV$experiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  educations<T extends Prisma.UserCV$educationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserCV$educationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserEducationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  certifications<T extends Prisma.UserCV$certificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserCV$certificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCertificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1422,6 +1892,102 @@ export type UserCVDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many UserCVS to delete.
    */
   limit?: number
+}
+
+/**
+ * UserCV.skills
+ */
+export type UserCV$skillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserSkill
+   */
+  select?: Prisma.UserSkillSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserSkill
+   */
+  omit?: Prisma.UserSkillOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserSkillInclude<ExtArgs> | null
+  where?: Prisma.UserSkillWhereInput
+  orderBy?: Prisma.UserSkillOrderByWithRelationInput | Prisma.UserSkillOrderByWithRelationInput[]
+  cursor?: Prisma.UserSkillWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserSkillScalarFieldEnum | Prisma.UserSkillScalarFieldEnum[]
+}
+
+/**
+ * UserCV.experiences
+ */
+export type UserCV$experiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserExperience
+   */
+  select?: Prisma.UserExperienceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserExperience
+   */
+  omit?: Prisma.UserExperienceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserExperienceInclude<ExtArgs> | null
+  where?: Prisma.UserExperienceWhereInput
+  orderBy?: Prisma.UserExperienceOrderByWithRelationInput | Prisma.UserExperienceOrderByWithRelationInput[]
+  cursor?: Prisma.UserExperienceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserExperienceScalarFieldEnum | Prisma.UserExperienceScalarFieldEnum[]
+}
+
+/**
+ * UserCV.educations
+ */
+export type UserCV$educationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserEducation
+   */
+  select?: Prisma.UserEducationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserEducation
+   */
+  omit?: Prisma.UserEducationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserEducationInclude<ExtArgs> | null
+  where?: Prisma.UserEducationWhereInput
+  orderBy?: Prisma.UserEducationOrderByWithRelationInput | Prisma.UserEducationOrderByWithRelationInput[]
+  cursor?: Prisma.UserEducationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserEducationScalarFieldEnum | Prisma.UserEducationScalarFieldEnum[]
+}
+
+/**
+ * UserCV.certifications
+ */
+export type UserCV$certificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCertification
+   */
+  select?: Prisma.UserCertificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCertification
+   */
+  omit?: Prisma.UserCertificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCertificationInclude<ExtArgs> | null
+  where?: Prisma.UserCertificationWhereInput
+  orderBy?: Prisma.UserCertificationOrderByWithRelationInput | Prisma.UserCertificationOrderByWithRelationInput[]
+  cursor?: Prisma.UserCertificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCertificationScalarFieldEnum | Prisma.UserCertificationScalarFieldEnum[]
 }
 
 /**

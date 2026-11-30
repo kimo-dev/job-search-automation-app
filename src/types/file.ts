@@ -4,13 +4,13 @@ import z, { string } from "zod";
 import { GlobalFields } from "./global";
 
 const AcceptedTypes = ["pdf", "doc", "docx"];
-const MX_File_Sise = 10 * 1024 * 1024;
+const MAX_File_Size = 10 * 1024 * 1024;
 const isFile = (value: unknown): value is File =>
     typeof File !== "undefined" && value instanceof File;
 
 // export const SingleFileValidation = z.instanceof(File)
 //             .refine((file) => AcceptedTypes.includes(file.type), { message: "Invalid document file type" })
-//             .refine((file) => file.size <= MX_File_Sise, {
+//             .refine((file) => file.size <= MAX_File_Size, {
 //                 message: "File size should not excceed 10MB"
 
 // });
@@ -26,7 +26,7 @@ export const DocumentSchemaValidation = z.object({
         });
         return
     }
-    if (cv_file.size > MX_File_Sise) {
+    if (cv_file.size > MAX_File_Size) {
         ctx.addIssue({
             code: "custom",
             path: ["cv_file"],

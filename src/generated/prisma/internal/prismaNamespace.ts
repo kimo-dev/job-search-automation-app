@@ -1029,6 +1029,7 @@ export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[key
 export const UserSkillScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  cvId: 'cvId',
   skillName: 'skillName',
   proficiency: 'proficiency',
   yearsExp: 'yearsExp',
@@ -1042,6 +1043,7 @@ export type UserSkillScalarFieldEnum = (typeof UserSkillScalarFieldEnum)[keyof t
 export const UserExperienceScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  cvId: 'cvId',
   jobTitle: 'jobTitle',
   companyName: 'companyName',
   startDate: 'startDate',
@@ -1058,6 +1060,7 @@ export type UserExperienceScalarFieldEnum = (typeof UserExperienceScalarFieldEnu
 export const UserEducationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  cvId: 'cvId',
   degree: 'degree',
   fieldOfStudy: 'fieldOfStudy',
   institution: 'institution',
@@ -1073,6 +1076,7 @@ export type UserEducationScalarFieldEnum = (typeof UserEducationScalarFieldEnum)
 export const UserCertificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  cvId: 'cvId',
   certName: 'certName',
   issuer: 'issuer',
   issuedAt: 'issuedAt',

@@ -141,13 +141,11 @@ export class UserService {
     }
     
 
-    static async deleteUserMetada(userId: string, cvId: string): Promise<void> {
+    static async deleteUserMetadata(userId: string, cvId: string): Promise<void> {
         const cv = await UserRepository.getUserCVById(userId, cvId);
 
-        if (!cv) {
-            throw new NotFoundException("CV not found");
-        }
-        await UserRepository.deleteUserMetada(userId, cvId);
+        
+        await UserRepository.deleteUserMetadata(userId, cvId);
         await FileStorageService.DeleteFromStorage(cv.fileUrl);
     }
 }

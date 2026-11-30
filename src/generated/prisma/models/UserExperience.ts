@@ -27,6 +27,7 @@ export type AggregateUserExperience = {
 export type UserExperienceMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   jobTitle: string | null
   companyName: string | null
   startDate: Date | null
@@ -40,6 +41,7 @@ export type UserExperienceMinAggregateOutputType = {
 export type UserExperienceMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  cvId: string | null
   jobTitle: string | null
   companyName: string | null
   startDate: Date | null
@@ -53,6 +55,7 @@ export type UserExperienceMaxAggregateOutputType = {
 export type UserExperienceCountAggregateOutputType = {
   id: number
   userId: number
+  cvId: number
   jobTitle: number
   companyName: number
   startDate: number
@@ -68,6 +71,7 @@ export type UserExperienceCountAggregateOutputType = {
 export type UserExperienceMinAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   jobTitle?: true
   companyName?: true
   startDate?: true
@@ -81,6 +85,7 @@ export type UserExperienceMinAggregateInputType = {
 export type UserExperienceMaxAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   jobTitle?: true
   companyName?: true
   startDate?: true
@@ -94,6 +99,7 @@ export type UserExperienceMaxAggregateInputType = {
 export type UserExperienceCountAggregateInputType = {
   id?: true
   userId?: true
+  cvId?: true
   jobTitle?: true
   companyName?: true
   startDate?: true
@@ -180,6 +186,7 @@ export type UserExperienceGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type UserExperienceGroupByOutputType = {
   id: string
   userId: string
+  cvId: string | null
   jobTitle: string
   companyName: string
   startDate: Date | null
@@ -214,6 +221,7 @@ export type UserExperienceWhereInput = {
   NOT?: Prisma.UserExperienceWhereInput | Prisma.UserExperienceWhereInput[]
   id?: Prisma.StringFilter<"UserExperience"> | string
   userId?: Prisma.StringFilter<"UserExperience"> | string
+  cvId?: Prisma.StringNullableFilter<"UserExperience"> | string | null
   jobTitle?: Prisma.StringFilter<"UserExperience"> | string
   companyName?: Prisma.StringFilter<"UserExperience"> | string
   startDate?: Prisma.DateTimeNullableFilter<"UserExperience"> | Date | string | null
@@ -223,11 +231,13 @@ export type UserExperienceWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"UserExperience"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserExperience"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
 }
 
 export type UserExperienceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -237,14 +247,17 @@ export type UserExperienceOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  cv?: Prisma.UserCVOrderByWithRelationInput
 }
 
 export type UserExperienceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  userId_companyName_startDate?: Prisma.UserExperienceUserIdCompanyNameStartDateCompoundUniqueInput
   AND?: Prisma.UserExperienceWhereInput | Prisma.UserExperienceWhereInput[]
   OR?: Prisma.UserExperienceWhereInput[]
   NOT?: Prisma.UserExperienceWhereInput | Prisma.UserExperienceWhereInput[]
   userId?: Prisma.StringFilter<"UserExperience"> | string
+  cvId?: Prisma.StringNullableFilter<"UserExperience"> | string | null
   jobTitle?: Prisma.StringFilter<"UserExperience"> | string
   companyName?: Prisma.StringFilter<"UserExperience"> | string
   startDate?: Prisma.DateTimeNullableFilter<"UserExperience"> | Date | string | null
@@ -254,11 +267,13 @@ export type UserExperienceWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"UserExperience"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserExperience"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+  cv?: Prisma.XOR<Prisma.UserCVNullableScalarRelationFilter, Prisma.UserCVWhereInput> | null
+}, "id" | "userId_companyName_startDate">
 
 export type UserExperienceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrderInput | Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -278,6 +293,7 @@ export type UserExperienceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserExperienceScalarWhereWithAggregatesInput | Prisma.UserExperienceScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"UserExperience"> | string
   userId?: Prisma.StringWithAggregatesFilter<"UserExperience"> | string
+  cvId?: Prisma.StringNullableWithAggregatesFilter<"UserExperience"> | string | null
   jobTitle?: Prisma.StringWithAggregatesFilter<"UserExperience"> | string
   companyName?: Prisma.StringWithAggregatesFilter<"UserExperience"> | string
   startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"UserExperience"> | Date | string | null
@@ -299,11 +315,13 @@ export type UserExperienceCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutExperiencesInput
+  cv?: Prisma.UserCVCreateNestedOneWithoutExperiencesInput
 }
 
 export type UserExperienceUncheckedCreateInput = {
   id?: string
   userId: string
+  cvId?: string | null
   jobTitle: string
   companyName: string
   startDate?: Date | string | null
@@ -325,11 +343,13 @@ export type UserExperienceUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutExperiencesNestedInput
+  cv?: Prisma.UserCVUpdateOneWithoutExperiencesNestedInput
 }
 
 export type UserExperienceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -343,6 +363,7 @@ export type UserExperienceUncheckedUpdateInput = {
 export type UserExperienceCreateManyInput = {
   id?: string
   userId: string
+  cvId?: string | null
   jobTitle: string
   companyName: string
   startDate?: Date | string | null
@@ -368,6 +389,7 @@ export type UserExperienceUpdateManyMutationInput = {
 export type UserExperienceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -388,9 +410,16 @@ export type UserExperienceOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserExperienceUserIdCompanyNameStartDateCompoundUniqueInput = {
+  userId: string
+  companyName: string
+  startDate: Date | string
+}
+
 export type UserExperienceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -404,6 +433,7 @@ export type UserExperienceCountOrderByAggregateInput = {
 export type UserExperienceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -417,6 +447,7 @@ export type UserExperienceMaxOrderByAggregateInput = {
 export type UserExperienceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  cvId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
@@ -469,6 +500,48 @@ export type UserExperienceUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserExperienceScalarWhereInput | Prisma.UserExperienceScalarWhereInput[]
 }
 
+export type UserExperienceCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserExperienceCreateWithoutCvInput, Prisma.UserExperienceUncheckedCreateWithoutCvInput> | Prisma.UserExperienceCreateWithoutCvInput[] | Prisma.UserExperienceUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserExperienceCreateOrConnectWithoutCvInput | Prisma.UserExperienceCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserExperienceCreateManyCvInputEnvelope
+  connect?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+}
+
+export type UserExperienceUncheckedCreateNestedManyWithoutCvInput = {
+  create?: Prisma.XOR<Prisma.UserExperienceCreateWithoutCvInput, Prisma.UserExperienceUncheckedCreateWithoutCvInput> | Prisma.UserExperienceCreateWithoutCvInput[] | Prisma.UserExperienceUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserExperienceCreateOrConnectWithoutCvInput | Prisma.UserExperienceCreateOrConnectWithoutCvInput[]
+  createMany?: Prisma.UserExperienceCreateManyCvInputEnvelope
+  connect?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+}
+
+export type UserExperienceUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserExperienceCreateWithoutCvInput, Prisma.UserExperienceUncheckedCreateWithoutCvInput> | Prisma.UserExperienceCreateWithoutCvInput[] | Prisma.UserExperienceUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserExperienceCreateOrConnectWithoutCvInput | Prisma.UserExperienceCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserExperienceUpsertWithWhereUniqueWithoutCvInput | Prisma.UserExperienceUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserExperienceCreateManyCvInputEnvelope
+  set?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  disconnect?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  delete?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  connect?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  update?: Prisma.UserExperienceUpdateWithWhereUniqueWithoutCvInput | Prisma.UserExperienceUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserExperienceUpdateManyWithWhereWithoutCvInput | Prisma.UserExperienceUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserExperienceScalarWhereInput | Prisma.UserExperienceScalarWhereInput[]
+}
+
+export type UserExperienceUncheckedUpdateManyWithoutCvNestedInput = {
+  create?: Prisma.XOR<Prisma.UserExperienceCreateWithoutCvInput, Prisma.UserExperienceUncheckedCreateWithoutCvInput> | Prisma.UserExperienceCreateWithoutCvInput[] | Prisma.UserExperienceUncheckedCreateWithoutCvInput[]
+  connectOrCreate?: Prisma.UserExperienceCreateOrConnectWithoutCvInput | Prisma.UserExperienceCreateOrConnectWithoutCvInput[]
+  upsert?: Prisma.UserExperienceUpsertWithWhereUniqueWithoutCvInput | Prisma.UserExperienceUpsertWithWhereUniqueWithoutCvInput[]
+  createMany?: Prisma.UserExperienceCreateManyCvInputEnvelope
+  set?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  disconnect?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  delete?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  connect?: Prisma.UserExperienceWhereUniqueInput | Prisma.UserExperienceWhereUniqueInput[]
+  update?: Prisma.UserExperienceUpdateWithWhereUniqueWithoutCvInput | Prisma.UserExperienceUpdateWithWhereUniqueWithoutCvInput[]
+  updateMany?: Prisma.UserExperienceUpdateManyWithWhereWithoutCvInput | Prisma.UserExperienceUpdateManyWithWhereWithoutCvInput[]
+  deleteMany?: Prisma.UserExperienceScalarWhereInput | Prisma.UserExperienceScalarWhereInput[]
+}
+
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
@@ -483,10 +556,12 @@ export type UserExperienceCreateWithoutUserInput = {
   description: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  cv?: Prisma.UserCVCreateNestedOneWithoutExperiencesInput
 }
 
 export type UserExperienceUncheckedCreateWithoutUserInput = {
   id?: string
+  cvId?: string | null
   jobTitle: string
   companyName: string
   startDate?: Date | string | null
@@ -529,6 +604,7 @@ export type UserExperienceScalarWhereInput = {
   NOT?: Prisma.UserExperienceScalarWhereInput | Prisma.UserExperienceScalarWhereInput[]
   id?: Prisma.StringFilter<"UserExperience"> | string
   userId?: Prisma.StringFilter<"UserExperience"> | string
+  cvId?: Prisma.StringNullableFilter<"UserExperience"> | string | null
   jobTitle?: Prisma.StringFilter<"UserExperience"> | string
   companyName?: Prisma.StringFilter<"UserExperience"> | string
   startDate?: Prisma.DateTimeNullableFilter<"UserExperience"> | Date | string | null
@@ -539,8 +615,61 @@ export type UserExperienceScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"UserExperience"> | Date | string
 }
 
+export type UserExperienceCreateWithoutCvInput = {
+  id?: string
+  jobTitle: string
+  companyName: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent: boolean
+  description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutExperiencesInput
+}
+
+export type UserExperienceUncheckedCreateWithoutCvInput = {
+  id?: string
+  userId: string
+  jobTitle: string
+  companyName: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent: boolean
+  description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserExperienceCreateOrConnectWithoutCvInput = {
+  where: Prisma.UserExperienceWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserExperienceCreateWithoutCvInput, Prisma.UserExperienceUncheckedCreateWithoutCvInput>
+}
+
+export type UserExperienceCreateManyCvInputEnvelope = {
+  data: Prisma.UserExperienceCreateManyCvInput | Prisma.UserExperienceCreateManyCvInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserExperienceUpsertWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserExperienceWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserExperienceUpdateWithoutCvInput, Prisma.UserExperienceUncheckedUpdateWithoutCvInput>
+  create: Prisma.XOR<Prisma.UserExperienceCreateWithoutCvInput, Prisma.UserExperienceUncheckedCreateWithoutCvInput>
+}
+
+export type UserExperienceUpdateWithWhereUniqueWithoutCvInput = {
+  where: Prisma.UserExperienceWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserExperienceUpdateWithoutCvInput, Prisma.UserExperienceUncheckedUpdateWithoutCvInput>
+}
+
+export type UserExperienceUpdateManyWithWhereWithoutCvInput = {
+  where: Prisma.UserExperienceScalarWhereInput
+  data: Prisma.XOR<Prisma.UserExperienceUpdateManyMutationInput, Prisma.UserExperienceUncheckedUpdateManyWithoutCvInput>
+}
+
 export type UserExperienceCreateManyUserInput = {
   id?: string
+  cvId?: string | null
   jobTitle: string
   companyName: string
   startDate?: Date | string | null
@@ -561,10 +690,12 @@ export type UserExperienceUpdateWithoutUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cv?: Prisma.UserCVUpdateOneWithoutExperiencesNestedInput
 }
 
 export type UserExperienceUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -577,6 +708,59 @@ export type UserExperienceUncheckedUpdateWithoutUserInput = {
 
 export type UserExperienceUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserExperienceCreateManyCvInput = {
+  id?: string
+  userId: string
+  jobTitle: string
+  companyName: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent: boolean
+  description: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserExperienceUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutExperiencesNestedInput
+}
+
+export type UserExperienceUncheckedUpdateWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserExperienceUncheckedUpdateManyWithoutCvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   companyName?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -592,6 +776,7 @@ export type UserExperienceUncheckedUpdateManyWithoutUserInput = {
 export type UserExperienceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   jobTitle?: boolean
   companyName?: boolean
   startDate?: boolean
@@ -601,11 +786,13 @@ export type UserExperienceSelect<ExtArgs extends runtime.Types.Extensions.Intern
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserExperience$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userExperience"]>
 
 export type UserExperienceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   jobTitle?: boolean
   companyName?: boolean
   startDate?: boolean
@@ -615,11 +802,13 @@ export type UserExperienceSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserExperience$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userExperience"]>
 
 export type UserExperienceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   jobTitle?: boolean
   companyName?: boolean
   startDate?: boolean
@@ -629,11 +818,13 @@ export type UserExperienceSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserExperience$cvArgs<ExtArgs>
 }, ExtArgs["result"]["userExperience"]>
 
 export type UserExperienceSelectScalar = {
   id?: boolean
   userId?: boolean
+  cvId?: boolean
   jobTitle?: boolean
   companyName?: boolean
   startDate?: boolean
@@ -644,25 +835,30 @@ export type UserExperienceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "jobTitle" | "companyName" | "startDate" | "endDate" | "isCurrent" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["userExperience"]>
+export type UserExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "cvId" | "jobTitle" | "companyName" | "startDate" | "endDate" | "isCurrent" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["userExperience"]>
 export type UserExperienceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserExperience$cvArgs<ExtArgs>
 }
 export type UserExperienceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserExperience$cvArgs<ExtArgs>
 }
 export type UserExperienceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  cv?: boolean | Prisma.UserExperience$cvArgs<ExtArgs>
 }
 
 export type $UserExperiencePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserExperience"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    cv: Prisma.$UserCVPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    cvId: string | null
     jobTitle: string
     companyName: string
     startDate: Date | null
@@ -1066,6 +1262,7 @@ readonly fields: UserExperienceFieldRefs;
 export interface Prisma__UserExperienceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  cv<T extends Prisma.UserExperience$cvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserExperience$cvArgs<ExtArgs>>): Prisma.Prisma__UserCVClient<runtime.Types.Result.GetResult<Prisma.$UserCVPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1097,6 +1294,7 @@ export interface Prisma__UserExperienceClient<T, Null = never, ExtArgs extends r
 export interface UserExperienceFieldRefs {
   readonly id: Prisma.FieldRef<"UserExperience", 'String'>
   readonly userId: Prisma.FieldRef<"UserExperience", 'String'>
+  readonly cvId: Prisma.FieldRef<"UserExperience", 'String'>
   readonly jobTitle: Prisma.FieldRef<"UserExperience", 'String'>
   readonly companyName: Prisma.FieldRef<"UserExperience", 'String'>
   readonly startDate: Prisma.FieldRef<"UserExperience", 'DateTime'>
@@ -1503,6 +1701,25 @@ export type UserExperienceDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many UserExperiences to delete.
    */
   limit?: number
+}
+
+/**
+ * UserExperience.cv
+ */
+export type UserExperience$cvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCV
+   */
+  select?: Prisma.UserCVSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCV
+   */
+  omit?: Prisma.UserCVOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCVInclude<ExtArgs> | null
+  where?: Prisma.UserCVWhereInput
 }
 
 /**

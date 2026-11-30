@@ -9,7 +9,7 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/cv/[cvId]">>(asyn
         if (!cvId) {
             return NextResponse.json({ success: false, error: "CV ID is required" }, { status: 400 });
         }
-        await UserService.deleteUserMetada(user.userId, cvId);
+        await UserService.deleteUserMetadata(user.userId, cvId);
         return NextResponse.json({ success: true,  message: "CV Metada deleted successfully" }, { status: 200 });
     } catch (error) {
         

@@ -14,7 +14,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
         return NextResponse.json({ success: true, userCV, message: "CV metadata retrieved" }, { status: 200 });
     } catch (error: any) {
         if(error instanceof NotFoundException){
-            return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+            return NextResponse.json({ success: false, error: error.message }, { status: 404 });
         }
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the CV metadata retrieved!" }, { status: 500 });
     }
