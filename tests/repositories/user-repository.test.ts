@@ -30,6 +30,7 @@ jest.mock("@/lib/prisma", () => ({
 describe("User repository test", () => {
     const mockedUserId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
     const mockedSkillId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
+    const mockedCvId = "9f8df8dd-b4c1-4e72-8fa7-4f87d39b02ab";
     const prismaError = new clientPrisma.PrismaClientKnownRequestError(
         "Record not found",
         {
@@ -44,6 +45,7 @@ describe("User repository test", () => {
     const mockedReturnedSkill: UserSkill = {
         id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
         userId: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
+        cvId: mockedCvId,
         skillName: "JavaScript",
         proficiency: "expert",
         yearsExp: 5,
@@ -75,6 +77,7 @@ describe("User repository test", () => {
     const mockedReturnedUserExperience: UserExperience = {
         id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
         userId: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
+        cvId: mockedCvId,
         jobTitle: "Senior Software Engineer",
         companyName: "expert",
         startDate: new Date("2026-10-19T21:08:32.275Z"),
@@ -166,6 +169,7 @@ describe("User repository test", () => {
                 {
                     id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
                     userId: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
+                    cvId: mockedCvId,
                     skillName: "JavaScript",
                     proficiency: "expert",
                     yearsExp: 5,
@@ -275,6 +279,7 @@ describe("User repository test", () => {
                 {
                     id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
                     userId: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
+                    cvId: mockedCvId,
                     jobTitle: "Senior Software Engineer",
                     companyName: "expert",
                     startDate: new Date("2026-10-19T21:08:32.275Z"),

@@ -57,6 +57,7 @@ const createRequest = (route: string, method: string, body?: object,): NextReque
 
 
 describe("testing user api endpoints", () => {
+    const mockedCvId = "9f8df8dd-b4c1-4e72-8fa7-4f87d39b02ab";
     const mockedUser = {
         userId: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
         email: "test@example.com",
@@ -87,6 +88,7 @@ describe("testing user api endpoints", () => {
     const mockedExperience: UserExperience = {
         id: "51e89c26-72ec-4e27-b606-a4899cbdce15",
         userId: mockedUser.userId,
+        cvId: mockedCvId,
         jobTitle: "Software Engineer",
         companyName: "Test Company",
         startDate: new Date("2023-01-01"),
@@ -108,6 +110,7 @@ describe("testing user api endpoints", () => {
     const mockedskill: UserSkill = {
         id: "607d7ba3-af5a-48a0-833b-d6f85cb83721",
         userId: mockedUser.userId,
+        cvId: mockedCvId,
         skillName: "Python",
         proficiency: "Beginner",
         yearsExp: 1,
