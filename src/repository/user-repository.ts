@@ -342,7 +342,6 @@ export class UserRepository {
     }
 
     static async saveExtractedData(parsedData: ParsedCvData, fileInfo: ReturnedSaveToStorageType, userId: string): Promise<UserCV> {
-        console.log("parseddata", parsedData);
         return await prisma.$transaction(async (tx) => {
             let savedCV: UserCV;
             try {

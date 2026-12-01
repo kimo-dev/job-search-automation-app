@@ -20,7 +20,7 @@ jest.mock("@/services/user-service", () => ({
     UserService: {
         uploadAndParse: jest.fn(),
         getUserCV: jest.fn(),
-        deleteUserMetada: jest.fn()
+        deleteUserMetadata: jest.fn()
     }
 }));
 
@@ -146,7 +146,7 @@ describe("testing user cv api endpoints", () => {
 
             const response = await UserCvGET(request, {});
             const result = await response.json();
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(404);
             expect(result.success).toBe(false);
             expect(result.error).toBe("Your cv was not found. Try uploading One");
 
@@ -196,7 +196,8 @@ describe("testing user cv api endpoints", () => {
         });
         it.each([
             ["PDF", "cv.pdf", "application/pdf"],
-            ["DOC", "cv.doc", "application/msword"]
+            ["DOC", "cv.doc", "application/msword"],
+            ["DOCX", "cv.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
         ])("should upload and parse a valid %s CV", async (_, fileName, mimeType) => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.uploadAndParse as jest.Mock).mockResolvedValue(mockedReturnedParsedData);
@@ -209,7 +210,7 @@ describe("testing user cv api endpoints", () => {
             const response = await UserCvPOST(request, {});
             const result = await response.json();
 
-            expect(response.status).toBe(200);
+            expect(response.status).toBe(201);
             expect(result.success).toBe(true);
             expect(result.message).toBe("CV metadata retrieved");
             expect(result.result).toEqual(mockedReturnedParsedData);
@@ -357,7 +358,7 @@ describe("testing user cv api endpoints", () => {
     describe("DELTE user cv api endpoints /api/users/cv", () => {
         it("should delete a user cv successfully", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
-            (UserService.deleteUserMetada as jest.Mock).mockResolvedValue(undefined);
+            (UserService.deleteUserMetadata as jest.Mock).mockResolvedValue(undefined);
 
             const request = createRequest(
                 "DELETE",
@@ -371,7 +372,7 @@ describe("testing user cv api endpoints", () => {
             expect(responseBody.success).toBe(true);
             expect(responseBody.message).toBe("CV Metada deleted successfully");
 
-            expect(UserService.deleteUserMetada).toHaveBeenCalledWith(
+            expect(UserService.deleteUserMetadata).toHaveBeenCalledWith(
                 mockedUser.userId,
                 mockedUserCVId
             );
@@ -390,7 +391,7 @@ describe("testing user cv api endpoints", () => {
             expect(response.status).toBe(401);
             expect(result.success).toBe(false);
 
-            expect(UserService.deleteUserMetada)
+            expect(UserService.deleteUserMetadata)
                 .not.toHaveBeenCalled();
         });
         it("should return 400 if CV ID is missing", async () => {
@@ -405,7 +406,7 @@ describe("testing user cv api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("CV ID is required");
 
-            expect(UserService.deleteUserMetada)
+            expect(UserService.deleteUserMetadata)
                 .not.toHaveBeenCalled();
         });
         it("should return 404 if the CV metadata is not found", async () => {
@@ -417,7 +418,7 @@ describe("testing user cv api endpoints", () => {
                 "CV not found"
             );
 
-            (UserService.deleteUserMetada as jest.Mock)
+            (UserService.deleteUserMetadata as jest.Mock)
                 .mockRejectedValue(exception);
 
             const request = createRequest("DELETE", `/api/users/cv/${mockedUserCVId}`);
@@ -432,7 +433,7 @@ describe("testing user cv api endpoints", () => {
         });
         it("should return 500 if any error occurs", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
-            (UserService.deleteUserMetada as jest.Mock).mockRejectedValue(
+            (UserService.deleteUserMetadata as jest.Mock).mockRejectedValue(
                 new Error("Database error")
             );
 
@@ -450,7 +451,7 @@ describe("testing user cv api endpoints", () => {
             expect(responseBody.error).toBe(
                 "Something went wrong while Deleting CV Metadata."
             );
-            expect(UserService.deleteUserMetada).toHaveBeenCalledWith(
+            expect(UserService.deleteUserMetadata).toHaveBeenCalledWith(
                 mockedUser.userId,
                 mockedUserCVId
             );

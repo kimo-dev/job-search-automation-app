@@ -4,6 +4,10 @@ import { UserRepository } from "@/repository/user-repository";
 import { UserService } from "@/services/user-service";
 import { createSkillSchema, createUserExperienceSchema, updateSkillSchema, updateUserExperienceSchema } from "@/types/user";
 
+jest.mock("@/utils/cvParser", () => ({
+    parseCV: jest.fn(),
+}));
+
 jest.mock("@/repository/user-repository", () => ({
     UserRepository: {
         findProfileById: jest.fn(),
