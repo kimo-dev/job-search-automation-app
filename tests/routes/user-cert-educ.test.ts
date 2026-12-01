@@ -49,11 +49,13 @@ describe("testing user education and certification api endpoints", () => {
         email: "test@example.com",
         role: "USER"
     };
+    const mockedCvId = "9f8df8dd-b4c1-4e72-8fa7-4f87d39b02ab";
     const mockedUserEducationId = "2edb5897-bccf-4fc4-a1f1-dd36574f6445";
     const mockedUserEducation: UserEducation =
     {
         id: "2edb5897-bccf-4fc4-a1f1-dd36574f6445",
         userId: mockedUser.userId,
+        cvId: mockedCvId,
         degree: "Master of Science",
         fieldOfStudy: "Computer Science",
         institution: "University of Washington",
@@ -88,6 +90,7 @@ describe("testing user education and certification api endpoints", () => {
     {
         id: "0eeb9e9d-1750-4904-96b9-f3bbc1fddc34",
         userId: mockedUser.userId,
+        cvId: mockedCvId,
         certName: "Certification1",
         issuer: "SE2",
         issuedAt: new Date("2026-11-04 00:00:00"),

@@ -169,7 +169,7 @@ describe("UserService uploadAndParse function test", () => {
                     ReturnType<typeof UserRepository.getUserCVById>
                 >,
             );
-            deleteUserMetadataSpy.mockResolvedValue(undefined);
+            deleteUserMetadataSpy.mockResolvedValue("deleted");
             deleteFromStorageSpy.mockResolvedValue(undefined);
 
             await UserService.deleteUserMetadata(mockedUserId, mockedCvId);
