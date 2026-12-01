@@ -94,10 +94,51 @@ describe("User repository user cv function tests", () => {
         fileSize: 1024,
         buffer: Buffer.from("CV content"),
     };
+    const mockTx = {
+        userCV: {
+            create: jest.fn(),
+            findFirst: jest.fn(),
+            delete: jest.fn(),
+        },
+        userSkill: {
+            createMany: jest.fn(),
+            deleteMany: jest.fn(),
+        },
+        userExperience: {
+            createMany: jest.fn(),
+            deleteMany: jest.fn(),
+        },
+        userEducation: {
+            createMany: jest.fn(),
+            deleteMany: jest.fn(),
+        },
+        userCertification: {
+            createMany: jest.fn(),
+            deleteMany: jest.fn(),
+        },
+    };
+    const mockInteractiveTransaction = () => {
+        (prisma.$transaction as jest.Mock).mockImplementation(
+            async (callback: (tx: typeof mockTx) => Promise<unknown>) => {
+                if (typeof callback !== "function") {
+                    throw new Error(
+                        "Expected the repository to use an interactive transaction callback"
+                    );
+                }
+                callback(mockTx)
+            }
+        );
+    };
+
     beforeEach(() => {
         jest.clearAllMocks();
-    });
 
+        Object.values(mockTx).forEach((model) => {
+            Object.values(model).forEach((method) => {
+                method.mockReset();
+            });
+        });
+    });
     describe("check already uploaded function test", () => {
         it("should return null when a user have no uploaded cv", async () => {
             (prisma.userCV.findFirst as jest.Mock).mockResolvedValue(null);
@@ -124,52 +165,54 @@ describe("User repository user cv function tests", () => {
         });
     });
     describe("save extracted data repository function test", () => {
-        it("should save cv and extracted sections inside a transaction", async () => {
-            const mockTransaction = [
-                mockCV,
-                { count: 1 },
-                { count: 1 },
-                { count: 1 },
-                { count: 1 },
-            ];
+        beforeEach(() => {
+            mockTx.userCV.create.mockResolvedValue(mockCV);
+            mockTx.userSkill.createMany.mockResolvedValue({ count: 1 });
+            mockTx.userExperience.createMany.mockResolvedValue({ count: 1 });
+            mockTx.userEducation.createMany.mockResolvedValue({ count: 1 });
+            mockTx.userCertification.createMany.mockResolvedValue({ count: 1 });
 
-            (prisma.$transaction as jest.Mock).mockResolvedValue(mockTransaction);
+            mockInteractiveTransaction();
+        });
+        it("creates the CV and extracted metadata in a transaction", async () => {
+            const result = await UserRepository.saveExtractedData(
+                mockParsedData,
+                mockFileInfo,
+                mockUserId
+            );
 
-            jest.mocked(prisma.userCV.create).mockResolvedValue(mockCV);
+            expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+            expect(prisma.$transaction).toHaveBeenCalledWith(
+                expect.any(Function)
+            );
 
-            jest.mocked(prisma.userSkill.createMany).mockResolvedValue({ count: 1 });
-
-            jest.mocked(prisma.userExperience.createMany).mockResolvedValue({ count: 1 });
-
-            jest.mocked(prisma.userEducation.createMany).mockResolvedValue({ count: 1 });
-
-            jest.mocked(prisma.userCertification.createMany).mockResolvedValue({ count: 1 });
-
-            const result = await UserRepository.saveExtractedData(mockParsedData, mockFileInfo, mockUserId);
-
-            expect(prisma.userCV.create).toHaveBeenCalledWith({
+            expect(mockTx.userCV.create).toHaveBeenCalledWith({
                 data: {
                     userId: mockUserId,
                     fileUrl: mockFileInfo.fileKey,
                     fileName: mockFileInfo.fileName,
                     fileSize: mockFileInfo.fileSize,
-                }
+                },
             });
-            expect(prisma.userSkill.createMany).toHaveBeenCalledWith({
+
+            expect(mockTx.userSkill.createMany).toHaveBeenCalledWith({
                 data: [
                     {
                         userId: mockUserId,
+                        cvId: mockCvId,
                         skillName: "JavaScript",
                         proficiency: "advanced",
                         yearsExp: 3,
                     },
                 ],
+                skipDuplicates: true,
             });
 
-            expect(prisma.userExperience.createMany).toHaveBeenCalledWith({
+            expect(mockTx.userExperience.createMany).toHaveBeenCalledWith({
                 data: [
                     {
                         userId: mockUserId,
+                        cvId: mockCvId,
                         jobTitle: "Software Engineer",
                         companyName: "ABC Company",
                         startDate: new Date("2022-01-01"),
@@ -178,12 +221,14 @@ describe("User repository user cv function tests", () => {
                         description: "Developed web applications",
                     },
                 ],
+                skipDuplicates: true,
             });
 
-            expect(prisma.userEducation.createMany).toHaveBeenCalledWith({
+            expect(mockTx.userEducation.createMany).toHaveBeenCalledWith({
                 data: [
                     {
                         userId: mockUserId,
+                        cvId: mockCvId,
                         degree: "Bachelor",
                         fieldOfStudy: "Computer Science",
                         institution: "University",
@@ -191,22 +236,202 @@ describe("User repository user cv function tests", () => {
                         gradDate: new Date("2022-06-01"),
                     },
                 ],
+                skipDuplicates: true,
             });
 
-            expect(prisma.userCertification.createMany).toHaveBeenCalledWith({
+            expect(mockTx.userCertification.createMany).toHaveBeenCalledWith({
                 data: [
                     {
                         userId: mockUserId,
+                        cvId: mockCvId,
                         certName: "AWS Certified",
                         issuer: "Amazon",
                         issuedAt: new Date("2023-01-01"),
                     },
                 ],
+                skipDuplicates: true,
             });
 
-            expect(prisma.$transaction).toHaveBeenCalledTimes(1);
-
             expect(result).toEqual(mockCV);
+        });
+        it("uses fallback values for missing extracted fields", async () => {
+            const parsedDataWithMissingValues = {
+                skills: [
+                    {
+                        skill_name: "JavaScript",
+                        profiency: null,
+                        years_exp: null,
+                    },
+                ],
+                experiences: [
+                    {
+                        job_title: null,
+                        company_name: null,
+                        start_date: new Date("2022-01-01"),
+                        end_date: null,
+                        is_current: null,
+                        description: null,
+                    },
+                ],
+                educations: [
+                    {
+                        degree: null,
+                        field_of_study: null,
+                        institution: null,
+                        description: null,
+                        grad_date: new Date("2022-06-01"),
+                    },
+                ],
+                certifications: [
+                    {
+                        cert_name: "AWS Certified",
+                        issuer: null,
+                        issued_date: new Date("2023-01-01"),
+                    },
+                ],
+            } as unknown as ParsedCvData;
+
+            await UserRepository.saveExtractedData(
+                parsedDataWithMissingValues,
+                mockFileInfo,
+                mockUserId
+            );
+
+            expect(mockTx.userSkill.createMany).toHaveBeenCalledWith({
+                data: [
+                    {
+                        userId: mockUserId,
+                        cvId: mockCvId,
+                        skillName: "JavaScript",
+                        proficiency: "beginner",
+                        yearsExp: 0,
+                    },
+                ],
+                skipDuplicates: true,
+            });
+
+            expect(mockTx.userExperience.createMany).toHaveBeenCalledWith({
+                data: [
+                    {
+                        userId: mockUserId,
+                        cvId: mockCvId,
+                        jobTitle: "Not Specified",
+                        companyName: "Not Specified",
+                        startDate: new Date("2022-01-01"),
+                        endDate: null,
+                        isCurrent: false,
+                        description: "",
+                    },
+                ],
+                skipDuplicates: true,
+            });
+
+            expect(mockTx.userEducation.createMany).toHaveBeenCalledWith({
+                data: [
+                    {
+                        userId: mockUserId,
+                        cvId: mockCvId,
+                        degree: "",
+                        fieldOfStudy: "",
+                        institution: "",
+                        description: "",
+                        gradDate: new Date("2022-06-01"),
+                    },
+                ],
+                skipDuplicates: true,
+            });
+
+            expect(mockTx.userCertification.createMany).toHaveBeenCalledWith({
+                data: [
+                    {
+                        userId: mockUserId,
+                        cvId: mockCvId,
+                        certName: "AWS Certified",
+                        issuer: "",
+                        issuedAt: new Date("2023-01-01"),
+                    },
+                ],
+                skipDuplicates: true,
+            });
+        });
+        it("passes empty arrays to createMany when no extracted entries exist", async () => {
+            const emptyParsedData: ParsedCvData = {
+                skills: [],
+                experiences: [],
+                educations: [],
+                certifications: [],
+            };
+
+            mockTx.userSkill.createMany.mockResolvedValue({ count: 0 });
+            mockTx.userExperience.createMany.mockResolvedValue({ count: 0 });
+            mockTx.userEducation.createMany.mockResolvedValue({ count: 0 });
+            mockTx.userCertification.createMany.mockResolvedValue({ count: 0 });
+
+            await UserRepository.saveExtractedData(
+                emptyParsedData,
+                mockFileInfo,
+                mockUserId
+            );
+
+            expect(mockTx.userSkill.createMany).toHaveBeenCalledWith({
+                data: [],
+                skipDuplicates: true,
+            });
+            expect(mockTx.userExperience.createMany).toHaveBeenCalledWith({
+                data: [],
+                skipDuplicates: true,
+            });
+            expect(mockTx.userEducation.createMany).toHaveBeenCalledWith({
+                data: [],
+                skipDuplicates: true,
+            });
+            expect(mockTx.userCertification.createMany).toHaveBeenCalledWith({
+                data: [],
+                skipDuplicates: true,
+            });
+        });
+        it("converts a P2002 error from CV creation into CVAlreadyUploadedException", async () => {
+            const prismaError =
+                new Prisma.PrismaClientKnownRequestError(
+                    "Unique constraint failed",
+                    {
+                        code: "P2002",
+                        clientVersion: "test",
+                    }
+                );
+
+            mockTx.userCV.create.mockRejectedValue(prismaError);
+
+            await expect(
+                UserRepository.saveExtractedData(
+                    mockParsedData,
+                    mockFileInfo,
+                    mockUserId
+                )
+            ).rejects.toThrow(CVAlreadyUploadedException);
+
+            expect(mockTx.userSkill.createMany).not.toHaveBeenCalled();
+            expect(mockTx.userExperience.createMany).not.toHaveBeenCalled();
+            expect(mockTx.userEducation.createMany).not.toHaveBeenCalled();
+            expect(mockTx.userCertification.createMany).not.toHaveBeenCalled();
+        });
+
+        it("rethrows non-P2002 errors from CV creation", async () => {
+            const error = new Error("Database connection failed");
+            mockTx.userCV.create.mockRejectedValue(error);
+
+            await expect(
+                UserRepository.saveExtractedData(
+                    mockParsedData,
+                    mockFileInfo,
+                    mockUserId
+                )
+            ).rejects.toThrow("Database connection failed");
+
+            expect(mockTx.userSkill.createMany).not.toHaveBeenCalled();
+            expect(mockTx.userExperience.createMany).not.toHaveBeenCalled();
+            expect(mockTx.userEducation.createMany).not.toHaveBeenCalled();
+            expect(mockTx.userCertification.createMany).not.toHaveBeenCalled();
         });
     });
 
@@ -237,91 +462,99 @@ describe("User repository user cv function tests", () => {
         });
 
     });
+    // describe("getUserCVById", () => {
+    //     it("returns the requested CV for the user", async () => {
+    //         (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(mockCV);
+
+    //         const result = await UserRepository.getUserCVById(
+    //             mockUserId,
+    //             mockCvId
+    //         );
+
+    //         expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
+    //             where: {
+    //                 id: mockCvId,
+    //                 userId: mockUserId,
+    //             },
+    //         });
+    //         expect(result).toEqual(mockCV);
+    //     });
+    //      it("throws NotFoundException when the requested CV does not exist", async () => {
+    //         (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(null);
+
+    //         await expect(
+    //             UserRepository.getUserCVById(mockUserId, mockCvId)
+    //         ).rejects.toThrow(NotFoundException);
+
+    //         expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
+    //             where: {
+    //                 id: mockCvId,
+    //                 userId: mockUserId,
+    //             },
+    //         });
+    //     });
+    // });
     describe("delete user metada repository function test", () => {
-        const mockTx = {
-            userCV: {
-                delete: jest.fn(),
-            },
-            userSkill: {
-                deleteMany: jest.fn(),
-            },
-            userExperience: {
-                deleteMany: jest.fn(),
-            },
-            userEducation: {
-                deleteMany: jest.fn(),
-            },
-            userCertification: {
-                deleteMany: jest.fn(),
-            },
-        };
-
         beforeEach(() => {
-            Object.values(mockTx).forEach((model) => {
-                Object.values(model).forEach((method) => {
-                    method.mockReset();
-                });
+            mockTx.userCV.findFirst.mockResolvedValue({
+                fileUrl: mockCV.fileUrl,
             });
+            mockTx.userSkill.deleteMany.mockResolvedValue({ count: 1 });
+            mockTx.userExperience.deleteMany.mockResolvedValue({ count: 1 });
+            mockTx.userEducation.deleteMany.mockResolvedValue({ count: 1 });
+            mockTx.userCertification.deleteMany.mockResolvedValue({ count: 1 });
+            mockTx.userCV.delete.mockResolvedValue(mockCV);
+
+            mockInteractiveTransaction();
         });
-        it("should delete CV and all associated metadata inside a transaction", async () => {
-
-
-            Object.values(mockTx).forEach((model) => {
-                Object.values(model).forEach((method) => {
-                    method.mockResolvedValue({ count: 1 });
-                });
-            });
-
-            (prisma.$transaction as jest.Mock).mockImplementation(
-                async (callback) => callback(mockTx)
+        it("deletes the CV's metadata and returns its file URL", async () => {
+            const result = await UserRepository.deleteUserMetada(
+                mockUserId,
+                mockCvId
             );
 
-
-            await UserRepository.deleteUserMetada(mockUserId, mockCvId);
-
-
             expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+            expect(prisma.$transaction).toHaveBeenCalledWith(
+                expect.any(Function)
+            );
 
-            expect(mockTx.userCV.delete).toHaveBeenCalledWith({
+            expect(mockTx.userCV.findFirst).toHaveBeenCalledWith({
                 where: {
                     id: mockCvId,
                     userId: mockUserId,
+                },
+                select: {
+                    fileUrl: true,
                 },
             });
 
             expect(mockTx.userSkill.deleteMany).toHaveBeenCalledWith({
-                where: { userId: mockUserId },
+                where: {
+                    userId: mockUserId,
+                    cvId: mockCvId,
+                },
             });
 
             expect(mockTx.userExperience.deleteMany).toHaveBeenCalledWith({
-                where: { userId: mockUserId },
+                where: {
+                    userId: mockUserId,
+                    cvId: mockCvId,
+                },
             });
 
             expect(mockTx.userEducation.deleteMany).toHaveBeenCalledWith({
-                where: { userId: mockUserId },
+                where: {
+                    userId: mockUserId,
+                    cvId: mockCvId,
+                },
             });
 
             expect(mockTx.userCertification.deleteMany).toHaveBeenCalledWith({
-                where: { userId: mockUserId },
+                where: {
+                    userId: mockUserId,
+                    cvId: mockCvId,
+                },
             });
-        });
-        it("should throw NotFoundException when Prisma returns P2025", async () => {
-
-
-            const prismaError = new Prisma.PrismaClientKnownRequestError(
-                "Record not found",
-                {
-                    code: "P2025",
-                    clientVersion: "test",
-                }
-            );
-
-            mockTx.userCV.delete.mockRejectedValue(prismaError);
-
-            (prisma.$transaction as jest.Mock).mockImplementation(async (callback) => callback(mockTx));
-
-
-            await expect(UserRepository.deleteUserMetada(mockUserId, mockCvId)).rejects.toThrow(NotFoundException);
 
             expect(mockTx.userCV.delete).toHaveBeenCalledWith({
                 where: {
@@ -330,7 +563,54 @@ describe("User repository user cv function tests", () => {
                 },
             });
 
+            expect(result).toBe(mockCV.fileUrl);
+        });
+
+        it("throws NotFoundException and skips deletes when the CV is not found", async () => {
+            mockTx.userCV.findFirst.mockResolvedValue(null);
+
+            await expect(
+                UserRepository.deleteUserMetada(mockUserId, mockCvId)
+            ).rejects.toThrow(NotFoundException);
+
+            expect(mockTx.userCV.findFirst).toHaveBeenCalledWith({
+                where: {
+                    id: mockCvId,
+                    userId: mockUserId,
+                },
+                select: {
+                    fileUrl: true,
+                },
+            });
+
             expect(mockTx.userSkill.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userExperience.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userEducation.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userCertification.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userCV.delete).not.toHaveBeenCalled();
+        });
+
+        it("propagates unexpected transaction errors", async () => {
+            const error = new Error("Database connection failed");
+            mockTx.userSkill.deleteMany.mockRejectedValue(error);
+
+            await expect(
+                UserRepository.deleteUserMetada(mockUserId, mockCvId)
+            ).rejects.toThrow("Database connection failed");
+
+            expect(mockTx.userCV.findFirst).toHaveBeenCalled();
+            expect(mockTx.userSkill.deleteMany).toHaveBeenCalledWith({
+                where: {
+                    userId: mockUserId,
+                    cvId: mockCvId,
+                },
+            });
+
+            // The transaction callback stops when a metadata deletion fails.
+            expect(mockTx.userExperience.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userEducation.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userCertification.deleteMany).not.toHaveBeenCalled();
+            expect(mockTx.userCV.delete).not.toHaveBeenCalled();
         });
     });
 })
