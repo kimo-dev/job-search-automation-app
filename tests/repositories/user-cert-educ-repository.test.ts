@@ -25,11 +25,13 @@ jest.mock("@/lib/prisma", () => ({
 
 describe("User repository - Education and certification test", () => {
     const mockedUserId = "51e89c26-72ec-4e27-b606-a4899cbdce15";
+    const mockedCvID = "9f8df8dd-b4c1-4e72-8fa7-4f87d39b02ab";
     const mockedUserEducationId = "2edb5897-bccf-4fc4-a1f1-dd36574f6445";
     const mockedUserCertificationId = "0eeb9e9d-1750-4904-96b9-f3bbc1fddc34";
     const mockedUserEducation : UserEducation = {
         id: mockedUserEducationId,
         userId: mockedUserId,
+        cvId: mockedCvID,
         degree: "Master of Science",
         fieldOfStudy: "Computer Science",
         institution: "University of Washington",
@@ -55,6 +57,7 @@ describe("User repository - Education and certification test", () => {
     const mockedUserCertification : UserCertification = {
         id: mockedUserCertificationId,
         userId: mockedUserId,
+        cvId: mockedCvID,
         certName: "Certification1",
         issuer: "SE2",
         issuedAt: new Date("2026-11-04 00:00:00"),

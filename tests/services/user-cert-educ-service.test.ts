@@ -3,6 +3,12 @@ import { UserRepository } from "@/repository/user-repository";
 import { UserService } from "@/services/user-service";
 import { createUserCertificationsSchema, createUserEducationSchema, updateUserCertificationsSchema, updateUserEducationSchema } from "@/types/user";
 
+
+jest.mock("@/utils/cvParser", () => ({
+    parseCv: jest.fn(),
+}));
+
+
 jest.mock("@/repository/user-repository", () => ({
     UserRepository: {
         getAllUserEducations: jest.fn(),
@@ -20,10 +26,12 @@ jest.mock("@/repository/user-repository", () => ({
 describe("User service education and certification functions test", () => {
     const mockedUserId = "51e89c26-72ec-4e27-b606-a4899cbdce15";
     const mockedUserEducationId = "2edb5897-bccf-4fc4-a1f1-dd36574f6445";
+    const mockCvId = "4837ff7a-9c92-4deb-95ef-1b6a08d28ade";
     const mockedUserEducation : UserEducation = 
         {
             id: mockedUserEducationId,
             userId: mockedUserId,
+            cvId:mockCvId,
             degree: "Master of Science",
             fieldOfStudy: "Computer Science",
             institution: "University of Washington",
@@ -53,6 +61,7 @@ describe("User service education and certification functions test", () => {
         {
             id: mockedUserCertificationId,
             userId: mockedUserId,
+            cvId: mockCvId,
             certName: "Certification1",
             issuer: "SE2",
             issuedAt: new Date("2026-11-04 00:00:00"),

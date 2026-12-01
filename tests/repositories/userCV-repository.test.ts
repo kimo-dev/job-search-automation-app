@@ -125,7 +125,7 @@ describe("User repository user cv function tests", () => {
                         "Expected the repository to use an interactive transaction callback"
                     );
                 }
-                callback(mockTx)
+                return await callback(mockTx)
             }
         );
     };
@@ -437,11 +437,11 @@ describe("User repository user cv function tests", () => {
 
     describe("get user cv repository function test", () => {
         it("should return cv metada when cv exidt", async () => {
-            (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(mockCV);
+            (prisma.userCV.findFirst as jest.Mock).mockResolvedValue(mockCV);
 
             const result = await UserRepository.getUserCV(mockUserId);
 
-            expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
+            expect(prisma.userCV.findFirst).toHaveBeenCalledWith({
                 where: { userId: mockUserId },
             });
 
@@ -449,51 +449,51 @@ describe("User repository user cv function tests", () => {
         });
         it("should throw NotFoundException when CV doesn't exist", async () => {
 
-            jest.mocked(prisma.userCV.findUnique)
+            jest.mocked(prisma.userCV.findFirst)
                 .mockResolvedValue(null);
 
             await expect(
                 UserRepository.getUserCV(mockUserId)
             ).rejects.toThrow(NotFoundException);
 
-            expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
+            expect(prisma.userCV.findFirst).toHaveBeenCalledWith({
                 where: { userId: mockUserId },
             });
         });
 
     });
-    // describe("getUserCVById", () => {
-    //     it("returns the requested CV for the user", async () => {
-    //         (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(mockCV);
+    describe("getUserCVById", () => {
+        it("returns the requested CV for the user", async () => {
+            (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(mockCV);
 
-    //         const result = await UserRepository.getUserCVById(
-    //             mockUserId,
-    //             mockCvId
-    //         );
+            const result = await UserRepository.getUserCVById(
+                mockUserId,
+                mockCvId
+            );
 
-    //         expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
-    //             where: {
-    //                 id: mockCvId,
-    //                 userId: mockUserId,
-    //             },
-    //         });
-    //         expect(result).toEqual(mockCV);
-    //     });
-    //      it("throws NotFoundException when the requested CV does not exist", async () => {
-    //         (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(null);
+            expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
+                where: {
+                    id: mockCvId,
+                    userId: mockUserId,
+                },
+            });
+            expect(result).toEqual(mockCV);
+        });
+         it("throws NotFoundException when the requested CV does not exist", async () => {
+            (prisma.userCV.findUnique as jest.Mock).mockResolvedValue(null);
 
-    //         await expect(
-    //             UserRepository.getUserCVById(mockUserId, mockCvId)
-    //         ).rejects.toThrow(NotFoundException);
+            await expect(
+                UserRepository.getUserCVById(mockUserId, mockCvId)
+            ).rejects.toThrow(NotFoundException);
 
-    //         expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
-    //             where: {
-    //                 id: mockCvId,
-    //                 userId: mockUserId,
-    //             },
-    //         });
-    //     });
-    // });
+            expect(prisma.userCV.findUnique).toHaveBeenCalledWith({
+                where: {
+                    id: mockCvId,
+                    userId: mockUserId,
+                },
+            });
+        });
+    });
     describe("delete user metada repository function test", () => {
         beforeEach(() => {
             mockTx.userCV.findFirst.mockResolvedValue({
@@ -508,7 +508,7 @@ describe("User repository user cv function tests", () => {
             mockInteractiveTransaction();
         });
         it("deletes the CV's metadata and returns its file URL", async () => {
-            const result = await UserRepository.deleteUserMetada(
+            const result = await UserRepository.deleteUserMetadata(
                 mockUserId,
                 mockCvId
             );
@@ -570,7 +570,7 @@ describe("User repository user cv function tests", () => {
             mockTx.userCV.findFirst.mockResolvedValue(null);
 
             await expect(
-                UserRepository.deleteUserMetada(mockUserId, mockCvId)
+                UserRepository.deleteUserMetadata(mockUserId, mockCvId)
             ).rejects.toThrow(NotFoundException);
 
             expect(mockTx.userCV.findFirst).toHaveBeenCalledWith({
@@ -595,7 +595,7 @@ describe("User repository user cv function tests", () => {
             mockTx.userSkill.deleteMany.mockRejectedValue(error);
 
             await expect(
-                UserRepository.deleteUserMetada(mockUserId, mockCvId)
+                UserRepository.deleteUserMetadata(mockUserId, mockCvId)
             ).rejects.toThrow("Database connection failed");
 
             expect(mockTx.userCV.findFirst).toHaveBeenCalled();
