@@ -18,7 +18,6 @@ export class JobsRepository {
         return new ApifyClient({ token });
     }
     static async search(params: JobSearchParams) : Promise<JobSearchResult> {
-        console.log("params",params);
         const offset = (params.page - 1) * params.limit;
         // const jobTypeMapper = new JobTypeMapping().map(params.job_type);
         const run = await JobsRepository.client.actor(this.actorId).call({
