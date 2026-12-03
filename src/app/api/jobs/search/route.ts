@@ -1,0 +1,30 @@
+import { MissingDataSetIdentifierException } from "@/exceptions/MissingDataSetIdentifierException";
+import { MissingTokenException } from "@/exceptions/MissingTokenException";
+import { IsAuthenticated } from "@/middlewares/isAuthenticated";
+import { JobsService } from "@/services/jobs-service";
+import { jobSearchQuerySchema } from "@/types/job";
+import { NextRequest, NextResponse } from "next/server";
+
+export const GET = IsAuthenticated(async (req: NextRequest, user) => {
+    try {
+        const searchParams = req.nextUrl.searchParams;
+        const parsedData = jobSearchQuerySchema.safeParse(Object.fromEntries(searchParams));
+
+        if (!parsedData.success) {
+            return NextResponse.json({
+                success: false,
+                error: parsedData.error.issues.flat()
+            }, { status: 400 });
+        }
+        const jobs = await JobsService.search(parsedData.data, user.userId);
+        return NextResponse.json({ success: true, jobs,  message:"Jobs retrieved successfully"}, { status: 200});
+    } catch (error) {
+        if(error instanceof MissingDataSetIdentifierException) {
+            return NextResponse.json({ success: false, error: error.message }, { status: 502 });
+        }
+        if(error instanceof MissingTokenException) {
+            return NextResponse.json({ success: false, error: error.message }, { status: 404 });
+        }
+        return NextResponse.json({ success: false, error: "Something went wrong. Error fetching jobs from external API" }, { status: 500 });
+    }
+});
