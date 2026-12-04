@@ -9,5 +9,7 @@ export default {
         secretKey: (process.env.JWT_SECRET_KEY || "secret_0123456789") as StringValue,
         tokenExpiration: (process.env.TOKEN_EXPIRATION || "15m") as StringValue, 
         refreshTokenExpiration: (process.env.REFRESH_TOKEN_EXPIRATION || "15m") as StringValue, 
-    }
+    },
+    APIFY_TOKEN: process.env.APIFY_TOKEN,
+    APIFY_LINKEDIN_ACTOR_ID: process.env.APIFY_LINKEDIN_ACTOR_ID || "piotrv1001/linkedin-jobs-search-scraper"
 }
