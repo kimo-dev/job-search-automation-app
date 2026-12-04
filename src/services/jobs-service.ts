@@ -16,7 +16,7 @@ export class JobsService {
                 ...job,
                 jobSkills: skillMatch.jobSkills,
                 matchedSKills: skillMatch.matchedSkills,
-                missingSkills: skillMatch.matchedSkills,
+                missingSkills: skillMatch.missingSkills,
                 matchPercentage: skillMatch.percentage
             }
         });
