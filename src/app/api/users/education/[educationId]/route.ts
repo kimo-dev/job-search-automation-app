@@ -1,8 +1,10 @@
 import { AlreadyExistsException } from "@/exceptions/AlreadyExistsException";
 import { NotFoundException } from "@/exceptions/notFoundException";
+import { Role } from "@/generated/prisma/enums";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { UserService } from "@/services/user-service";
 import { updateUserEducationValidationSchema } from "@/types/user";
+import logger from "@/utils/logger";
 import { NextRequest, NextResponse } from "next/server";
 
 export const PUT = IsAuthenticated<RouteContext<"/api/users/education/[educationId]">>(async (req: NextRequest, user, context) => {
@@ -24,6 +26,8 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/education/[education
         return NextResponse.json({ success: true, education, message: "Education updated successfully" }, { status: 200 });
 
     } catch (error) {
+        logger.error("Error occurred while updating user education:", error);
+
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
@@ -32,7 +36,7 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/education/[education
         }
         return NextResponse.json({ success: false, error: "Something went wrong while updating user education." }, { status: 500 });
     }
-});
+}, [Role.USER]);
 
 export const DELETE = IsAuthenticated<RouteContext<"/api/users/education/[educationId]">>(async (req: NextRequest, user, context) => {
     try {
@@ -43,10 +47,11 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/education/[educat
         await UserService.deleteUserEducation(user.userId, educationId);
         return NextResponse.json({ success: true,  message: "Education deleted successfully" }, { status: 200 });
     } catch (error) {
+        logger.error("Error occurred while deleting user education:", error);
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         return NextResponse.json({ success: false, error: "Something went wrong while deleting user education." }, { status: 500 });
     }
 
-})
+}, [Role.USER])

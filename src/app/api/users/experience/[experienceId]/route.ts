@@ -1,7 +1,9 @@
 import { NotFoundException } from "@/exceptions/notFoundException";
+import { Role } from "@/generated/prisma/enums";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { UserService } from "@/services/user-service";
 import {  updateUserExperienceValidationSchema } from "@/types/user";
+import logger from "@/utils/logger";
 import { NextRequest, NextResponse } from "next/server";
 export const PUT = IsAuthenticated<RouteContext<"/api/users/experience/[experienceId]">>(async (req: NextRequest, user, context) => {
     try {
@@ -25,9 +27,10 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/experience/[experien
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
+        logger.error("Error occurred while updating user experience:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
     }
-})
+}, [Role.USER])
 
 export const DELETE = IsAuthenticated<RouteContext<"/api/users/experience/[experienceId]">>(async (req: NextRequest, user, context) => {
     try {
@@ -38,10 +41,11 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/experience/[exper
         await UserService.deleteUserExperience(user.userId, experienceId);
         return NextResponse.json({ success: true,  message: "Experience deleted successfully" }, { status: 200 });
     } catch (error) {
+        logger.error("Error occurred while deleting user experience:", error);
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
     }
 
-})
+}, [Role.USER])

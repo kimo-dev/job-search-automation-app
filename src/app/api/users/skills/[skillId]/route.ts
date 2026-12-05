@@ -1,7 +1,9 @@
 import { NotFoundException } from "@/exceptions/notFoundException";
+import { Role } from "@/generated/prisma/enums";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { UserService } from "@/services/user-service";
 import { updateSkillValidationSchema } from "@/types/user";
+import logger from "@/utils/logger";
 import { NextRequest, NextResponse } from "next/server";
 
 export const PUT = IsAuthenticated<RouteContext<"/api/users/skills/[skillId]">>(async (req: NextRequest, user, context) => {
@@ -23,12 +25,13 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/skills/[skillId]">>(
         return NextResponse.json({ success: true, skill, message: "Skill updated successfully" }, { status: 200 });
 
     } catch (error) {
+        logger.error("Error occurred while updating user skill:", error);
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
     }
-})
+}, [Role.USER])
 
 export const DELETE = IsAuthenticated<RouteContext<"/api/users/skills/[skillId]">>(async (req: NextRequest, user, context) => {
     try {
@@ -39,10 +42,11 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/skills/[skillId]"
         await UserService.deleteSkill(user.userId, skillId);
         return NextResponse.json({ success: true,  message: "Skill deleted successfully" }, { status: 200 });
     } catch (error) {
+        logger.error("Error occurred while deleting user skill:", error);
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
     }
 
-})
+}, [Role.USER])

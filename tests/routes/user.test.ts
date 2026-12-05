@@ -1,4 +1,4 @@
-import { UserExperience, UserProfile, UserSkill } from "@/generated/prisma/client";
+import { Role, UserExperience, UserProfile, UserSkill } from "@/generated/prisma/client";
 import { UserService } from "@/services/user-service";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { GET as profileGET } from "@/app/api/users/profile/route";
@@ -163,6 +163,21 @@ describe("testing user api endpoints", () => {
 
             expect(UserService.getProfile).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/profile", "GET");
+            const response = await profileGET(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.getProfile).not.toHaveBeenCalled();
+        });
         it("should return the profile if the user is authenticated", async () => {
 
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
@@ -250,6 +265,21 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.updateProfile).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/profile", "PUT");
+            const response = await profilePUT(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.updateProfile).not.toHaveBeenCalled();
         });
@@ -370,6 +400,21 @@ describe("testing user api endpoints", () => {
             expect(getAuthenticatedUser).toHaveBeenCalledTimes(1);
             expect(UserService.getAllUsersExperiences).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/experience", "GET");
+            const response = await experienceGET(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.getAllUsersExperiences).not.toHaveBeenCalled();
+        });
         it("should return all user experiences if authenticated", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.getAllUsersExperiences as jest.Mock).mockResolvedValue([mockedExperience])
@@ -440,6 +485,21 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.addUserExperience).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/experience", "POST");
+            const response = await experiencePOST(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.addUserExperience).not.toHaveBeenCalled();
         });
@@ -569,6 +629,21 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.updateUserExperience).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/experience", "PUT");
+            const response = await experiencePUT(request, createContext("experienceId", mockedExperienceId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.updateUserExperience).not.toHaveBeenCalled();
         });
@@ -716,6 +791,21 @@ describe("testing user api endpoints", () => {
 
             expect(UserService.deleteUserExperience).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/experience", "DELETE");
+            const response = await experienceDELETE(request, createContext("experienceId", mockedExperienceId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.deleteUserExperience).not.toHaveBeenCalled();
+        });
         it("should delete a user experience successfully", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.deleteUserExperience as jest.Mock).mockResolvedValue(undefined);
@@ -838,6 +928,21 @@ describe("testing user api endpoints", () => {
             expect(getAuthenticatedUser).toHaveBeenCalledTimes(1);
             expect(UserService.getAllSkills).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/skills", "GET");
+            const response = await skillsGET(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.getAllSkills).not.toHaveBeenCalled();
+        });
         it("should return all user experiences if authenticated", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.getAllSkills as jest.Mock).mockResolvedValue([mockedskill])
@@ -908,6 +1013,21 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.addSkill).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/skills", "POST");
+            const response = await skillsPOST(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.addSkill).not.toHaveBeenCalled();
         });
@@ -1019,6 +1139,21 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.updateSkill).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/skills", "PUT");
+            const response = await skillsPUT(request, createContext("skillId", mockedSkillId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.updateSkill).not.toHaveBeenCalled();
         });
@@ -1150,6 +1285,21 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.deleteSkill).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/skills", "DELETE");
+            const response = await skillsDELETE(request, createContext("skillId", mockedSkillId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.deleteSkill).not.toHaveBeenCalled();
         });
