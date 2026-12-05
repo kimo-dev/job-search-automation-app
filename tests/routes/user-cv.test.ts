@@ -11,6 +11,7 @@ import { FileCleanupException } from "@/exceptions/fileCleanupException";
 import { CVAlreadyUploadedException } from "@/exceptions/cvAlreadyExistException";
 import { FileStorageException } from "@/exceptions/FileStorageException";
 import { CVParsingException } from "@/exceptions/cvParsingException";
+import { Role } from "@/generated/prisma/enums";
 
 jest.mock("@/lib/auth", () => ({
     getAuthenticatedUser: jest.fn()
@@ -117,6 +118,21 @@ describe("testing user cv api endpoints", () => {
 
             expect(UserService.getUserCV).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("GET", "/api/users/cv");
+            const response = await UserCvGET(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.getUserCV).not.toHaveBeenCalled();
+        });
         it("should return User cv if the user is authenticated", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.getUserCV as jest.Mock).mockResolvedValue(mockedReturnedUserCv);
@@ -192,7 +208,22 @@ describe("testing user cv api endpoints", () => {
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication failed");
 
-            expect(UserService.getUserCV).not.toHaveBeenCalled();
+            expect(UserService.uploadAndParse).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("POST","/api/users/cv");
+            const response = await UserCvPOST(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.uploadAndParse).not.toHaveBeenCalled();
         });
         it.each([
             ["PDF", "cv.pdf", "application/pdf"],
@@ -376,6 +407,21 @@ describe("testing user cv api endpoints", () => {
                 mockedUser.userId,
                 mockedUserCVId
             );
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("DELETE", `/api/users/cv/${mockedUserCVId}`);
+            const response = await UserCvDELETE(request, createContext(mockedUserCVId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.deleteUserMetadata).not.toHaveBeenCalled();
         });
         it("should return 401 if the user is not authenticated", async () => {
 

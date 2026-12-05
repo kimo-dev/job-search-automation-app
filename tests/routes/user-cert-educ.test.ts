@@ -1,6 +1,6 @@
 import config from "@/config";
 import { AuthenticationFailedException } from "@/exceptions/http/AuthenticationException";
-import { UserCertification, UserEducation } from "@/generated/prisma/client";
+import { Role, UserCertification, UserEducation } from "@/generated/prisma/client";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { createUserCertificationsSchema, createUserEducationSchema, updateUserCertificationsSchema, updateUserEducationSchema } from "@/types/user";
 import { NextRequest } from "next/server";
@@ -137,6 +137,21 @@ describe("testing user education and certification api endpoints", () => {
 
             expect(UserService.getAllUserEducations).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/education", "GET");
+            const response = await UserEducationGET(request, createContext("educationId", mockedUserEducationId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.getAllUserEducations).not.toHaveBeenCalled();
+        });
         it("should return a list of all user educations if the user is authenticated", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.getAllUserEducations as jest.Mock).mockResolvedValue([mockedUserEducation]);
@@ -195,6 +210,21 @@ describe("testing user education and certification api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication failed");
+
+            expect(UserService.addUserEducation).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/education", "POST");
+            const response = await UserEducationPOST(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.addUserEducation).not.toHaveBeenCalled();
         });
@@ -313,6 +343,21 @@ describe("testing user education and certification api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.updateUserEducation).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/education", "PUT");
+            const response = await UserEducationPUT(request, createContext("educationId", mockedUserEducationId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.updateUserEducation).not.toHaveBeenCalled();
         });
@@ -484,6 +529,21 @@ describe("testing user education and certification api endpoints", () => {
 
             expect(UserService.deleteUserEducation).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/education", "DELETE");
+            const response = await UserEducationDELETE(request, createContext("educationId", mockedUserEducationId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.deleteUserEducation).not.toHaveBeenCalled();
+        });
         it("should delete a user education successfully", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.deleteUserEducation as jest.Mock).mockResolvedValue(undefined);
@@ -595,6 +655,22 @@ describe("testing user education and certification api endpoints", () => {
 
             expect(UserService.getAllUserCertifications).not.toHaveBeenCalled();
         });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/certifications", "GET");
+            const response = await UserCertificationGET(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
+
+            expect(UserService.getAllUserCertifications).not.toHaveBeenCalled();
+        });
+        
         it("should return a list of all user certifications if the user is authenticated", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             (UserService.getAllUserCertifications as jest.Mock).mockResolvedValue([mockedUserCertification]);
@@ -653,6 +729,22 @@ describe("testing user education and certification api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication failed");
+
+            expect(UserService.addUserCertification).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/certifications", "POST");
+
+            const response = await UserCertificationPOST(request, {});
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.addUserCertification).not.toHaveBeenCalled();
         });
@@ -770,6 +862,21 @@ describe("testing user education and certification api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.updateUserCertification).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/certifications", "PUT");
+            const response = await UserCertificationPUT(request, createContext("certificationId", mockedUserCertificationId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.updateUserCertification).not.toHaveBeenCalled();
         });
@@ -939,6 +1046,21 @@ describe("testing user education and certification api endpoints", () => {
             expect(result.success).toBe(false);
             expect(result.error).toBe("Unauthorized");
             expect(result.message).toBe("Authentication is required");
+
+            expect(UserService.deleteUserCertification).not.toHaveBeenCalled();
+        });
+        it("should return 403 if the authenticated user is not a USER(role)", async () => {
+            const regularUser = { ...mockedUser, role: Role.ADMIN };
+            (getAuthenticatedUser as jest.Mock).mockResolvedValue(regularUser);
+
+            const request = createRequest("/api/users/certifications", "DELETE");
+            const response = await UserCertificationDELETE(request, createContext("certificationId", mockedUserCertificationId));
+            const result = await response.json();
+
+            expect(response.status).toBe(403);
+            expect(result.success).toBe(false);
+            expect(result.error).toBe("Forbidden");
+            expect(result.message).toBe("You do not have permission to access this resource");
 
             expect(UserService.deleteUserCertification).not.toHaveBeenCalled();
         });

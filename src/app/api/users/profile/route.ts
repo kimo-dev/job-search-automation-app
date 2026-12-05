@@ -1,8 +1,10 @@
 import { AuthenticationFailedException } from "@/exceptions/http/AuthenticationException";
 import { NotFoundException } from "@/exceptions/notFoundException";
+import { Role } from "@/generated/prisma/enums";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { UserService } from "@/services/user-service";
 import { UserProfileVlidationSchema } from "@/types/user";
+import logger from "@/utils/logger";
 import { NextRequest, NextResponse } from "next/server";
 
 export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
@@ -11,13 +13,14 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
 
         return NextResponse.json({ success: true, profile, message: "User profile retreived successfully" }, { status: 200 });
     } catch (error: any) {
+        logger.error("Error occurred while fetching user profile:", error);
         if (error instanceof NotFoundException) {
             return NextResponse.json({ success: false,  error: error.message }, { status: 404 })
         }
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the profile!" }, { status: 500 });
 
     }
-});
+}, [Role.USER]);
 
 export const PUT = IsAuthenticated(async (req: NextRequest, user) => {
     
@@ -37,10 +40,11 @@ export const PUT = IsAuthenticated(async (req: NextRequest, user) => {
             profile,
         }, { status: 200 });
     } catch (error) {
+        logger.error("Error occurred while updating user profile:", error);
         if( error instanceof NotFoundException ) {
             return NextResponse.json({ success: false, error: error.message }, { status: 404} )
         }
         return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
     }
-})
+}, [Role.USER]);
 
