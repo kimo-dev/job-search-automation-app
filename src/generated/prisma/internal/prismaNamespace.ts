@@ -403,7 +403,8 @@ export const ModelName = {
   UserSkill: 'UserSkill',
   UserExperience: 'UserExperience',
   UserEducation: 'UserEducation',
-  UserCertification: 'UserCertification'
+  UserCertification: 'UserCertification',
+  JobSearchCache: 'JobSearchCache'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userCV" | "userProfile" | "userSkill" | "userExperience" | "userEducation" | "userCertification"
+    modelProps: "user" | "userCV" | "userProfile" | "userSkill" | "userExperience" | "userEducation" | "userCertification" | "jobSearchCache"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobSearchCache: {
+      payload: Prisma.$JobSearchCachePayload<ExtArgs>
+      fields: Prisma.JobSearchCacheFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobSearchCacheFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobSearchCacheFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>
+        }
+        findFirst: {
+          args: Prisma.JobSearchCacheFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobSearchCacheFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>
+        }
+        findMany: {
+          args: Prisma.JobSearchCacheFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>[]
+        }
+        create: {
+          args: Prisma.JobSearchCacheCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>
+        }
+        createMany: {
+          args: Prisma.JobSearchCacheCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JobSearchCacheCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>[]
+        }
+        delete: {
+          args: Prisma.JobSearchCacheDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>
+        }
+        update: {
+          args: Prisma.JobSearchCacheUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>
+        }
+        deleteMany: {
+          args: Prisma.JobSearchCacheDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobSearchCacheUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobSearchCacheUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>[]
+        }
+        upsert: {
+          args: Prisma.JobSearchCacheUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobSearchCachePayload>
+        }
+        aggregate: {
+          args: Prisma.JobSearchCacheAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobSearchCache>
+        }
+        groupBy: {
+          args: Prisma.JobSearchCacheGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobSearchCacheGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobSearchCacheCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobSearchCacheCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1087,12 +1162,32 @@ export const UserCertificationScalarFieldEnum = {
 export type UserCertificationScalarFieldEnum = (typeof UserCertificationScalarFieldEnum)[keyof typeof UserCertificationScalarFieldEnum]
 
 
+export const JobSearchCacheScalarFieldEnum = {
+  cacheKey: 'cacheKey',
+  query: 'query',
+  location: 'location',
+  jobs: 'jobs',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobSearchCacheScalarFieldEnum = (typeof JobSearchCacheScalarFieldEnum)[keyof typeof JobSearchCacheScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1109,6 +1204,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1177,6 +1281,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1351,6 +1469,7 @@ export type GlobalOmitConfig = {
   userExperience?: Prisma.UserExperienceOmit
   userEducation?: Prisma.UserEducationOmit
   userCertification?: Prisma.UserCertificationOmit
+  jobSearchCache?: Prisma.JobSearchCacheOmit
 }
 
 /* Types for Logging */

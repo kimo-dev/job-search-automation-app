@@ -9,25 +9,25 @@ export class JobsService {
         const skills = await UserRepository.getAllSkills(userId);
         const candidateSkills = skills.map((skill) => skill.skillName);
 
-        const matchingResult =  result.jobs.map((job) => {
+        const matchingResult = result.jobs.map((job) => {
             const skillMatch = this.calculateSkillMatch(job.job_description ?? "", candidateSkills);
 
             return {
                 ...job,
                 jobSkills: skillMatch.jobSkills,
-                matchedSKills: skillMatch.matchedSkills,
+                matchedSkills: skillMatch.matchedSkills,
                 missingSkills: skillMatch.missingSkills,
-                matchPercentage: skillMatch.percentage
-            }
+                matchPercentage: skillMatch.percentage,
+            };
         });
 
-        return { 
-            jobs : matchingResult,
+        return {
+            jobs: matchingResult,
             page: result.page,
             limit: result.limit,
             total: result.total
         }
-        
+
 
     }
 
@@ -52,7 +52,8 @@ export class JobsService {
         jobSkills: string[];
         matchedSkills: string[];
         missingSkills: string[];
-        percentage: number | null; }{
+        percentage: number | null;
+    } {
         const jobSkills = JobsService.extractSkillsFromDescription(description);
         const candidateSkillSet = new Set(
             candidateSkills.map((skill) => skill.trim().toLowerCase()),
@@ -78,4 +79,3 @@ export class JobsService {
     }
 }
 
-    

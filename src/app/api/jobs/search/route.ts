@@ -23,7 +23,7 @@ export const GET = IsAuthenticated(async (req: NextRequest, user) => {
             return NextResponse.json({ success: false, error: error.message }, { status: 502 });
         }
         if(error instanceof MissingTokenException) {
-            return NextResponse.json({ success: false, error: error.message }, { status: 404 });
+            return NextResponse.json({ success: false, error: error.message }, { status: 500 });
         }
         return NextResponse.json({ success: false, error: "Something went wrong. Error fetching jobs from external API" }, { status: 500 });
     }
