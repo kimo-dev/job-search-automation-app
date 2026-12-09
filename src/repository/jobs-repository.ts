@@ -1,4 +1,5 @@
 import config from "@/config";
+import { MaxJobResultsReachedException } from "@/exceptions/MaxJobResultsReachedException";
 import { MissingDataSetIdentifierException } from "@/exceptions/MissingDataSetIdentifierException";
 import { MissingTokenException } from "@/exceptions/MissingTokenException";
 import { Prisma } from "@/generated/prisma/client";
@@ -31,6 +32,13 @@ export class JobsRepository {
     }
     private static paginate(jobs: JobSearchResult['jobs'], params: JobSearchParams): JobSearchResult {
         const offset = (params.page - 1) * params.limit;
+        const requestedEnd = offset + params.limit;
+        if (
+        jobs.length >= JobsRepository.maxCachedJobs &&
+        requestedEnd > JobsRepository.maxCachedJobs
+        ) {
+            throw new MaxJobResultsReachedException();
+        }
         return {
             jobs: jobs.slice(offset, offset + params.limit),
             page: params.page,

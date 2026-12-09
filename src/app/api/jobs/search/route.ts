@@ -1,3 +1,4 @@
+import { MaxJobResultsReachedException } from "@/exceptions/MaxJobResultsReachedException";
 import { MissingDataSetIdentifierException } from "@/exceptions/MissingDataSetIdentifierException";
 import { MissingTokenException } from "@/exceptions/MissingTokenException";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
@@ -19,6 +20,9 @@ export const GET = IsAuthenticated(async (req: NextRequest, user) => {
         const jobs = await JobsService.search(parsedData.data, user.userId);
         return NextResponse.json({ success: true, jobs,  message:"Jobs retrieved successfully"}, { status: 200});
     } catch (error) {
+        if(error instanceof MaxJobResultsReachedException) {
+            return NextResponse.json({ success: false, error: error.message }, { status: 422 });
+        }
         if(error instanceof MissingDataSetIdentifierException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 502 });
         }
