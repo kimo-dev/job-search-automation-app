@@ -16,12 +16,12 @@ export class JobsRepository {
 
     private static createApifyClient(): ApifyClient {
         const token = config.APIFY_TOKEN;
-        if(!token){
+        if (!token) {
             throw new MissingTokenException("Missing APIFY TOKEN");
         }
         return new ApifyClient({ token });
     }
-    private static createCachedKey(params: JobSearchParams) : string {
+    private static createCachedKey(params: JobSearchParams): string {
         const cachedKey = JSON.stringify({
             actorId: JobsRepository.actorId,
             query: params.query.trim().toLowerCase(),
@@ -38,12 +38,12 @@ export class JobsRepository {
             total: jobs.length
         }
     }
-    static async search(params: JobSearchParams) : Promise<JobSearchResult> {
+    static async search(params: JobSearchParams): Promise<JobSearchResult> {
         const cacheKey = JobsRepository.createCachedKey(params);
         const cachedResult = await prisma.jobSearchCache.findUnique({
             where: { cacheKey },
         });
-        if(cachedResult && cachedResult.expiresAt > new Date()){
+        if (cachedResult && cachedResult.expiresAt > new Date()) {
             return this.paginate(cachedResult.jobs as JobSearchResult['jobs'], params);
         }
         const client = JobsRepository.createApifyClient();
@@ -55,15 +55,15 @@ export class JobsRepository {
             "enrichment": "detail",
             "maxItems": JobsRepository.maxCachedJobs
         }, { waitSecs: 120 });
-        if(run.status !== "SUCCEEDED"){
+        if (run.status !== "SUCCEEDED") {
             throw new Error(`Apify actor run failed with status: ${run.status}`);
         }
-        if(!run.defaultDatasetId){
-            throw new MissingDataSetIdentifierException("Apify run did not return a dataset id"); 
+        if (!run.defaultDatasetId) {
+            throw new MissingDataSetIdentifierException("Apify run did not return a dataset id");
         }
         const result = await client.dataset(run.defaultDatasetId).listItems({ offset: 0, limit: JobsRepository.maxCachedJobs });
 
-        const jobs = (result.items as ActorJobs[]).map((row) => new JobMapper().map(row));
+        const jobs = (result.items as ActorJobs[]).map((row) => new JobMapper().map(row)).filter((job) => Boolean(job.job_title.trim() && job.job_url.trim()));
 
         const expiresAt = new Date(Date.now() + JobsRepository.cacheTtlMs);
         await prisma.jobSearchCache.upsert({
@@ -96,6 +96,16 @@ export class JobsRepository {
         //         ? reportedTotal
         //         : offset + jobs.length,
         // };
+    }
+
+    static async cleanupExpiredJobSearchCache(): Promise<number> {
+        const result = await prisma.jobSearchCache.deleteMany({
+            where: {
+                expiresAt: { lt: new Date() },
+            },
+        });
+
+        return result.count;
     }
 }
 

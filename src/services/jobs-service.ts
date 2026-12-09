@@ -30,6 +30,10 @@ export class JobsService {
 
 
     }
+    static async cleanupExpiredJobSearchCache() : Promise<number> {
+        const deletedCount = await JobsRepository.cleanupExpiredJobSearchCache();
+        return deletedCount;
+    }
 
     private static escapeRegExp(value: string): string {
         return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

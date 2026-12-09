@@ -153,7 +153,6 @@ export const knownSkills = [
   ".Net Core",
   "c#",
   "Azure",
-  "C",
   "C++",
   "java",
   "MongoDb",
