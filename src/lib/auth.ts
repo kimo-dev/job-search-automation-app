@@ -1,5 +1,6 @@
 import config from "@/config";
 import { AuthenticationFailedException, InvalidTokenException, TokenExpiredException } from "@/exceptions/http/AuthenticationException";
+import { MissingJwtSecretException } from "@/exceptions/MissingJWTSecretException";
 import { ServiceException } from "@/exceptions/serviceException";
 import { UserPayload } from "@/types/auth";
 import jwt from "jsonwebtoken";
@@ -11,8 +12,18 @@ export interface AuthRequest extends Request {
     user: UserPayload;
 }
 
+function getJwtSecret(): string {
+    const secret = config.auth.secretKey?.trim();
+
+    if (!secret) {
+        throw new MissingJwtSecretException("Missing required environment variable: JWT_SECRET_KEY");
+    }
+
+    return secret;
+}
+
 export function generateToken(payload: UserPayload): string {
-    return jwt.sign(payload, config.auth.secretKey, {
+    return jwt.sign(payload, getJwtSecret(), {
         expiresIn: config.auth.tokenExpiration
     });
 }
@@ -20,14 +31,14 @@ export function generateToken(payload: UserPayload): string {
 export function generateRefreshToken(payload: UserPayload): string {
     return jwt.sign(
         payload,
-        config.auth.secretKey,
+        getJwtSecret(),
         { expiresIn: config.auth.refreshTokenExpiration }
     );
 }
 
 export function verifiyToken(token: string): UserPayload {
     try {
-        return jwt.verify(token, config.auth.secretKey) as UserPayload
+        return jwt.verify(token, getJwtSecret()) as UserPayload
     } catch (error) {
         if (error instanceof jwt.TokenExpiredError) {
             throw new TokenExpiredException();

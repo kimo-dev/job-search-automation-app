@@ -76,3 +76,8 @@ export type UserEducation = Prisma.UserEducationModel
  * 
  */
 export type UserCertification = Prisma.UserCertificationModel
+/**
+ * Model JobSearchCache
+ * 
+ */
+export type JobSearchCache = Prisma.JobSearchCacheModel

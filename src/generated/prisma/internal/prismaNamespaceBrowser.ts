@@ -57,7 +57,8 @@ export const ModelName = {
   UserSkill: 'UserSkill',
   UserExperience: 'UserExperience',
   UserEducation: 'UserEducation',
-  UserCertification: 'UserCertification'
+  UserCertification: 'UserCertification',
+  JobSearchCache: 'JobSearchCache'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -183,12 +184,32 @@ export const UserCertificationScalarFieldEnum = {
 export type UserCertificationScalarFieldEnum = (typeof UserCertificationScalarFieldEnum)[keyof typeof UserCertificationScalarFieldEnum]
 
 
+export const JobSearchCacheScalarFieldEnum = {
+  cacheKey: 'cacheKey',
+  query: 'query',
+  location: 'location',
+  jobs: 'jobs',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobSearchCacheScalarFieldEnum = (typeof JobSearchCacheScalarFieldEnum)[keyof typeof JobSearchCacheScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -205,4 +226,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

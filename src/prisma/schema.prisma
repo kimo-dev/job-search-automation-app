@@ -147,3 +147,16 @@ model UserCertification {
 
 
 }
+
+
+model JobSearchCache {
+  cacheKey   String   @id
+  query      String
+  location   String?
+  jobs       Json
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([expiresAt])
+}

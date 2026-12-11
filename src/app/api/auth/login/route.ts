@@ -1,4 +1,5 @@
 import { InvalidPasswordException } from "@/exceptions/http/AuthenticationException";
+import { MissingJwtSecretException } from "@/exceptions/MissingJWTSecretException";
 import { NotFoundException } from "@/exceptions/notFoundException";
 import { persistAuthentication } from "@/lib/auth";
 import { AuthService } from "@/services/auth-service";
@@ -32,6 +33,9 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: true, message: "Login Succesfull", user }, { status: 200 });;
 
     } catch (error: any) {
+        if( error instanceof MissingJwtSecretException) {
+            return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+        }
         if (error instanceof InvalidPasswordException || error instanceof NotFoundException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 400 })
         }
