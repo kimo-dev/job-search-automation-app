@@ -1,7 +1,9 @@
 import { AlreadyExistsException } from "@/exceptions/AlreadyExistsException";
+import { Role } from "@/generated/prisma/enums";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { UserService } from "@/services/user-service";
 import { createUserCertificationsValidationSchema } from "@/types/user";
+import logger from "@/utils/logger";
 import { NextRequest, NextResponse } from "next/server";
 
 export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
@@ -10,9 +12,10 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
 
         return NextResponse.json({ success: true, certifications, message: "Certifications retrieved successfully" }, { status: 200 });
     } catch (error: any) {
+        logger.error("Error occurred while fetching user certifications:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the user certifications!" }, { status: 500 });
     }
-});
+}, [Role.USER]);
 
 
 export const POST = IsAuthenticated(async (req: NextRequest, user) => {
@@ -29,9 +32,10 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
         const certification = await UserService.addUserCertification(user.userId, parsedData.data);
         return NextResponse.json({ success: true, certification, message: "Certification added successfully" }, { status: 201 });
     } catch (error: any) {
+        logger.error("Error occurred while adding user certifications:", error);
         if (error instanceof AlreadyExistsException) {
             return NextResponse.json({ success: false, error: error.message }, { status: 409 });
         }
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to add the user certification!" }, { status: 500 });
     }
-});
+}, [Role.USER]);

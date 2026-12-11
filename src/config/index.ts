@@ -3,7 +3,10 @@ import { StringValue } from "ms";
 
 
 export default {
+    logDir: process.env.LOG_DIR || "./logs",
+    isDev: process.env.NODE_ENV === "development",
     isProduction: process.env.NODE_ENV === "production",
+    NODE_ENV: process.env.NODE_ENV, 
     web_url: process.env.WEB_URL || "http://localhost:3000",
     auth: {
         secretKey: (process.env.JWT_SECRET_KEY) as StringValue,

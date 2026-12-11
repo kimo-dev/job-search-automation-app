@@ -49,3 +49,4 @@ src/app/generated/prisma
 .claude/
 .windsurf/
 storage/
+logs/
