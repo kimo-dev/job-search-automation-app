@@ -73,7 +73,7 @@ describe("job service test", () => {
 
             expect(result.jobs[0]).toMatchObject({
                 jobSkills: ["JavaScript", "TypeScript", "React"],
-                matchedSKills: ["JavaScript", "TypeScript"],
+                matchedSkills: ["JavaScript", "TypeScript"],
                 missingSkills: ["React"],
                 matchPercentage: 67,
             });
