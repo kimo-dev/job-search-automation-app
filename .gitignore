@@ -50,3 +50,4 @@ src/app/generated/prisma
 .windsurf/
 storage/
 logs/
+src/generated/prisma/

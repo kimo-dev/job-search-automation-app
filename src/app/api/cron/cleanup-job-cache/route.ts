@@ -1,4 +1,3 @@
-import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { JobsService } from "@/services/jobs-service";
 import { timingSafeEqual } from "crypto";
 import { NextRequest, NextResponse } from "next/server";

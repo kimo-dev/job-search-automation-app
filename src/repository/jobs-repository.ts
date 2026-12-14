@@ -1,4 +1,6 @@
 import config from "@/config";
+import { ExternalServiceException } from "@/exceptions/ExternalServiceException";
+import { GatewayTimeoutException } from "@/exceptions/GatewayTimeoutException";
 import { MaxJobResultsReachedException } from "@/exceptions/MaxJobResultsReachedException";
 import { MissingDataSetIdentifierException } from "@/exceptions/MissingDataSetIdentifierException";
 import { MissingTokenException } from "@/exceptions/MissingTokenException";
@@ -63,9 +65,17 @@ export class JobsRepository {
             "enrichment": "detail",
             "maxItems": JobsRepository.maxCachedJobs
         }, { waitSecs: 120 });
-        if (run.status !== "SUCCEEDED") {
-            throw new Error(`Apify actor run failed with status: ${run.status}`);
+        if (run.status === "RUNNING") {
+            throw new GatewayTimeoutException(
+                "Job search took too long. Please try again."
+            );
         }
+        if (run.status !== "SUCCEEDED") {
+            throw new ExternalServiceException(
+                `Apify actor run failed with status: ${run.status}`
+            );
+        }
+        
         if (!run.defaultDatasetId) {
             throw new MissingDataSetIdentifierException("Apify run did not return a dataset id");
         }
