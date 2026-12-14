@@ -4,6 +4,7 @@ import { MaxJobResultsReachedException } from "@/exceptions/MaxJobResultsReached
 import { MissingDataSetIdentifierException } from "@/exceptions/MissingDataSetIdentifierException";
 import { MissingTokenException } from "@/exceptions/MissingTokenException";
 import { Role } from "@/generated/prisma/enums";
+// import { Role } from "@/generated/prisma/enums";
 import { IsAuthenticated } from "@/middlewares/isAuthenticated";
 import { JobsService } from "@/services/jobs-service";
 import { jobSearchQuerySchema } from "@/types/job";

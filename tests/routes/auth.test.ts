@@ -104,9 +104,9 @@ describe("Auth route test", () => {
 
             const result = await response.json();
 
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(401);
             expect(result.success).toBe(false);
-            expect(result.error).toBe("Invalid password");
+            expect(result.error).toBe("Invalid email or password");
 
             expect(persistAuthentication).not.toHaveBeenCalled();
         });
@@ -121,9 +121,9 @@ describe("Auth route test", () => {
             const response = await loginPost(request);
             const result = await response.json();
 
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(401);
             expect(result.success).toBe(false);
-            expect(result.error).toBe("User not found");
+            expect(result.error).toBe("Invalid email or password");
 
             expect(persistAuthentication).not.toHaveBeenCalled();
         });
@@ -209,9 +209,9 @@ describe("Auth route test", () => {
             const response = await loginPost(request);
             const result = await response.json();
 
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(401);
             expect(result.success).toBe(false);
-            expect(result.error).toBe("User not found");
+            expect(result.error).toBe("Invalid email or password");
 
             expect(persistAuthentication).not.toHaveBeenCalled();
         });
