@@ -4,6 +4,7 @@ import { NotFoundException } from "@/exceptions/notFoundException";
 import { persistAuthentication } from "@/lib/auth";
 import { AuthService } from "@/services/auth-service";
 import { loginUserValidationSchema,  UserPayload } from "@/types/auth";
+import logger from "@/utils/logger";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -34,11 +35,14 @@ export async function POST(req: NextRequest) {
 
     } catch (error: any) {
         if( error instanceof MissingJwtSecretException) {
+            logger.error("JWT secret is missing in the environment variables:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 500 });
         }
         if (error instanceof InvalidPasswordException || error instanceof NotFoundException) {
+            logger.warn("Invalid login attempt:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 400 })
         }
+        logger.error("Error occurred while logging in:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to login!" }, { status: 500 });
     }
 }

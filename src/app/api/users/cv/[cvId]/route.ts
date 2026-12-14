@@ -14,10 +14,11 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/cv/[cvId]">>(asyn
         await UserService.deleteUserMetadata(user.userId, cvId);
         return NextResponse.json({ success: true,  message: "CV Metada deleted successfully" }, { status: 200 });
     } catch (error) {
-        logger.error("Error occurred while deleting user CV metadata:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to delete a non-existing CV metadata:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
+        logger.error("Error occurred while deleting user CV metadata:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while Deleting CV Metadata." }, { status: 500 });
     }
 

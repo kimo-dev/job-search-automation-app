@@ -32,10 +32,11 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
         const certification = await UserService.addUserCertification(user.userId, parsedData.data);
         return NextResponse.json({ success: true, certification, message: "Certification added successfully" }, { status: 201 });
     } catch (error: any) {
-        logger.error("Error occurred while adding user certifications:", error);
         if (error instanceof AlreadyExistsException) {
+            logger.warn("Attempted to add an already existing certification:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 409 });
         }
+        logger.error("Error occurred while adding user certifications:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to add the user certification!" }, { status: 500 });
     }
 }, [Role.USER]);

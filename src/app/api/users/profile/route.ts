@@ -40,10 +40,11 @@ export const PUT = IsAuthenticated(async (req: NextRequest, user) => {
             profile,
         }, { status: 200 });
     } catch (error) {
-        logger.error("Error occurred while updating user profile:", error);
         if( error instanceof NotFoundException ) {
+            logger.warn("Attempted to update a non-existing profile:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404} )
         }
+        logger.error("Error occurred while updating user profile:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
     }
 }, [Role.USER]);

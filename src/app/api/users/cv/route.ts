@@ -15,11 +15,12 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
 
         return NextResponse.json({ success: true, userCV, message: "CV metadata retrieved" }, { status: 200 });
     } catch (error: any) {
-        logger.error("Error occurred while fetching user CV metadata:", error);
         if(error instanceof NotFoundException){
+            logger.warn("Attempted to fetch CV metadata for a user without a CV:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 });
         }
-        return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the CV metadata retrieved!" }, { status: 500 });
+        logger.error("Error occurred while fetching user CV metadata:", error);
+        return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the CV metadata!" }, { status: 500 });
     }
 }, [Role.USER]);
 
@@ -47,13 +48,15 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
         const result = await UserService.uploadAndParse(file, user.userId);
         return NextResponse.json({ success: true, result, message: "CV metadata retrieved"}, { status: 201 });
     } catch (error) {
-        logger.error("Error occurred while uploading CV:", error);
         if( error instanceof FileCleanupException){
+            logger.error("CV processing failed and the uploaded file could not be deleted:", error);
             return NextResponse.json({ success: false, error: "CV proccessing failed and the uploaded file could not be deleted" }, { status: error.statusCode });
         }
         if(error instanceof AppException){
+            logger.warn("CV processing failed:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: error.statusCode});
         }
+        logger.error("Error occurred while uploading CV:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to upload the file!" }, { status: 500 });
     }
 }, [Role.USER]);
