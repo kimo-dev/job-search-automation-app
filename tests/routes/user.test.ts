@@ -551,12 +551,12 @@ describe("testing user api endpoints", () => {
                 }
             );
         });
-        it("should return 400 if the experience already exists", async () => {
+        it("should return 409 if the experience already exists", async () => {
 
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
 
             (UserService.addUserExperience as jest.Mock).mockRejectedValue(
-                new AlreadyExistsException("This skill already exist")
+                new AlreadyExistsException("This experience already exists")
             );
 
             const request = createRequest("/api/users/experience", "POST", mockedvalidExperienceData);
@@ -564,9 +564,9 @@ describe("testing user api endpoints", () => {
             const response = await experiencePOST(request, {});
             const result = await response.json();
 
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(409);
             expect(result.success).toBe(false);
-            expect(result.error).toBe("This skill already exist");
+            expect(result.error).toBe("This experience already exists");
 
             expect(UserService.addUserExperience).toHaveBeenCalledTimes(1);
             expect(UserService.addUserExperience).toHaveBeenCalledWith(
@@ -761,7 +761,7 @@ describe("testing user api endpoints", () => {
             expect(response.status).toBe(500);
             expect(responseBody.success).toBe(false);
             expect(responseBody.error).toBe(
-                "Something went wrong while updating your profile."
+                "Something went wrong while updating the experience."
             );
             expect(UserService.updateUserExperience).toHaveBeenCalledWith(
                 mockedUser.userId,
@@ -889,7 +889,7 @@ describe("testing user api endpoints", () => {
             expect(response.status).toBe(500);
             expect(responseBody.success).toBe(false);
             expect(responseBody.error).toBe(
-                "Something went wrong while updating your profile."
+                "Something went wrong while deleting the experience."
             );
             expect(UserService.deleteUserExperience).toHaveBeenCalledWith(
                 mockedUser.userId,
@@ -1075,7 +1075,7 @@ describe("testing user api endpoints", () => {
                 mockedvalidSkillData
             );
         });
-        it("should return 400 if the skill already exists", async () => {
+        it("should return 409 if the skill already exists", async () => {
 
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
 
@@ -1088,7 +1088,7 @@ describe("testing user api endpoints", () => {
             const response = await skillsPOST(request, {});
             const result = await response.json();
 
-            expect(response.status).toBe(400);
+            expect(response.status).toBe(409);
             expect(result.success).toBe(false);
             expect(result.error).toBe("This skill already exist");
 
@@ -1262,7 +1262,7 @@ describe("testing user api endpoints", () => {
             expect(response.status).toBe(500);
             expect(responseBody.success).toBe(false);
             expect(responseBody.error).toBe(
-                "Something went wrong while updating your profile."
+                "Something went wrong while updating the skill."
             );
             expect(UserService.updateSkill).toHaveBeenCalledWith(
                 mockedUser.userId,
@@ -1386,7 +1386,7 @@ describe("testing user api endpoints", () => {
             expect(response.status).toBe(500);
             expect(responseBody.success).toBe(false);
             expect(responseBody.error).toBe(
-                "Something went wrong while updating your profile."
+                "Something went wrong while deleting the skill."
             );
             expect(UserService.deleteSkill).toHaveBeenCalledWith(
                 mockedUser.userId,

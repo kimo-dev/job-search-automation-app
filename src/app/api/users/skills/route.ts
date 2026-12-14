@@ -33,10 +33,11 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
         const skill = await UserService.addSkill(user.userId, parsedData.data);
         return NextResponse.json({ success: true, skill, message: "Skill added successfully" }, { status: 201 });
     } catch (error: any) {
-        logger.error("Error occurred while adding user skill:", error);
         if (error instanceof AlreadyExistsException) {
-            return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+            logger.warn("Attempted to add an already existing skill:", error.message);
+            return NextResponse.json({ success: false, error: error.message }, { status: 409 });
         }
+        logger.error("Error occurred while adding user skill:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to add the skill!" }, { status: 500 });
     }
 }, [Role.USER]);

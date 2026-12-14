@@ -33,11 +33,12 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
         const education = await UserService.addUserEducation(user.userId, parsedData.data);
         return NextResponse.json({ success: true, education, message: "Education added successfully" }, { status: 201 });
     } catch (error: any) {
-        logger.error("Error occurred while adding user education:", error);
-
+        
         if (error instanceof AlreadyExistsException) {
+            logger.warn("Attempted to add an already existing education:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 409 });
         }
+        logger.error("Error occurred while adding user education:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to add the user education!" }, { status: 500 });
     }
 }, [Role.USER]);

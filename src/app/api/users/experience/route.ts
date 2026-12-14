@@ -33,10 +33,11 @@ export const POST = IsAuthenticated(async (_req: NextRequest, user) => {
         const experience = await UserService.addUserExperience(user.userId, parsedData.data);
         return NextResponse.json({ success: true, experience, message: "Experience added successfully" }, { status: 201 });
     } catch (error: any) {
-        logger.error("Error occurred while adding user experience:", error);
         if (error instanceof AlreadyExistsException) {
-            return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+            logger.warn("Attempted to add an already existing experience:", error.message);
+            return NextResponse.json({ success: false, error: error.message }, { status: 409 });
         }
+        logger.error("Error occurred while adding user experience:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to add the user experience!" }, { status: 500 });
     }
 }, [Role.USER]);

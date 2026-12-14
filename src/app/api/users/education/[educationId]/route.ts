@@ -26,14 +26,16 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/education/[education
         return NextResponse.json({ success: true, education, message: "Education updated successfully" }, { status: 200 });
 
     } catch (error) {
-        logger.error("Error occurred while updating user education:", error);
 
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to update a non-existing education:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         if (error instanceof AlreadyExistsException) {
+            logger.warn("Attempted to update an already existing education:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 409 })
         }
+        logger.error("Error occurred while updating user education:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while updating user education." }, { status: 500 });
     }
 }, [Role.USER]);
@@ -47,10 +49,11 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/education/[educat
         await UserService.deleteUserEducation(user.userId, educationId);
         return NextResponse.json({ success: true,  message: "Education deleted successfully" }, { status: 200 });
     } catch (error) {
-        logger.error("Error occurred while deleting user education:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to delete a non-existing education:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
+        logger.error("Error occurred while deleting user education:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while deleting user education." }, { status: 500 });
     }
 

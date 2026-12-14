@@ -188,7 +188,7 @@ describe("testing user cv api endpoints", () => {
             expect(response.status).toBe(500);
             expect(result.success).toBe(false);
             expect(result.error).toBe(
-                "Something went wrong. Failed to get the CV metadata retrieved!"
+                "Something went wrong. Failed to get the CV metadata!"
             );
         });
     });

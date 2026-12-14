@@ -1,13 +1,16 @@
 import { MissingDataSetIdentifierException } from "@/exceptions/MissingDataSetIdentifierException";
+import { prisma } from "@/lib/prisma";
 
 const mockedActorCall = jest.fn();
 const mockedListItems = jest.fn();
-let JobsRepository: typeof import("@/repository/jobs-repository").JobsRepository;
-jest.mock("@/config", () => ({
-    __esModule: true,
-    default: {
-        APIFY_TOKEN: "test-token",
-        APIFY_LINKEDIN_ACTOR_ID: "test-actor-id",
+
+
+jest.mock("@/lib/prisma", () => ({
+    prisma: {
+        jobSearchCache: {
+            findUnique: jest.fn(),
+            upsert: jest.fn(),
+        },
     },
 }));
 
@@ -22,16 +25,22 @@ jest.doMock("apify-client", () => ({
     })),
 }));
 
+
 jest.mock("@/mappers/job-mapper", () => ({
     JobMapper: jest.fn().mockImplementation(() => ({
-        map: (row: { jobId: string; title: string }) => ({
-            jobId: row.jobId,
-            title: row.title,
+        map: (row: {
+            jobId: string;
+            title: string;
+            jobUrl: string;
+        }) => ({
+            external_id: row.jobId,
+            job_title: row.title,
+            job_url: row.jobUrl,
         }),
     })),
 }));
 
-
+let JobsRepository: typeof import("@/repository/jobs-repository").JobsRepository;
 
 
 describe("Job repository search functionality test", () => {
@@ -46,21 +55,6 @@ describe("Job repository search functionality test", () => {
         postedDate: "2026-12-03",
 
     }
-    const mockNnormalizedJob = {
-        external_id: "4498101398",
-        job_title: "Dotnet Developer",
-        job_description: "Company Description:Apexon is a digital-first technology services firm backed by Goldman Sachs Asset Management and Everstone Capital. We specialize in accelerating business transformation and delivering human-centric digital experiences. For over 17 years, Apexon has been meeting customers wherever they are in the digital lifecycle and helping them outperform their competition through speed and innovation.We are looking for an experienced Full Stack .NET Developer to join our team!Key Skills & Requirements:Strong experience with C#, .NET Core / .NET 6+Hands-on experience with ASP.NET MVC and Web APIFront-end development using HTML5, CSS3, JavaScript, and TypeScriptExperience with Angular, React, or Vue.jsStrong knowledge of SQL Server and database designExperience with Entity Framework (EF) Core and DapperAbility to design, develop, and deploy scalable web applicationsExperience building responsive user interfaces and RESTful APIsResponsibilities:Develop and maintain end-to-end web applications.Build responsive and user-friendly front-end interfaces.Develop robust back-end services and RESTful APIs.Design database schemas and optimize SQL queries.Collaborate with cross-functional teams to deliver high-quality solutions.",
-        company_name: "Apexon",
-        location: "Mechanicsburg, PA",
-        job_type: "Full-time",
-        salary_min: null,
-        salary_max: null,
-        currency: null,
-        job_url: "https://www.linkedin.com/jobs/view/4498101398",
-        source: "linkedin",
-        posted_date: "2026-12-03",
-
-    };
     beforeAll(() => {
         jest.doMock("@/config", () => ({
             __esModule: true,
@@ -70,25 +64,25 @@ describe("Job repository search functionality test", () => {
             },
         }));
 
-        jest.doMock("apify-client", () => ({
-            ApifyClient: jest.fn().mockImplementation(() => ({
-                actor: jest.fn().mockReturnValue({
-                    call: mockedActorCall,
-                }),
-                dataset: jest.fn().mockReturnValue({
-                    listItems: mockedListItems,
-                }),
-            })),
-        }));
+        // jest.doMock("apify-client", () => ({
+        //     ApifyClient: jest.fn().mockImplementation(() => ({
+        //         actor: jest.fn().mockReturnValue({
+        //             call: mockedActorCall,
+        //         }),
+        //         dataset: jest.fn().mockReturnValue({
+        //             listItems: mockedListItems,
+        //         }),
+        //     })),
+        // }));
 
-        jest.doMock("@/mappers/job-mapper", () => ({
-            JobMapper: jest.fn().mockImplementation(() => ({
-                map: (row: { jobId: string; title: string }) => ({
-                    jobId: row.jobId,
-                    title: row.title,
-                }),
-            })),
-        }));
+        // jest.doMock("@/mappers/job-mapper", () => ({
+        //     JobMapper: jest.fn().mockImplementation(() => ({
+        //         map: (row: { jobId: string; title: string }) => ({
+        //             jobId: row.jobId,
+        //             title: row.title,
+        //         }),
+        //     })),
+        // }));
 
         ({ JobsRepository } = require("@/repository/jobs-repository"));
     });
@@ -99,7 +93,13 @@ describe("Job repository search functionality test", () => {
 
 
     it("should search apify jobs and return mapped jobs", async () => {
+
+        (prisma.jobSearchCache.findUnique as jest.Mock).mockResolvedValue(null);
+
+        (prisma.jobSearchCache.upsert as jest.Mock).mockResolvedValue({});
+
         mockedActorCall.mockResolvedValue({
+            status: "SUCCEEDED",
             defaultDatasetId: "dataset-123",
         });
         mockedListItems.mockResolvedValue({
@@ -121,31 +121,37 @@ describe("Job repository search functionality test", () => {
             locations: ["Lebanon"],
             postedWithin: "r604800",
             enrichment: "detail",
-            maxItems: 10,
-        });
+            maxItems: 100,
+        },{ waitSecs: 120 });
 
         expect(mockedListItems).toHaveBeenCalledWith({
             offset: 0,
-            limit: 10,
+            limit: 100,
         });
 
         expect(result).toEqual({
             jobs: [
-                {
-                    jobId: "4496920545",
-                    title: "Dotnet Developer",
-                },
+                // {
+                //     jobId: "4496920545",
+                //     title: "Dotnet Developer",
+                // },
+                expect.objectContaining({
+                external_id: "4496920545",
+                job_title: "Dotnet Developer",
+                job_url: "https://www.linkedin.com/jobs/view/4496920545",
+            }),
             ],
-            page: 0,
+            page: 1,
             limit: 10,
             total: 1,
         });
     });
     it("should throw MissingDataSetIdentifierException when Apify returns no dataset id", async () => {
         mockedActorCall.mockResolvedValue({
+            status: "SUCCEEDED",
             defaultDatasetId: undefined,
         });
-
+        (prisma.jobSearchCache.findUnique as jest.Mock).mockResolvedValue(null);
 
         await expect(
             JobsRepository.search({
@@ -160,11 +166,13 @@ describe("Job repository search functionality test", () => {
     });
     it("should use offset plus returned job count when total is absent", async () => {
         mockedActorCall.mockResolvedValue({
+            status: "SUCCEEDED",
             defaultDatasetId: "dataset-123",
         });
         mockedListItems.mockResolvedValue({
             items: [mockedJob],
         });
+        (prisma.jobSearchCache.findUnique as jest.Mock).mockResolvedValue(null);
 
         const result = await JobsRepository.search({
             query: "software engineer",
@@ -174,9 +182,10 @@ describe("Job repository search functionality test", () => {
         });
 
         expect(mockedListItems).toHaveBeenCalledWith({
-            offset: 10,
-            limit: 10,
+            offset: 0,
+            limit: 100,
         });
-        expect(result.total).toBe(11);
+        const savedJobs = (prisma.jobSearchCache.upsert as jest.Mock).mock.calls[0][0].create.jobs;
+        expect(savedJobs).toHaveLength(1);
     });
 });

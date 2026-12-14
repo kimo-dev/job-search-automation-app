@@ -25,11 +25,12 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/skills/[skillId]">>(
         return NextResponse.json({ success: true, skill, message: "Skill updated successfully" }, { status: 200 });
 
     } catch (error) {
-        logger.error("Error occurred while updating user skill:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to update a non-existing skill:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
-        return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
+        logger.error("Error occurred while updating user skill:", error);
+        return NextResponse.json({ success: false, error: "Something went wrong while updating the skill." }, { status: 500 });
     }
 }, [Role.USER])
 
@@ -42,11 +43,12 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/skills/[skillId]"
         await UserService.deleteSkill(user.userId, skillId);
         return NextResponse.json({ success: true,  message: "Skill deleted successfully" }, { status: 200 });
     } catch (error) {
-        logger.error("Error occurred while deleting user skill:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to delete a non-existing skill:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
-        return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
+        logger.error("Error occurred while deleting user skill:", error);
+        return NextResponse.json({ success: false, error: "Something went wrong while deleting the skill." }, { status: 500 });
     }
 
 }, [Role.USER])

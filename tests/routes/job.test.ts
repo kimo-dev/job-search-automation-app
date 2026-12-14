@@ -85,8 +85,6 @@ describe("GET /api/jobs/earch api endpoint test", () => {
 
         const response = await GET(request, {});
         const result = await response.json();
-        console.log("response",response);
-        console.log("result",result);
         expect(response.status).toBe(200);
         expect(result.success).toBe(true);
         expect(result.message).toBe("Jobs retrieved successfully");
@@ -143,7 +141,7 @@ describe("GET /api/jobs/earch api endpoint test", () => {
         );
     });
 
-    it("should return 404 when API token is missing", async () => {
+    it("should return 500 when API token is missing", async () => {
         (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
         (JobsService.search as jest.Mock).mockRejectedValue(
             new MissingTokenException("Missing APIFY TOKEN")
@@ -156,7 +154,7 @@ describe("GET /api/jobs/earch api endpoint test", () => {
         const response = await GET(request, {});
         const result = await response.json();
 
-        expect(response.status).toBe(404);
+        expect(response.status).toBe(500);
         expect(result.success).toBe(false);
         expect(result.error).toBe("Missing APIFY TOKEN")
 

@@ -26,13 +26,15 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/certifications/[cert
         return NextResponse.json({ success: true, certification, message: "Certification updated successfully" }, { status: 200 });
 
     } catch (error) {
-        logger.error("Error occurred while updating user certification:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to update a non-existing certification:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         if (error instanceof AlreadyExistsException) {
+            logger.warn("Attempted to update an already existing certification:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 409 })
         }
+        logger.error("Error occurred while updating user certification:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while updating your certification." }, { status: 500 });
     }
 }, [Role.USER])
@@ -46,10 +48,11 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/certifications/[c
         await UserService.deleteUserCertification(user.userId, certificationId);
         return NextResponse.json({ success: true, message: "Certification deleted successfully" }, { status: 200 });
     } catch (error) {
-        logger.error("Error occurred while deleting user certification:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to delete a non-existing certification:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
+        logger.error("Error occurred while deleting user certification:", error);
         return NextResponse.json({ success: false, error: "Something went wrong while deleting your certification." }, { status: 500 });
     }
 

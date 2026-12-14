@@ -25,10 +25,11 @@ export const PUT = IsAuthenticated<RouteContext<"/api/users/experience/[experien
 
     } catch (error) {
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to update a non-existing experience:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
         logger.error("Error occurred while updating user experience:", error);
-        return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
+        return NextResponse.json({ success: false, error: "Something went wrong while updating the experience." }, { status: 500 });
     }
 }, [Role.USER])
 
@@ -41,11 +42,12 @@ export const DELETE = IsAuthenticated<RouteContext<"/api/users/experience/[exper
         await UserService.deleteUserExperience(user.userId, experienceId);
         return NextResponse.json({ success: true,  message: "Experience deleted successfully" }, { status: 200 });
     } catch (error) {
-        logger.error("Error occurred while deleting user experience:", error);
         if (error instanceof NotFoundException) {
+            logger.warn("Attempted to delete a non-existing experience:", error.message);
             return NextResponse.json({ success: false, error: error.message }, { status: 404 })
         }
-        return NextResponse.json({ success: false, error: "Something went wrong while updating your profile." }, { status: 500 });
+        logger.error("Error occurred while deleting user experience:", error);
+        return NextResponse.json({ success: false, error: "Something went wrong while deleting the experience." }, { status: 500 });
     }
 
 }, [Role.USER])
