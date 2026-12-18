@@ -41,3 +41,9 @@ export type ResourcePageProps = {
   endpoint: string;
   fields: Field[];
 };
+
+export type ResourceResponse<T> = {
+  success: boolean;
+  data: T[];
+  message?: string;
+};

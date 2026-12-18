@@ -99,9 +99,7 @@ export async function apiRequest<T>(
       ...options.headers,
     },
   });
-  console.log("response",response);
   const body: unknown = await response.json().catch(() => null);
-  console.log("body",body);
   if (!response.ok) {
     throw new AuthApiError(
       getErrorMessage(body, `Request failed (${response.status}).`),
@@ -109,4 +107,9 @@ export async function apiRequest<T>(
     );
   }
   return body as T;
+}
+
+export function redirectToLogin() {
+  const next = `${window.location.pathname}${window.location.search}`;
+  window.location.assign(`/login?next=${encodeURIComponent(next)}`);
 }

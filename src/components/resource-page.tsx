@@ -1,6 +1,6 @@
 "use client";
-import { ApiError, apiRequest } from "@/lib/auth-client";
-import { Field, ResourcePageProps } from "@/types/client.types";
+import { ApiError, apiRequest, redirectToLogin } from "@/lib/auth-client";
+import { Field, ResourcePageProps, ResourceResponse } from "@/types/client.types";
 import { SubmitEvent, useCallback, useEffect, useState } from "react";
 
 type Resource = Record<string, unknown> & { id: string };
@@ -15,7 +15,7 @@ export function ResourcePage({ title, endpoint, fields }: ResourcePageProps) {
     const [values, setValues] = useState<Record<string, string | boolean>>(
         blankValues(fields),
     );
-    const [editingId, setEditingId] = useState<string |  null>(null);
+    const [editingId, setEditingId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -25,12 +25,11 @@ export function ResourcePage({ title, endpoint, fields }: ResourcePageProps) {
         setLoading(true);
         setError("");
         try {
-            const data = await apiRequest<Resource[]>(endpoint);
-            console.log("data",data);
-            setItems(Array.isArray(data) ? data : []);
+            const data = await apiRequest<ResourceResponse<Resource>>(endpoint);
+            setItems(Array.isArray(data.data) ? data.data : []);
         } catch (error) {
             if (error instanceof ApiError && error.status === 401) {
-                // redirectToLogin();
+                redirectToLogin();
                 return;
             }
             setError(error instanceof Error ? error.message : "Could not load records.");
@@ -43,7 +42,84 @@ export function ResourcePage({ title, endpoint, fields }: ResourcePageProps) {
         loadItems();
     }, [loadItems]);
 
-    async function submit(event: SubmitEvent<HTMLFormElement>) {}
+    function beginEdit(item: Resource) {
+        setEditingId(item.id);
+        setValues(
+            Object.fromEntries(
+                fields.map((field) => {
+                    const value = item[field.name];
+                    return [
+                        field.name,
+                        field.type === "checkbox"
+                            ? Boolean(value)
+                            : value == null
+                                ? ""
+                                : String(value),
+                    ];
+                }),
+            ),
+        );
+        setError("");
+    }
+
+    function cancelEdit() {
+        setEditingId(null);
+        setValues(blankValues(fields));
+        setError("");
+    }
+
+    async function submit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setSaving(true);
+        setError("");
+
+        const payload: Record<string, string | number | boolean> = {};
+        for (const field of fields) {
+            const value = values[field.name];
+            if (field.type === "checkbox") {
+                payload[field.name] = Boolean(value);
+            } else if (typeof value === "string" && value.trim() !== "") {
+                payload[field.name] =
+                    field.type === "number" ? Number(value) : value.trim();
+            }
+        }
+
+        try {
+            const path =
+                editingId === null ? endpoint : `${endpoint}/${editingId}`;
+            await apiRequest(path, {
+                method: editingId === null ? "POST" : "PUT",
+                body: JSON.stringify(payload),
+            });
+            cancelEdit();
+            await loadItems();
+        } catch (caught) {
+            if (caught instanceof ApiError && caught.status === 401) {
+                redirectToLogin();
+                return;
+            }
+            setError(caught instanceof Error ? caught.message : "Could not save this record.");
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    async function deleteItem(item: Resource) {
+        if (!window.confirm(`Delete this ${title.toLowerCase()} record?`)) return;
+
+        setError("");
+        try {
+            await apiRequest(`${endpoint}/${item.id}`, { method: "DELETE" });
+            setItems((current) => current.filter((entry) => entry.id !== item.id));
+            if (editingId === item.id) cancelEdit();
+        } catch (caught) {
+            if (caught instanceof ApiError && caught.status === 401) {
+                redirectToLogin();
+                return;
+            }
+            setError(caught instanceof Error ? caught.message : "Could not delete this record.");
+        }
+    }
 
 
 
@@ -148,11 +224,11 @@ export function ResourcePage({ title, endpoint, fields }: ResourcePageProps) {
                     >
                         {saving ? "Saving..." : editingId === null ? "Add record" : "Save changes"}
                     </button>
-                    {/* {editingId !== null && (
+                    {editingId !== null && (
                         <button type="button" onClick={cancelEdit} className="px-4 py-2.5 text-sm text-slate-300 hover:text-white">
                             Cancel
                         </button>
-                    )} */}
+                    )}
                 </div>
             </form>
 
@@ -185,14 +261,14 @@ export function ResourcePage({ title, endpoint, fields }: ResourcePageProps) {
                                     );
                                 })}
                             </div>
-                            {/* <div className="flex gap-3 text-sm">
+                            <div className="flex gap-3 text-sm">
                                 <button onClick={() => beginEdit(item)} className="text-indigo-300 hover:text-indigo-200">
                                     Edit
                                 </button>
                                 <button onClick={() => void deleteItem(item)} className="text-red-300 hover:text-red-200">
                                     Delete
                                 </button>
-                            </div> */}
+                            </div>
                         </article>
                     ))
                 )}
