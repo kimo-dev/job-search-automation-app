@@ -3,7 +3,7 @@ import { AuthCard } from "@/components/auth-card";
 import { AuthApiError, postAuth, safeRedirectPath } from "@/lib/auth-client";
 import { LoginResponse } from "@/types/client.types";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useState, SubmitEvent  } from "react";
 
 
 
@@ -16,7 +16,7 @@ function LoginForm() {
     const [isLoading, setIsLoading] = useState(false);
 
 
-    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         setIsLoading(true);
         setError("");
@@ -25,7 +25,8 @@ function LoginForm() {
             if (!result?.success || !result.user) {
                 throw new Error("The server returned an unexpected login response.");
             }
-            router.replace(safeRedirectPath(searchParams.get("next")) ?? "/jobs");
+            // router.replace(safeRedirectPath(searchParams.get("next")) ?? "/jobs");
+            router.replace("/dashboard");
             router.refresh();
         } catch (error) {
             if (error instanceof AuthApiError && error.status === 401) {

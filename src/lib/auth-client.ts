@@ -12,6 +12,13 @@ export class AuthApiError extends Error {
   }
 }
 
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
 
 function getErrorMessage(body: unknown, fallback: string): string {
   if (typeof body !== "object" || body === null) return fallback;
@@ -49,9 +56,7 @@ export async function postAuth<T>(
     credentials: "same-origin",
     body: JSON.stringify(payload),
   });
-  console.log(response);
   const body: unknown = await response.json().catch(() => null);
-  console.log("body", body);
   if (!response.ok) {
     throw new AuthApiError(
       getErrorMessage(body, `Request failed (${response.status}).`),
@@ -74,4 +79,34 @@ export function safeRedirectPath(value: string | null): string | null {
   } catch {
     return null;
   }
+}
+
+
+
+
+
+export async function apiRequest<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    credentials: "same-origin",
+    headers: {
+      ...(options.body instanceof FormData
+        ? {}
+        : { "Content-Type": "application/json" }),
+      ...options.headers,
+    },
+  });
+  console.log("response",response);
+  const body: unknown = await response.json().catch(() => null);
+  console.log("body",body);
+  if (!response.ok) {
+    throw new AuthApiError(
+      getErrorMessage(body, `Request failed (${response.status}).`),
+      response.status,
+    );
+  }
+  return body as T;
 }

@@ -27,3 +27,17 @@ export type RegisterResponse = {
     last_name: string;
   };
 };
+
+export type Field = {
+  name: string;
+  label: string;
+  type?: "text" | "number" | "date" | "textarea" | "select" | "checkbox";
+  required?: boolean;
+  options?: string[];
+};
+
+export type ResourcePageProps = {
+  title: string;
+  endpoint: string;
+  fields: Field[];
+};
