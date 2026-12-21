@@ -1,278 +1,147 @@
 "use client";
-import { ApiError, apiRequest, redirectToLogin } from "@/lib/auth-client";
-import { Field, ResourcePageProps, ResourceResponse } from "@/types/client.types";
-import { SubmitEvent, useCallback, useEffect, useState } from "react";
 
-type Resource = Record<string, unknown> & { id: string };
-function blankValues(fields: Field[]) {
-    return Object.fromEntries(
-        fields.map((field) => [field.name, field.type === "checkbox" ? false : ""]),
-    );
-}
+import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
+import { useCallback, useEffect, useState, SubmitEvent, FormEvent } from "react";
 
-export function ResourcePage({ title, endpoint, fields }: ResourcePageProps) {
-    const [items, setItems] = useState<Resource[]>([]);
-    const [values, setValues] = useState<Record<string, string | boolean>>(
-        blankValues(fields),
-    );
-    const [editingId, setEditingId] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [saving, setSaving] = useState(false);
-    const [error, setError] = useState("");
+type Field = {
+  name: string;
+  label: string;
+  type?: "text" | "number" | "date" | "textarea" | "select" | "checkbox";
+  required?: boolean;
+  options?: string[];
+};
+type RecordItem = Record<string, unknown> & { id: string | number };
 
+export function ResourcePage({ title, endpoint, fields }: { title: string; endpoint: string; fields: Field[] }) {
+  const empty = () => Object.fromEntries(fields.map((f) => [f.name, f.type === "checkbox" ? false : ""]));
+  const [items, setItems] = useState<RecordItem[]>([]);
+  const [values, setValues] = useState<Record<string, string | boolean>>(empty);
+  const [editing, setEditing] = useState<string | number | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-    const loadItems = useCallback(async () => {
-        setLoading(true);
-        setError("");
-        try {
-            const data = await apiRequest<ResourceResponse<Resource>>(endpoint);
-            setItems(Array.isArray(data.data) ? data.data : []);
-        } catch (error) {
-            if (error instanceof ApiError && error.status === 401) {
-                redirectToLogin();
-                return;
-            }
-            setError(error instanceof Error ? error.message : "Could not load records.");
-        } finally {
-            setLoading(false);
-        }
-    }, [endpoint]);
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const result = await apiRequest<RecordItem[]>(endpoint);
+      setItems(result);
+      setError("");
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();
+      setError(caught instanceof Error ? caught.message : "Could not load records.");
+    } finally {
+      setLoading(false);
+    }
+  }, [endpoint]);
 
-    useEffect(() => {
-        loadItems();
-    }, [loadItems]);
+  useEffect(() => { void load(); }, [load]);
 
-    function beginEdit(item: Resource) {
-        setEditingId(item.id);
-        setValues(
-            Object.fromEntries(
-                fields.map((field) => {
-                    const value = item[field.name];
-                    return [
-                        field.name,
-                        field.type === "checkbox"
-                            ? Boolean(value)
-                            : value == null
-                                ? ""
-                                : String(value),
-                    ];
-                }),
-            ),
-        );
-        setError("");
+  function edit(item: RecordItem) {
+    setEditing(item.id);
+    setValues(Object.fromEntries(fields.map((field) => {
+      const value = item[field.name];
+      return [field.name, field.type === "checkbox" ? Boolean(value) : value == null ? "" : String(value)];
+    })));
+  }
+
+  function cancel() {
+    setEditing(null);
+    setValues(empty());
+  }
+
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true);
+    setError("");
+
+    const payload: Record<string, string | number | boolean> = {};
+    for (const field of fields) {
+      const value = values[field.name];
+      if (field.type === "checkbox") payload[field.name] = Boolean(value);
+      else if (typeof value === "string" && value.trim()) {
+        payload[field.name] = field.type === "number" ? Number(value) : value.trim();
+      }
     }
 
-    function cancelEdit() {
-        setEditingId(null);
-        setValues(blankValues(fields));
-        setError("");
+    try {
+      await apiRequest(editing === null ? endpoint : `${endpoint}/${editing}`, {
+        method: editing === null ? "POST" : "PUT",
+        body: JSON.stringify(payload),
+      });
+      cancel();
+      await load();
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();
+      setError(caught instanceof Error ? caught.message : "Could not save this record.");
+    } finally {
+      setSaving(false);
     }
+  }
 
-    async function submit(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
-        setSaving(true);
-        setError("");
-
-        const payload: Record<string, string | number | boolean> = {};
-        for (const field of fields) {
-            const value = values[field.name];
-            if (field.type === "checkbox") {
-                payload[field.name] = Boolean(value);
-            } else if (typeof value === "string" && value.trim() !== "") {
-                payload[field.name] =
-                    field.type === "number" ? Number(value) : value.trim();
-            }
-        }
-
-        try {
-            const path =
-                editingId === null ? endpoint : `${endpoint}/${editingId}`;
-            await apiRequest(path, {
-                method: editingId === null ? "POST" : "PUT",
-                body: JSON.stringify(payload),
-            });
-            cancelEdit();
-            await loadItems();
-        } catch (caught) {
-            if (caught instanceof ApiError && caught.status === 401) {
-                redirectToLogin();
-                return;
-            }
-            setError(caught instanceof Error ? caught.message : "Could not save this record.");
-        } finally {
-            setSaving(false);
-        }
+  async function remove(item: RecordItem) {
+    if (!window.confirm(`Delete this ${title.toLowerCase()} record?`)) return;
+    try {
+      await apiRequest(`${endpoint}/${item.id}`, { method: "DELETE" });
+      setItems((current) => current.filter((record) => record.id !== item.id));
+      if (editing === item.id) cancel();
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();
+      setError(caught instanceof Error ? caught.message : "Could not delete this record.");
     }
+  }
 
-    async function deleteItem(item: Resource) {
-        if (!window.confirm(`Delete this ${title.toLowerCase()} record?`)) return;
+  const inputClass = "mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-3 text-white";
 
-        setError("");
-        try {
-            await apiRequest(`${endpoint}/${item.id}`, { method: "DELETE" });
-            setItems((current) => current.filter((entry) => entry.id !== item.id));
-            if (editingId === item.id) cancelEdit();
-        } catch (caught) {
-            if (caught instanceof ApiError && caught.status === 401) {
-                redirectToLogin();
-                return;
-            }
-            setError(caught instanceof Error ? caught.message : "Could not delete this record.");
-        }
-    }
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-10">
+      <h1 className="text-3xl font-semibold text-white">{title}</h1>
+      {error && <p role="alert" className="mt-5 text-sm text-red-300">{error}</p>}
 
+      <form onSubmit={submit} className="mt-7 space-y-4 rounded-xl border border-white/10 bg-slate-900 p-5">
+        <h2 className="font-medium text-white">{editing === null ? `Add ${title.toLowerCase()}` : "Edit record"}</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {fields.map((field) => (
+            <label key={field.name} className={`block text-sm text-slate-300 ${field.type === "textarea" ? "sm:col-span-2" : ""}`}>
+              {field.type === "checkbox" ? (
+                <span className="flex items-center gap-2">
+                  <input type="checkbox" checked={Boolean(values[field.name])} onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.checked }))} />
+                  {field.label}
+                </span>
+              ) : field.type === "textarea" ? (
+                <>{field.label}<textarea required={field.required} rows={4} value={String(values[field.name] ?? "")} onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))} className={inputClass} /></>
+              ) : field.type === "select" ? (
+                <>{field.label}<select required={field.required} value={String(values[field.name] ?? "")} onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))} className={inputClass}><option value="">Select</option>{field.options?.map((option) => <option key={option}>{option}</option>)}</select></>
+              ) : (
+                <>{field.label}<input required={field.required} type={field.type ?? "text"} value={String(values[field.name] ?? "")} onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))} className={inputClass} /></>
+              )}
+            </label>
+          ))}
+        </div>
+        <div className="flex gap-3">
+          <button disabled={saving} className="rounded-lg bg-indigo-500 px-4 py-3 font-semibold text-white disabled:opacity-60">{saving ? "Saving…" : editing === null ? "Add record" : "Save changes"}</button>
+          {editing !== null && <button type="button" onClick={cancel} className="px-4 text-slate-300">Cancel</button>}
+        </div>
+      </form>
 
-
-    return (
-        <main className="mx-auto max-w-5xl px-6 py-10">
-            <h1 className="text-3xl font-semibold text-white">{title}</h1>
-
-            {error && (
-                <p role="alert" className="mt-5 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">
-                    {error}
-                </p>
-            )}
-
-            <form onSubmit={submit} className="mt-7 space-y-4 rounded-xl border border-white/10 bg-slate-900 p-5">
-                <h2 className="font-medium text-white">
-                    {editingId === null ? `Add ${title.toLowerCase()}` : `Edit ${title.toLowerCase()}`}
-                </h2>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                    {fields.map((field) => (
-                        <label
-                            key={field.name}
-                            className={`text-sm text-slate-300 ${field.type === "textarea" ? "sm:col-span-2" : ""
-                                }`}
-                        >
-                            {field.type === "checkbox" ? (
-                                <span className="flex items-center gap-2">
-                                    <input
-                                        type="checkbox"
-                                        checked={Boolean(values[field.name])}
-                                        onChange={(event) =>
-                                            setValues((current) => ({
-                                                ...current,
-                                                [field.name]: event.target.checked,
-                                            }))
-                                        }
-                                        className="size-4 accent-indigo-500"
-                                    />
-                                    {field.label}
-                                </span>
-                            ) : field.type === "textarea" ? (
-                                <>
-                                    {field.label}
-                                    <textarea
-                                        required={field.required}
-                                        value={String(values[field.name] ?? "")}
-                                        onChange={(event) =>
-                                            setValues((current) => ({
-                                                ...current,
-                                                [field.name]: event.target.value,
-                                            }))
-                                        }
-                                        rows={4}
-                                        className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2.5 text-white outline-none focus:border-indigo-400"
-                                    />
-                                </>
-                            ) : field.type === "select" ? (
-                                <>
-                                    {field.label}
-                                    <select
-                                        required={field.required}
-                                        value={String(values[field.name] ?? "")}
-                                        onChange={(event) =>
-                                            setValues((current) => ({
-                                                ...current,
-                                                [field.name]: event.target.value,
-                                            }))
-                                        }
-                                        className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2.5 text-white outline-none focus:border-indigo-400"
-                                    >
-                                        <option value="">Select</option>
-                                        {field.options?.map((option) => (
-                                            <option key={option} value={option}>{option}</option>
-                                        ))}
-                                    </select>
-                                </>
-                            ) : (
-                                <>
-                                    {field.label}
-                                    <input
-                                        type={field.type ?? "text"}
-                                        required={field.required}
-                                        value={String(values[field.name] ?? "")}
-                                        onChange={(event) =>
-                                            setValues((current) => ({
-                                                ...current,
-                                                [field.name]: event.target.value,
-                                            }))
-                                        }
-                                        className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2.5 text-white outline-none focus:border-indigo-400"
-                                    />
-                                </>
-                            )}
-                        </label>
-                    ))}
-                </div>
-
-                <div className="flex gap-3">
-                    <button
-                        disabled={saving}
-                        className="rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-60"
-                    >
-                        {saving ? "Saving..." : editingId === null ? "Add record" : "Save changes"}
-                    </button>
-                    {editingId !== null && (
-                        <button type="button" onClick={cancelEdit} className="px-4 py-2.5 text-sm text-slate-300 hover:text-white">
-                            Cancel
-                        </button>
-                    )}
-                </div>
-            </form>
-
-            <section className="mt-9 space-y-3">
-                <h2 className="text-xl font-semibold text-white">Your {title.toLowerCase()}</h2>
-
-                {loading ? (
-                    <p className="text-sm text-slate-400">Loading...</p>
-                ) : items.length === 0 ? (
-                    <p className="rounded-xl border border-white/10 bg-slate-900 p-5 text-sm text-slate-400">
-                        No {title.toLowerCase()} records yet.
-                    </p>
-                ) : (
-                    items.map((item) => (
-                        <article key={item.id} className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-white/10 bg-slate-900 p-5">
-                            <div>
-                                {fields.map((field) => {
-                                    const value = item[field.name];
-                                    if (value == null || value === "") return null;
-                                    if (field.type === "checkbox") {
-                                        return value ? (
-                                            <p key={field.name} className="text-sm text-slate-300">{field.label}</p>
-                                        ) : null;
-                                    }
-                                    return (
-                                        <p key={field.name} className="text-sm text-slate-300">
-                                            <span className="font-medium text-white">{field.label}:</span>{" "}
-                                            {String(value)}
-                                        </p>
-                                    );
-                                })}
-                            </div>
-                            <div className="flex gap-3 text-sm">
-                                <button onClick={() => beginEdit(item)} className="text-indigo-300 hover:text-indigo-200">
-                                    Edit
-                                </button>
-                                <button onClick={() => void deleteItem(item)} className="text-red-300 hover:text-red-200">
-                                    Delete
-                                </button>
-                            </div>
-                        </article>
-                    ))
-                )}
-            </section>
-        </main>
-    );
+      <section className="mt-9 space-y-3">
+        <h2 className="text-xl font-semibold text-white">Your {title.toLowerCase()}</h2>
+        {loading ? <p className="text-slate-400">Loading…</p> : items.length === 0 ? (
+          <p className="rounded-xl border border-white/10 bg-slate-900 p-5 text-slate-400">No records yet.</p>
+        ) : items.map((item) => (
+          <article key={item.id} className="flex flex-wrap justify-between gap-4 rounded-xl border border-white/10 bg-slate-900 p-5">
+            <div>{fields.map((field) => {
+              const value = item[field.name];
+              if (value == null || value === "" || (field.type === "checkbox" && !value)) return null;
+              return <p key={field.name} className="text-sm text-slate-300"><strong className="text-white">{field.label}:</strong> {field.type === "checkbox" ? "Yes" : String(value)}</p>;
+            })}</div>
+            <div className="flex gap-4 text-sm">
+              <button onClick={() => edit(item)} className="text-indigo-300">Edit</button>
+              <button onClick={() => void remove(item)} className="text-red-300">Delete</button>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
+  );
 }

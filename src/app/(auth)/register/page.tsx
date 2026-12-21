@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { AuthCard } from "@/components/auth-card";
-import { postAuth } from "@/lib/auth-client";
 import { RegisterResponse } from "@/types/client.types";
+import { apiRequest } from "@/lib/auth-client";
+import Link from "next/link";
 
 
 export default function RegisterPage() {
@@ -21,11 +22,14 @@ export default function RegisterPage() {
     setIsLoading(true);
 
     try {
-      const result = await postAuth<RegisterResponse>("/auth/register", {
-        first_name: firstName.trim(),
-        last_name: lastName.trim(),
-        email: email.trim(),
-        password,
+      const result = await apiRequest<RegisterResponse>("/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          first_name: firstName.trim(),
+          last_name: lastName.trim(),
+          email: email.trim(),
+          password,
+        }),
       });
 
       if (!result?.success || !result.user) {
@@ -55,15 +59,15 @@ export default function RegisterPage() {
       }
       footer={
         accountCreated ? (
-          <a className="font-medium text-indigo-300 hover:text-indigo-200" href="/login">
+          <Link className="font-medium text-indigo-300 hover:text-indigo-200" href="/login">
             Continue to sign in
-          </a>
+          </Link>
         ) : (
           <>
             Already have an account?{" "}
-            <a className="font-medium text-indigo-300 hover:text-indigo-200" href="/login">
+            <Link className="font-medium text-indigo-300 hover:text-indigo-200" href="/login">
               Sign in
-            </a>
+            </Link>
           </>
         )
       }

@@ -1,7 +1,8 @@
 "use client";
 import { AuthCard } from "@/components/auth-card";
-import { AuthApiError, postAuth, safeRedirectPath } from "@/lib/auth-client";
+import { ApiError, apiRequest, safeRedirectPath } from "@/lib/auth-client";
 import { LoginResponse } from "@/types/client.types";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, SubmitEvent  } from "react";
 
@@ -21,21 +22,21 @@ function LoginForm() {
         setIsLoading(true);
         setError("");
         try {
-            const result = await postAuth<LoginResponse>("/auth/login", { email, password });
+            const result = await apiRequest<LoginResponse>("/auth/login", {
+                method: "POST",
+                body: JSON.stringify({ email, password }),
+            });
             if (!result?.success || !result.user) {
                 throw new Error("The server returned an unexpected login response.");
             }
-            // router.replace(safeRedirectPath(searchParams.get("next")) ?? "/jobs");
-            router.replace("/dashboard");
+            router.replace(safeRedirectPath(searchParams.get("next")) ?? "/jobs");
             router.refresh();
         } catch (error) {
-            if (error instanceof AuthApiError && error.status === 401) {
+            if (error instanceof ApiError && error.status === 401) {
                 setPassword("");
                 setError("Email or password is incorrect.");
-            } else if (error instanceof Error) {
-                setError(error.message);
             } else {
-                setError("Could not connect. Check your connection and try again.");
+                setError(error instanceof Error ? error.message : "Could not sign in.");
             }
         } finally {
             setIsLoading(false);
@@ -48,9 +49,9 @@ function LoginForm() {
             footer={
                 <>
                     Don&apos;t have an account?{" "}
-                    <a className="font-medium text-indigo-300 hover:text-indigo-200" href="/register">
+                    <Link className="font-medium text-indigo-300 hover:text-indigo-200" href="/register">
                         Create an account
-                    </a>
+                    </Link>
                 </>
             }
         >
