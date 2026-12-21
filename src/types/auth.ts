@@ -4,11 +4,11 @@ import { JwtPayload } from "jsonwebtoken";
 import { GlobalFields } from "./global";
 
 export const registerUserValidationSchema = z.object({
-    firstName: z.string().min(3, { message: "First name must be at least 3 charters long"})
-                        .max(15, { message: "Lst name must be at most 15 charters long"}),
-    lastName: z.string().min(3).max(15),
-    email: z.email(),
-    password: z.string().min(8, "Password must be at least 8 charcters long")
+    firstName: z.string({ error: "First name is required" }).min(3, { message: "First name must be at least 3 charters long" })
+                        .max(15, { message: "First name must be at most 15 charters long"}),
+    lastName: z.string({ error: "Last name is required" }).min(3, { message: "Last name must be at least 3 charters long" }).max(15, { message: "Last name must be at most 15 charters long" }),
+    email: z.email({ error: (issue) => issue.input === undefined ? "Email is required" : "Please enter a valid email address" }),
+    password: z.string({ error: "Password is required" }).min(8, "Password must be at least 8 charcters long")
                 .max(30, { message: "Password must be at most 30 charcters long"})
                 .regex(/[0-9]/, { message: "Password must contain at least one number"})
                 .regex(/[^a-zA-Z0-9]/, { message: "Password must contain at least one special character" }),

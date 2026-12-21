@@ -36,6 +36,7 @@ export type Field = {
   options?: string[];
 };
 
+
 export type ResourcePageProps = {
   title: string;
   endpoint: string;

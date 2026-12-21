@@ -25,13 +25,12 @@ export default function RegisterPage() {
       const result = await apiRequest<RegisterResponse>("/auth/register", {
         method: "POST",
         body: JSON.stringify({
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
           email: email.trim(),
           password,
         }),
       });
-
       if (!result?.success || !result.user) {
         throw new Error("The server returned an unexpected registration response.");
       }
@@ -97,7 +96,7 @@ export default function RegisterPage() {
                 value={firstName}
                 onChange={(event) => setFirstName(event.target.value)}
                 className="w-full rounded-lg border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
-                placeholder="Jordan"
+                placeholder="John"
               />
             </div>
 
@@ -113,7 +112,7 @@ export default function RegisterPage() {
                 value={lastName}
                 onChange={(event) => setLastName(event.target.value)}
                 className="w-full rounded-lg border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
-                placeholder="Lee"
+                placeholder="Doe"
               />
             </div>
           </div>
@@ -151,7 +150,7 @@ export default function RegisterPage() {
               className="w-full rounded-lg border border-white/10 bg-slate-950/70 px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
               placeholder="At least 8 characters"
             />
-            <p className="mt-2 text-xs text-slate-500">Use at least 8 characters.</p>
+            <p className="mt-2 text-xs text-slate-500">Use at least 8 characters with a mix of letters, numbers, and special characters.</p>
           </div>
 
           <button

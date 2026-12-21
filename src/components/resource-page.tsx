@@ -1,16 +1,11 @@
 "use client";
 
 import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
-import { useCallback, useEffect, useState, SubmitEvent, FormEvent } from "react";
+import { Field, ResourceResponse } from "@/types/client.types";
+import { useCallback, useEffect, useState, SubmitEvent } from "react";
 
-type Field = {
-  name: string;
-  label: string;
-  type?: "text" | "number" | "date" | "textarea" | "select" | "checkbox";
-  required?: boolean;
-  options?: string[];
-};
-type RecordItem = Record<string, unknown> & { id: string | number };
+
+type RecordItem = Record<string, unknown> & { id: string | number };  
 
 export function ResourcePage({ title, endpoint, fields }: { title: string; endpoint: string; fields: Field[] }) {
   const empty = () => Object.fromEntries(fields.map((f) => [f.name, f.type === "checkbox" ? false : ""]));
@@ -24,8 +19,8 @@ export function ResourcePage({ title, endpoint, fields }: { title: string; endpo
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await apiRequest<RecordItem[]>(endpoint);
-      setItems(result);
+      const result = await apiRequest<ResourceResponse<RecordItem>>(endpoint);
+      setItems(result.data ?? []);
       setError("");
     } catch (caught) {
       if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();

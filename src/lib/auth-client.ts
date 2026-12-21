@@ -11,7 +11,6 @@ export class ApiError extends Error {
 
 function getMessage(body: unknown, fallback: string): string {
   if (typeof body !== "object" || body === null) return fallback;
-
   const data = body as Record<string, unknown>;
   if (typeof data.error === "string") return data.error;
   if (typeof data.message === "string") return data.message;
@@ -48,7 +47,6 @@ export async function apiRequest<T>(
     headers,
     credentials: "same-origin",
   });
-
   const text = await response.text();
   let body: unknown = null;
 
