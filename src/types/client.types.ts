@@ -48,3 +48,11 @@ export type ResourceResponse<T> = {
   data: T[];
   message?: string;
 };
+
+export type CVResourceResponse<T> = {
+  success: boolean;
+  data: T;
+  message?: string;
+};
+
+export type Cv = { id: string; fileName?: string; fileSize?: number; parsedAt?: string };

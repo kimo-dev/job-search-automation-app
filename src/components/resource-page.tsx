@@ -21,7 +21,6 @@ export function ResourcePage({ title, endpoint, fields }: { title: string; endpo
     setLoading(true);
     try {
       const result = await apiRequest<ResourceResponse<RecordItem>>(endpoint);
-      console.log("Fetched items:", result.data);
       setItems(result.data ?? []);
       setError("");
     } catch (caught) {

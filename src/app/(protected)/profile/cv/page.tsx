@@ -1,10 +1,10 @@
 "use client";
 
 import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
-import { useEffect, useState, SubmitEvent, FormEvent } from "react";
+import { Cv, CVResourceResponse } from "@/types/client.types";
+import { useEffect, useState, SubmitEvent } from "react";
 
 
-type Cv = { id: number; file_name?: string; file_size?: number; parsed_at?: string };
 type UploadResult = { parsed_data?: { title?: string; position?: string; skills?: string[] } };
 
 export default function CvPage() {
@@ -19,11 +19,14 @@ export default function CvPage() {
   async function load() {
     setLoading(true);
     try {
-      setCv(await apiRequest<Cv>("/users/cv"));
-    } catch (caught) {
-      if (caught instanceof ApiError && caught.status === 404) setCv(null);
-      else if (caught instanceof ApiError && caught.status === 401) redirectToLogin();
-      else setError(caught instanceof Error ? caught.message : "Could not load CV.");
+       const result = await apiRequest<CVResourceResponse<Cv>>("/users/cv");
+       console.log("result", result);
+      setCv(result.data ?? null);
+    } catch (error) {
+      console.error("Error loading CV:", error);
+      if (error instanceof ApiError && error.status === 404) setCv(null);
+      else if (error instanceof ApiError && error.status === 401) redirectToLogin();
+      else setError(error instanceof Error ? error.message : "Could not load CV.");
     } finally {
       setLoading(false);
     }
@@ -42,7 +45,8 @@ export default function CvPage() {
     const form = new FormData();
     form.append("cv_file", file);
     try {
-      const result = await apiRequest<UploadResult>("/users/cv/upload", { method: "POST", body: form });
+      const result = await apiRequest<UploadResult>("/users/cv", { method: "POST", body: form });
+      console.log("result", result);
       setParsed(result.parsed_data);
       setFile(null);
       setNotice("CV uploaded and parsed. Parsed data is a suggestion and was not saved to your profile.");
@@ -59,7 +63,7 @@ export default function CvPage() {
     if (!window.confirm("Delete your uploaded CV?")) return;
     setBusy(true);
     try {
-      await apiRequest("/users/cv", { method: "DELETE" });
+      await apiRequest(`/users/cv/${cv?.id}`, { method: "DELETE" });
       setCv(null);
       setParsed(undefined);
       setNotice("CV deleted.");
@@ -79,9 +83,9 @@ export default function CvPage() {
       {notice && <p role="status" className="mt-5 text-sm text-emerald-300">{notice}</p>}
       {loading ? <p className="mt-7 text-slate-400">Loading…</p> : cv ? (
         <section className="mt-7 rounded-xl border border-white/10 bg-slate-900 p-5">
-          <h2 className="font-medium text-white">{cv.file_name ?? "Uploaded CV"}</h2>
-          {cv.file_size != null && <p className="mt-2 text-sm text-slate-400">{(cv.file_size / 1048576).toFixed(2)} MB</p>}
-          {cv.parsed_at && <p className="mt-1 text-sm text-slate-400">Parsed {new Date(cv.parsed_at).toLocaleDateString()}</p>}
+          <h2 className="font-medium text-white">{cv.fileName ?? "Uploaded CV"}</h2>
+          {cv.fileSize != null && <p className="mt-2 text-sm text-slate-400">{(cv.fileSize / 1048576).toFixed(2)} MB</p>}
+          {cv.parsedAt && <p className="mt-1 text-sm text-slate-400">Parsed {new Date(cv.parsedAt).toLocaleDateString()}</p>}
           <button disabled={busy} onClick={() => void remove()} className="mt-5 rounded-lg border border-red-400/30 px-4 py-2 text-red-300 disabled:opacity-60">Delete CV</button>
         </section>
       ) : (
