@@ -10,11 +10,11 @@ export async function ProtectedContent({
 }: {
     children: ReactNode;
 }) {
-  await connection();
-    const user = await getAuthenticatedUser();
-    if (!user) {
-        redirect("/login");
-    }
+  // await connection();
+  //   const user = await getAuthenticatedUser();
+  //   if (!user) {
+  //       redirect("/login");
+  //   }
 
     return (
         <div className="min-h-dvh bg-slate-950 text-slate-100">

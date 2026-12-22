@@ -57,9 +57,9 @@ export class UserRepository {
             const skill = await prisma.userSkill.create({
                 data: {
                     userId: userId,
-                    skillName: data.skill_name,
+                    skillName: data.skillName,
                     proficiency: data.proficiency ?? "beginner",
-                    yearsExp: data.years_exp ?? 0
+                    yearsExp: data.yearsExp ?? 0
                 }
             });
             return skill;
@@ -79,7 +79,7 @@ export class UserRepository {
                 where: { id: skillId, userId: userId },
                 data: {
                     proficiency: data.proficiency,
-                    yearsExp: data.years_exp,
+                    yearsExp: data.yearsExp,
                 }
             });
             return skill;
@@ -121,12 +121,12 @@ export class UserRepository {
             const userExperience = await prisma.userExperience.create({
                 data: {
                     userId: userId,
-                    jobTitle: data.job_title,
-                    companyName: data.company_name,
-                    startDate: data.start_date,
-                    endDate: data.end_date,
+                    jobTitle: data.jobTitle,
+                    companyName: data.companyName,
+                    startDate: data.startDate,
+                    endDate: data.endDate,
                     description: data.description,
-                    isCurrent: data.is_current ?? false
+                    isCurrent: data.isCurrent ?? false
                 }
             });
             return userExperience;
@@ -193,10 +193,10 @@ export class UserRepository {
                 data: {
                     userId: userId,
                     degree: data.degree,
-                    fieldOfStudy: data.field_of_study,
+                    fieldOfStudy: data.fieldOfStudy,
                     institution: data.institution,
                     description: data.description,
-                    gradDate: data.grad_date
+                    gradDate: data.gradDate
                 }
             });
             return education;
@@ -217,10 +217,10 @@ export class UserRepository {
                 where: { id: educationId, userId: userId },
                 data: {
                     degree: data.degree,
-                    fieldOfStudy: data.field_of_study,
+                    fieldOfStudy: data.fieldOfStudy,
                     institution: data.institution,
                     description: data.description,
-                    gradDate: data.grad_date
+                    gradDate: data.gradDate
                 }
             });
             return education;
@@ -270,9 +270,9 @@ export class UserRepository {
             const certification = await prisma.userCertification.create({
                 data: {
                     userId: userId,
-                    certName: data.cert_name,
+                    certName: data.certName,
                     issuer: data.issuer,
-                    issuedAt: data.issued_date
+                    issuedAt: data.issuedAt
                 }
             });
             return certification;
@@ -291,9 +291,9 @@ export class UserRepository {
             const certification = await prisma.userCertification.update({
                 where: { id: certificationId, userId: userId },
                 data: {
-                    certName: data.cert_name,
+                    certName: data.certName,
                     issuer: data.issuer,
-                    issuedAt: data.issued_date,
+                    issuedAt: data.issuedAt,
                 }
             });
             return certification;

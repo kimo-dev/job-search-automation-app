@@ -2,10 +2,11 @@
 
 import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
 import { Field, ResourceResponse } from "@/types/client.types";
+import { formatDate, toDateInputValue } from "@/utils/data";
 import { useCallback, useEffect, useState, SubmitEvent } from "react";
 
 
-type RecordItem = Record<string, unknown> & { id: string | number };  
+type RecordItem = Record<string, unknown> & { id: string | number };
 
 export function ResourcePage({ title, endpoint, fields }: { title: string; endpoint: string; fields: Field[] }) {
   const empty = () => Object.fromEntries(fields.map((f) => [f.name, f.type === "checkbox" ? false : ""]));
@@ -20,6 +21,7 @@ export function ResourcePage({ title, endpoint, fields }: { title: string; endpo
     setLoading(true);
     try {
       const result = await apiRequest<ResourceResponse<RecordItem>>(endpoint);
+      console.log("Fetched items:", result.data);
       setItems(result.data ?? []);
       setError("");
     } catch (caught) {
@@ -34,10 +36,23 @@ export function ResourcePage({ title, endpoint, fields }: { title: string; endpo
 
   function edit(item: RecordItem) {
     setEditing(item.id);
-    setValues(Object.fromEntries(fields.map((field) => {
-      const value = item[field.name];
-      return [field.name, field.type === "checkbox" ? Boolean(value) : value == null ? "" : String(value)];
-    })));
+    setValues(
+      Object.fromEntries(
+        fields.map((field) => {
+          const value = item[field.name];
+          return [
+            field.name,
+            field.type === "checkbox"
+              ? Boolean(value)
+              : value == null
+                ? ""
+                : field.type === "date"
+                  ? toDateInputValue(String(value))
+                  : String(value),
+          ];
+        }),
+      ),
+    );
   }
 
   function cancel() {
@@ -128,7 +143,11 @@ export function ResourcePage({ title, endpoint, fields }: { title: string; endpo
             <div>{fields.map((field) => {
               const value = item[field.name];
               if (value == null || value === "" || (field.type === "checkbox" && !value)) return null;
-              return <p key={field.name} className="text-sm text-slate-300"><strong className="text-white">{field.label}:</strong> {field.type === "checkbox" ? "Yes" : String(value)}</p>;
+              return <p key={field.name} className="text-sm text-slate-300"><strong className="text-white">{field.label}:</strong> {field.type === "checkbox"
+                ? "Yes"
+                : field.type === "date"
+                  ? formatDate(String(value))
+                  : String(value)}</p>;
             })}</div>
             <div className="flex gap-4 text-sm">
               <button onClick={() => edit(item)} className="text-indigo-300">Edit</button>

@@ -10,7 +10,7 @@ export const UserProfileVlidationSchema = z.object({
 });
 
 export const createSkillValidationSchema = z.object({
-        skill_name: z.string().min(1, "Skill name is required"),
+        skillName: z.string({ error: "Skill name is required" }).min(3, "Skill name must be at least 3 characters long"),
         proficiency: z.preprocess((value) => {
                 if (typeof value === "string") {
                         return value.trim().toLowerCase();
@@ -18,7 +18,7 @@ export const createSkillValidationSchema = z.object({
                 return value;
         },
                 z.enum(["beginner", "intermediate", "advanced", "expert"]).optional()),
-        years_exp: z.number().min(0, "Years of experience must be >= 0").optional(),
+        yearsExp: z.number().min(0, "Years of experience must be >= 0").optional(),
 });
 
 export const updateSkillValidationSchema = z.object({
@@ -29,18 +29,18 @@ export const updateSkillValidationSchema = z.object({
                 return value;
         },
                 z.enum(["beginner", "intermediate", "advanced", "expert"]).optional()),
-        years_exp: z.number().min(0, "Years of experience must be >= 0").optional(),
+        yearsExp: z.number().min(0, "Years of experience must be >= 0").optional(),
 });
 
 export const createUserExperienceValidationSchema = z.object({
-        job_title: z.string().min(5, "title is too short must be more than 5 characters").max(50, "job title must be less than 50 characters"),
-        company_name: z.string().min(1, "company name is required"),
-        description: z.string().min(10, "description is too short must be more than 10 characters").max(200, "description must be less than 200 characters"),
-        is_current: z.preprocess((value) => (value == null || value === undefined ? false : value), z.boolean()).default(false),
-        start_date: z.iso.date({ error: "Invalid date format" }),
-        end_date: z.iso.date({ error: "Invalid date format" }).optional(),
+        jobTitle: z.string({ error: "Job title is required"}).min(5, "title is too short must be more than 5 characters").max(50, "job title must be less than 50 characters"),
+        companyName: z.string({ error: "Company name is required" }).min(1, "company name is required"),
+        description: z.string({ error: "Description is required" }).min(10, "description is too short must be more than 10 characters").max(200, "description must be less than 200 characters"),
+        isCurrent: z.preprocess((value) => (value == null || value === undefined ? false : value), z.boolean()).default(false),
+        startDate: z.iso.date({ error: "Invalid date format" }),
+        endDate: z.iso.date({ error: "Invalid date format" }).optional(),
 }).superRefine((data, ctx) => {
-        if(data.is_current && data.end_date){
+        if(data.isCurrent && data.endDate){
                 ctx.addIssue({
                         code: "custom",
                         path: ["end_date"],
@@ -48,8 +48,8 @@ export const createUserExperienceValidationSchema = z.object({
                 });
         }
         if (
-        data.end_date &&
-        new Date(data.start_date) > new Date(data.end_date)
+        data.endDate &&
+        new Date(data.startDate) > new Date(data.endDate)
         ) {
                 ctx.addIssue({
                 code: "custom",
@@ -59,8 +59,8 @@ export const createUserExperienceValidationSchema = z.object({
         }
 },).transform((data) => ({
         ...data,
-        start_date: new Date(data.start_date),
-        end_date: data.end_date ? new Date(data.end_date) : null,
+        startDate: new Date(data.startDate),
+        endDate: data.endDate ? new Date(data.endDate) : null,
 }));
 
 
@@ -103,10 +103,10 @@ export const updateUserExperienceValidationSchema = z.object({
 
 export const createUserEducationValidationSchema = z.object({
         degree: z.string().min(1, "Degree is required"),
-        field_of_study: z.string().min(1, "Field of study is required"),
+        fieldOfStudy: z.string().min(1, "Field of study is required"),
         institution: z.string().min(1, "institution is required"),
         description: z.string().min(10, "description is too short must be more than 10 characters").max(200, "description must be less than 200 characters").optional(),
-        grad_date: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
+        gradDate: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
                 message: "Date cannot be greater than today"
         }).optional().transform((date) => date && new Date(date))
         
@@ -114,28 +114,28 @@ export const createUserEducationValidationSchema = z.object({
 
 export const updateUserEducationValidationSchema = z.object({
         degree: z.string().min(1, "Degree is required").optional(),
-        field_of_study: z.string().min(1, "Field of study is required").optional(),
+        fieldOfStudy: z.string().min(1, "Field of study is required").optional(),
         institution: z.string().min(1, "institution is required").optional(),
         description: z.string().min(10, "description is too short must be more than 10 characters").max(200, "description must be less than 200 characters").optional(),
-        grad_date: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
+        gradDate: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
                 message: "Date cannot be greater than today"
         }).optional().transform((date) => date && new Date(date))
         
 });
 
 export const createUserCertificationsValidationSchema = z.object({
-        cert_name: z.string().min(1, "certification name is required"),
+        certName: z.string().min(1, "certification name is required"),
         issuer: z.string().min(1, "certification issuer is required"),
-        issued_date: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
+        issuedAt: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
                 message: "Date cannot be greater than today"
         }).optional().transform((date) => date && new Date(date))
         
 });
 
 export const updateUserCertificationsValidationSchema = z.object({
-        cert_name: z.string().min(1, "certification name is required").optional(),
+        certName: z.string().min(1, "certification name is required").optional(),
         issuer: z.string().min(1, "certification issuer is required").optional(),
-        issued_date: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
+        issuedAt: z.iso.date().refine((date) => date <= new Date().toISOString().split("T")[0], {
                 message: "Date cannot be greater than today"
         }).optional().transform((date) => date && new Date(date))
         
