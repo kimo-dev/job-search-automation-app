@@ -2,6 +2,7 @@
 
 import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
 import { Cv, CVResourceResponse } from "@/types/client.types";
+import { ReturnedParsedData } from "@/types/file";
 import { useEffect, useState, SubmitEvent } from "react";
 
 
@@ -10,7 +11,7 @@ type UploadResult = { parsed_data?: { title?: string; position?: string; skills?
 export default function CvPage() {
   const [cv, setCv] = useState<Cv | null>(null);
   const [file, setFile] = useState<File | null>(null);
-  const [parsed, setParsed] = useState<UploadResult["parsed_data"]>();
+  const [parsed, setParsed] = useState<ReturnedParsedData | undefined>();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -20,10 +21,8 @@ export default function CvPage() {
     setLoading(true);
     try {
        const result = await apiRequest<CVResourceResponse<Cv>>("/users/cv");
-       console.log("result", result);
       setCv(result.data ?? null);
     } catch (error) {
-      console.error("Error loading CV:", error);
       if (error instanceof ApiError && error.status === 404) setCv(null);
       else if (error instanceof ApiError && error.status === 401) redirectToLogin();
       else setError(error instanceof Error ? error.message : "Could not load CV.");
@@ -45,11 +44,10 @@ export default function CvPage() {
     const form = new FormData();
     form.append("cv_file", file);
     try {
-      const result = await apiRequest<UploadResult>("/users/cv", { method: "POST", body: form });
-      console.log("result", result);
-      setParsed(result.parsed_data);
+      const result = await apiRequest<CVResourceResponse<ReturnedParsedData>>("/users/cv", { method: "POST", body: form });
+      setParsed(result.data);
       setFile(null);
-      setNotice("CV uploaded and parsed. Parsed data is a suggestion and was not saved to your profile.");
+      setNotice("CV uploaded and parsed.");
       await load();
     } catch (caught) {
       if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();
@@ -94,7 +92,7 @@ export default function CvPage() {
           <button disabled={busy || !file} className="mt-5 rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white disabled:opacity-60">{busy ? "Uploading…" : "Upload CV"}</button>
         </form>
       )}
-      {parsed && <section className="mt-6 rounded-xl border border-white/10 bg-slate-900 p-5"><h2 className="font-medium text-white">Parsed suggestions</h2><p className="mt-3 text-sm text-slate-300">{parsed.title ?? parsed.position ?? ""}</p>{parsed.skills?.length ? <p className="mt-2 text-sm text-slate-300">Skills: {parsed.skills.join(", ")}</p> : null}</section>}
+      {parsed && <section className="mt-6 rounded-xl border border-white/10 bg-slate-900 p-5"><h2 className="font-medium text-white">Parsed suggestions</h2>{parsed.skills?.length ? <p className="mt-2 text-sm text-slate-300">Skills: {parsed.skills.join(", ")}</p> : null}</section>}
     </main>
   );
 }

@@ -1,12 +1,11 @@
 "use client";
 
 import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
-import { Field, ResourceResponse } from "@/types/client.types";
+import { Field, RecordItem, ResourceResponse } from "@/types/client.types";
 import { formatDate, toDateInputValue } from "@/utils/data";
 import { useCallback, useEffect, useState, SubmitEvent } from "react";
 
 
-type RecordItem = Record<string, unknown> & { id: string | number };
 
 export function ResourcePage({ title, endpoint, fields }: { title: string; endpoint: string; fields: Field[] }) {
   const empty = () => Object.fromEntries(fields.map((f) => [f.name, f.type === "checkbox" ? false : ""]));

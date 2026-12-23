@@ -1,26 +1,10 @@
 "use client";
 
 import { apiRequest, ApiError, redirectToLogin } from "@/lib/auth-client";
-import { useEffect, useState, SubmitEvent, FormEvent } from "react";
+import { emptyProfile, Profile, ProfileResponse } from "@/types/client.types";
+import { useEffect, useState, SubmitEvent } from "react";
 
 
-type Profile = {
-  title?: string;
-  position?: string;
-  years_exp?: number;
-  bio?: string;
-  github_url?: string;
-  linkedin_url?: string;
-};
-
-const emptyProfile: Profile = {
-  title: "",
-  position: "",
-  years_exp: undefined,
-  bio: "",
-  github_url: "",
-  linkedin_url: "",
-};
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile>(emptyProfile);
@@ -33,8 +17,8 @@ export default function ProfilePage() {
     let active = true;
     async function load() {
       try {
-        const result = await apiRequest<Profile>("/users/profile");
-        if (active) setProfile({ ...emptyProfile, ...result });
+        const result = await apiRequest<ProfileResponse<Profile>>("/users/profile");
+        if (active) setProfile({ ...emptyProfile, ...result.data });
       } catch (caught) {
         if (caught instanceof ApiError && caught.status === 404) {
           if (active) setProfile(emptyProfile);
@@ -57,11 +41,11 @@ export default function ProfilePage() {
     setError("");
     setNotice("");
     try {
-      const result = await apiRequest<Profile>("/users/profile", {
+      const result = await apiRequest<ProfileResponse<Profile>>("/users/profile", {
         method: "PUT",
         body: JSON.stringify(profile),
       });
-      setProfile({ ...emptyProfile, ...result });
+      setProfile({ ...emptyProfile, ...result.data });
       setNotice("Profile saved.");
     } catch (caught) {
       if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();
@@ -85,9 +69,9 @@ export default function ProfilePage() {
         {([
           ["title", "Professional title", "text"],
           ["position", "Current position", "text"],
-          ["years_exp", "Years of experience", "number"],
-          ["github_url", "GitHub URL", "url"],
-          ["linkedin_url", "LinkedIn URL", "url"],
+          ["yearsExp", "Years of experience", "number"],
+          ["githubUrl", "GitHub URL", "url"],
+          ["linkedinUrl", "LinkedIn URL", "url"],
         ] as const).map(([key, label, type]) => (
           <label key={key} className="block text-sm text-slate-300">{label}
             <input type={type} min={type === "number" ? 0 : undefined} value={profile[key] ?? ""} onChange={(e) => setProfile((p) => ({ ...p, [key]: type === "number" && e.target.value ? Number(e.target.value) : e.target.value }))} className={input} />

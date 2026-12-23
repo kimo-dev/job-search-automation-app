@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ApiError, apiRequest, redirectToLogin } from "@/lib/auth-client";
+import { Cv, CVResourceResponse, Profile, ProfileResponse, RecordItem, ResourceResponse } from "@/types/client.types";
 
-type Profile = { title?: string; position?: string };
-type Cv = { file_name?: string };
 
 const sections = [
   ["Profile", "/settings/profile", "Add your career headline and summary."],
@@ -13,7 +12,7 @@ const sections = [
   ["Skills", "/profile/skills", "Add skills used in job matching."],
   ["Work experience", "/profile/experience", "Record your work history."],
   ["Education", "/profile/education", "Add your education."],
-  ["Certifications", "/profile/certifications", "Keep your certifications together."],
+  ["Certifications", "/profile/certification", "Keep your certifications together."],
 ] as const;
 
 export default function DashboardPage() {
@@ -27,14 +26,13 @@ export default function DashboardPage() {
     let active = true;
     async function load() {
       const results = await Promise.allSettled([
-        apiRequest<Profile>("/users/profile"),
-        apiRequest<Cv>("/users/cv"),
-        apiRequest<unknown[]>("/users/skills"),
-        apiRequest<unknown[]>("/users/experience"),
-        apiRequest<unknown[]>("/users/education"),
-        apiRequest<unknown[]>("/users/certifications"),
+        apiRequest<ProfileResponse<Profile>>("/users/profile"),
+        apiRequest<CVResourceResponse<Cv>>("/users/cv"),
+        apiRequest<ResourceResponse<RecordItem>>("/users/skills"),
+        apiRequest<ResourceResponse<RecordItem>>("/users/experience"),
+        apiRequest<ResourceResponse<RecordItem>>("/users/education"),
+        apiRequest<ResourceResponse<RecordItem>>("/users/certifications"),
       ]);
-
       if (!active) return;
 
       if (results.some((r) => r.status === "rejected" && r.reason instanceof ApiError && r.reason.status === 401)) {
@@ -42,10 +40,10 @@ export default function DashboardPage() {
         return;
       }
 
-      const value = (index: number) => results[index]?.status === "fulfilled" ? results[index].value : null;
+      const value = (index: number) => results[index]?.status === "fulfilled" ? results[index].value.data : null;
       setProfile(value(0) as Profile | null);
       setCv(value(1) as Cv | null);
-      setCounts([2, 3, 4, 5].map((i) => (value(i) as unknown[] | null)?.length ?? 0));
+      setCounts([2, 3, 4, 5].map((i) => (value(i) as RecordItem[] | null)?.length ?? 0));
 
       if (results.some((r) => r.status === "rejected" && !(r.reason instanceof ApiError && r.reason.status === 404))) {
         setNotice("Some dashboard information could not be loaded.");
@@ -90,7 +88,7 @@ export default function DashboardPage() {
             <Link key={href} href={href} className="rounded-xl border border-white/10 bg-slate-900 p-5 hover:border-indigo-400/50">
               <h3 className="font-medium text-white">{title}</h3>
               <p className="mt-2 text-sm text-slate-400">{description}</p>
-              {title === "CV" && cv?.file_name && <p className="mt-3 text-xs text-indigo-300">{cv.file_name}</p>}
+              {title === "CV" && cv?.fileName && <p className="mt-3 text-xs text-indigo-300">{cv.fileName}</p>}
               <span className="mt-4 inline-block text-sm text-indigo-300">Open section →</span>
             </Link>
           ))}

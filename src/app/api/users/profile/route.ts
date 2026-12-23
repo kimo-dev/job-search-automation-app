@@ -11,7 +11,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
     try {
         const profile = await UserService.getProfile(user.userId);
 
-        return NextResponse.json({ success: true, profile, message: "User profile retreived successfully" }, { status: 200 });
+        return NextResponse.json({ success: true, data: profile, message: "User profile retreived successfully" }, { status: 200 });
     } catch (error: any) {
         logger.error("Error occurred while fetching user profile:", error);
         if (error instanceof NotFoundException) {
@@ -37,7 +37,7 @@ export const PUT = IsAuthenticated(async (req: NextRequest, user) => {
         return NextResponse.json({
             success: true,
             message: "User profile updated successfully",
-            profile,
+            data: profile,
         }, { status: 200 });
     } catch (error) {
         if( error instanceof NotFoundException ) {

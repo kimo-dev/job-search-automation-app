@@ -37,6 +37,27 @@ export type Field = {
 };
 
 
+export type Profile = {
+  cvEmail: string;
+  title?: string;
+  position?: string;
+  yearsExp?: number;
+  bio?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+};
+
+export const emptyProfile: Profile = {
+  cvEmail: "",
+  title: "",
+  position: "",
+  yearsExp: undefined,
+  bio: "",
+  githubUrl: "",
+  linkedinUrl: "",
+};
+
+
 export type ResourcePageProps = {
   title: string;
   endpoint: string;
@@ -55,4 +76,13 @@ export type CVResourceResponse<T> = {
   message?: string;
 };
 
+export type ProfileResponse<T> = {
+  success: boolean;
+  data: T;
+  message?: string;
+};
+
 export type Cv = { id: string; fileName?: string; fileSize?: number; parsedAt?: string };
+export type RecordItem = Record<string, unknown> & { id: string | number };
+
+
