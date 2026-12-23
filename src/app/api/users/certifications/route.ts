@@ -10,7 +10,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
     try {
         const certifications = await UserService.getAllUserCertifications(user.userId);
 
-        return NextResponse.json({ success: true, certifications, message: "Certifications retrieved successfully" }, { status: 200 });
+        return NextResponse.json({ success: true, data: certifications, message: "Certifications retrieved successfully" }, { status: 200 });
     } catch (error: any) {
         logger.error("Error occurred while fetching user certifications:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the user certifications!" }, { status: 500 });

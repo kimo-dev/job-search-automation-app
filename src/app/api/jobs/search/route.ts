@@ -23,7 +23,7 @@ export const GET = IsAuthenticated(async (req: NextRequest, user) => {
             }, { status: 400 });
         }
         const jobs = await JobsService.search(parsedData.data, user.userId);
-        return NextResponse.json({ success: true, jobs, message: "Jobs retrieved successfully" }, { status: 200 });
+        return NextResponse.json({ success: true, data: jobs, message: "Jobs retrieved successfully" }, { status: 200 });
     } catch (error) {
         if (error instanceof MaxJobResultsReachedException) {
             logger.warn("Max job results reached:", error.message);

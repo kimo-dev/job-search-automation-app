@@ -10,7 +10,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
     try {
         const educations = await UserService.getAllUserEducations(user.userId);
 
-        return NextResponse.json({ success: true, educations, message: "Education retrieved successfully" }, { status: 200 });
+        return NextResponse.json({ success: true, data: educations, message: "Education retrieved successfully" }, { status: 200 });
     } catch (error: any) {
         logger.error("Error occurred while fetching user educations:", error);
 
