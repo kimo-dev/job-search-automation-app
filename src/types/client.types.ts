@@ -64,6 +64,7 @@ export type ResourcePageProps = {
   fields: Field[];
 };
 
+
 export type ResourceResponse<T> = {
   success: boolean;
   data: T[];
@@ -85,4 +86,29 @@ export type ProfileResponse<T> = {
 export type Cv = { id: string; fileName?: string; fileSize?: number; parsedAt?: string };
 export type RecordItem = Record<string, unknown> & { id: string | number };
 
+export type Job = {
+  id: number | string;
+  external_id?: string;
+  job_title: string;
+  company_name: string;
+  location?: string;
+  job_type?: string;
+  salary_min?: number;
+  salary_max?: number;
+  currency?: string;
+  job_url?: string;
+  source?: string;
+  posted_date?: string;
 
+  matchPercentage?: number;
+  matchedSkills?: string[];
+  missingSkills?: string[];
+  jobSkills?: string[];
+};
+export type SearchResponse = { total: number; page: number; limit: number; jobs: Job[] };
+
+export type SearchJobsResponse<T> = {
+  success: boolean;
+  data: T;
+  message?: string;
+};

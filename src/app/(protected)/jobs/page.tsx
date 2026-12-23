@@ -4,23 +4,8 @@ import { Suspense, useEffect, useState, SubmitEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ApiError, apiRequest, redirectToLogin } from "@/lib/auth-client";
+import { SearchJobsResponse, SearchResponse } from "@/types/client.types";
 
-export type Job = {
-  id: number | string;
-  external_id?: string;
-  job_title: string;
-  company_name: string;
-  location?: string;
-  job_type?: string;
-  salary_min?: number;
-  salary_max?: number;
-  currency?: string;
-  job_url?: string;
-  source?: string;
-  posted_date?: string;
-};
-
-type SearchResponse = { total: number; page: number; limit: number; jobs: Job[] };
 
 function JobSearch() {
   const router = useRouter();
@@ -28,7 +13,7 @@ function JobSearch() {
   const searchKey = searchParams.toString();
   const [query, setQuery] = useState(searchParams.get("query") ?? "");
   const [location, setLocation] = useState(searchParams.get("location") ?? "");
-  const [jobType, setJobType] = useState(searchParams.get("job_type") ?? "");
+  // const [jobType, setJobType] = useState(searchParams.get("job_type") ?? "");
   const [data, setData] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -37,7 +22,7 @@ function JobSearch() {
     const params = new URLSearchParams(searchKey);
     setQuery(params.get("query") ?? "");
     setLocation(params.get("location") ?? "");
-    setJobType(params.get("job_type") ?? "");
+    // setJobType(params.get("job_type") ?? "");
 
     if (!params.get("query")) {
       setData(null);
@@ -50,8 +35,9 @@ function JobSearch() {
       setLoading(true);
       setError("");
       try {
-        const response = await apiRequest<SearchResponse>(`/jobs/search?${params}`, { signal: controller.signal });
-        if (!controller.signal.aborted) setData(response);
+        const response = await apiRequest<SearchJobsResponse<SearchResponse>>(`/jobs/search?${params}`, { signal: controller.signal });
+        console.log("response", response);
+        if (!controller.signal.aborted) setData(response.data ?? null);
       } catch (caught) {
         if (controller.signal.aborted) return;
         if (caught instanceof ApiError && caught.status === 401) return redirectToLogin();
@@ -68,7 +54,7 @@ function JobSearch() {
     event.preventDefault();
     const params = new URLSearchParams({ query: query.trim(), page: "1", limit: "20" });
     if (location.trim()) params.set("location", location.trim());
-    if (jobType) params.set("job_type", jobType);
+    // if (jobType) params.set("job_type", jobType);
     router.push(`/jobs?${params}`);
   }
 
@@ -84,7 +70,7 @@ function JobSearch() {
     <main className="mx-auto max-w-6xl px-6 py-10">
       <Link href="/dashboard" className="text-sm text-indigo-300">← Dashboard</Link>
       <h1 className="mt-4 text-3xl font-semibold text-white">Find your next role</h1>
-      <p className="mt-2 text-slate-400">Search opportunities by title, keywords, location, and job type.</p>
+      <p className="mt-2 text-slate-400">Search opportunities by title, keywords.</p>
 
       <form onSubmit={submit} className="mt-7 grid gap-4 rounded-xl border border-white/10 bg-slate-900 p-5 md:grid-cols-2 lg:grid-cols-4">
         <label className="text-sm text-slate-200 lg:col-span-2">Job title or keywords
@@ -93,7 +79,7 @@ function JobSearch() {
         <label className="text-sm text-slate-200">Location
           <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Toronto" className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-3 text-white" />
         </label>
-        <label className="text-sm text-slate-200">Job type
+        {/* <label className="text-sm text-slate-200">Job type
           <select value={jobType} onChange={(e) => setJobType(e.target.value)} className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-3 text-white">
             <option value="">Any type</option>
             <option value="full-time">Full-time</option>
@@ -101,7 +87,7 @@ function JobSearch() {
             <option value="contract">Contract</option>
             <option value="internship">Internship</option>
           </select>
-        </label>
+        </label> */}
         <button disabled={loading} className="rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white disabled:opacity-60 lg:col-span-4">
           {loading ? "Searching..." : "Search jobs"}
         </button>
@@ -129,7 +115,37 @@ function JobSearch() {
                     <p className="mt-3 text-sm text-slate-400">
                       {[job.location, job.job_type, job.source].filter(Boolean).join(" · ")}
                     </p>
-                    {job.job_url && <a href={job.job_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-indigo-300">View original listing ↗</a>}
+                    {typeof job.matchPercentage === "number" && (
+                      <div className="mt-5">
+                        <p className="text-sm font-semibold text-emerald-300">
+                          {job.matchPercentage}% match
+                        </p>
+
+                        {job.matchedSkills && job.matchedSkills.length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                              Matching skills
+                            </p>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                              {job.matchedSkills.map((skill) => (
+                                <span
+                                  key={skill}
+                                  className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-200"
+                                >
+                                  {skill}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {job.missingSkills && job.missingSkills.length > 0 && (
+                          <p className="mt-3 text-sm text-slate-400">
+                            Other requested skills: {job.missingSkills.join(", ")}
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </article>
                 );
               })}
