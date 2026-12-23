@@ -6,7 +6,6 @@ import { ReturnedParsedData } from "@/types/file";
 import { useEffect, useState, SubmitEvent } from "react";
 
 
-type UploadResult = { parsed_data?: { title?: string; position?: string; skills?: string[] } };
 
 export default function CvPage() {
   const [cv, setCv] = useState<Cv | null>(null);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, SubmitEvent } from "react";
 import { AuthCard } from "@/components/auth-card";
 import { RegisterResponse } from "@/types/client.types";
 import { apiRequest } from "@/lib/auth-client";
@@ -16,7 +16,7 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [accountCreated, setAccountCreated] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setIsLoading(true);
