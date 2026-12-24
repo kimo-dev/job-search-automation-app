@@ -145,12 +145,12 @@ export class UserRepository {
             const experience = await prisma.userExperience.update({
                 where: { id: experienceId, userId: userId },
                 data: {
-                    jobTitle: data.job_title,
-                    companyName: data.company_name,
-                    startDate: data.start_date,
-                    endDate: data.end_date,
+                    jobTitle: data.jobTitle,
+                    companyName: data.companyName,
+                    startDate: data.startDate,
+                    endDate: data.endDate,
                     description: data.description,
-                    isCurrent: data.is_current ?? false
+                    isCurrent: data.isCurrent ?? false
                 }
             });
             return experience;

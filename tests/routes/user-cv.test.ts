@@ -144,7 +144,7 @@ describe("testing user cv api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("CV metadata retrieved");
-            expect(result.userCV).toEqual(mockedReturnedUserCv);
+            expect(result.data).toEqual(mockedReturnedUserCv);
             expect(UserService.getUserCV).toHaveBeenCalledWith(mockedUser.userId);
         });
         it("should return 404 if the user cv does not exist", async () => {

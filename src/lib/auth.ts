@@ -130,3 +130,30 @@ export async function getAuthenticatedUser(): Promise<UserPayload | null> {
     }
 
 }
+
+
+export async function GetPageUser() {
+    const cookieStore = await cookies();
+    const token = await cookieStore.get("access_token")?.value;
+    if (!token) {
+        return null;
+    }
+
+    try {
+        const payload = verifiyToken(token);
+        if (
+            typeof payload.userId !== "string" ||
+            typeof payload.email !== "string" ||
+            typeof payload.role !== "string"
+        ) {
+            return null;
+        }
+        return {
+            userId: payload.userId,
+            email: payload.email,
+            role: payload.role
+        }
+    }catch (error) {
+        return null;
+    }
+}

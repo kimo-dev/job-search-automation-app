@@ -66,14 +66,14 @@ export const createUserExperienceValidationSchema = z.object({
 
 
 export const updateUserExperienceValidationSchema = z.object({
-        job_title: z.string().min(5, "title is too short must be more than 5 characters").max(50, "job title must be less than 50 characters").optional(),
-        company_name: z.string().min(1, "company name is required").optional(),
+        jobTitle: z.string().min(5, "title is too short must be more than 5 characters").max(50, "job title must be less than 50 characters").optional(),
+        companyName: z.string().min(1, "company name is required").optional(),
         description: z.string().min(10, "description is too short must be more than 10 characters").max(200, "description must be less than 200 characters").optional(),
-        is_current: z.preprocess((value) => (value == null || value === undefined ? false : value), z.boolean()).default(false).optional(),
-        start_date: z.iso.date({ error: "Invalid date format" }).optional(),
-        end_date: z.iso.date({ error: "Invalid date format" }).optional(),
+        isCurrent: z.preprocess((value) => (value == null || value === undefined ? false : value), z.boolean()).default(false).optional(),
+        startDate: z.iso.date({ error: "Invalid date format" }).optional(),
+        endDate: z.iso.date({ error: "Invalid date format" }).optional(),
 }).superRefine((data, ctx) => {
-        if(data.is_current && data.end_date){
+        if(data.isCurrent && data.endDate){
                 ctx.addIssue({
                         code: "custom",
                         path: ["end_date"],
@@ -81,8 +81,8 @@ export const updateUserExperienceValidationSchema = z.object({
                 });
         }
         if (
-        data.start_date && data.end_date &&
-        new Date(data.start_date) > new Date(data.end_date)
+        data.startDate && data.endDate &&
+        new Date(data.startDate) > new Date(data.endDate)
         ) {
                 ctx.addIssue({
                 code: "custom",
@@ -92,11 +92,11 @@ export const updateUserExperienceValidationSchema = z.object({
         }
 },).transform((data) => ({
         ...data,
-    ...(data.start_date && {
-        start_date: new Date(data.start_date)
+    ...(data.startDate && {
+        startDate: new Date(data.startDate)
     }),
-    ...(data.end_date && {
-        end_date: new Date(data.end_date)
+    ...(data.endDate && {
+        endDate: new Date(data.endDate)
     }),
 }));
 

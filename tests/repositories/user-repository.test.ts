@@ -40,7 +40,7 @@ describe("User repository test", () => {
     );
     const mockedUpdateSkillSchema: updateSkillSchema = {
         proficiency: "expert",
-        years_exp: 5
+        yearsExp: 5
     }
     const mockedReturnedSkill: UserSkill = {
         id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
@@ -89,20 +89,20 @@ describe("User repository test", () => {
     };
 
     const mockedCreateExperienceSchema: createUserExperienceSchema = {
-        job_title: "Senior Software Engineer",
-        company_name: "expert",
-        start_date: new Date("2026-10-19T21:08:32.275Z"),
-        end_date: new Date("2026-10-19T21:08:32.275Z"),
+        jobTitle: "Senior Software Engineer",
+        companyName: "expert",
+        startDate: new Date("2026-10-19T21:08:32.275Z"),
+        endDate: new Date("2026-10-19T21:08:32.275Z"),
         description: "Passionate about building user-friendly web applications.",
-        is_current: true
+        isCurrent: true
     };
     const mockedUpdateExperienceSchema: updateUserExperienceSchema = {
-        job_title: "Senior Software Engineer",
-        company_name: "expert",
-        start_date: new Date("2026-10-19T21:08:32.275Z"),
-        end_date: new Date("2026-10-19T21:08:32.275Z"),
+        jobTitle: "Senior Software Engineer",
+        companyName: "expert",
+        startDate: new Date("2026-10-19T21:08:32.275Z"),
+        endDate: new Date("2026-10-19T21:08:32.275Z"),
         description: "Passionate about building user-friendly web applications.",
-        is_current: true
+        isCurrent: true
     };
     const mockedExperienceId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
 
@@ -187,9 +187,9 @@ describe("User repository test", () => {
         });
         it("should throw AlreadyExistsException when skill already exists", async () => {
             const mockedCreateSkillSchema: createSkillSchema = {
-                skill_name: "JavaScript",
+                skillName: "JavaScript",
                 proficiency: "expert",
-                years_exp: 5
+                yearsExp: 5
             };
             const userIdMocked = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const thrownPrismaError = new clientPrisma.PrismaClientKnownRequestError(
@@ -206,18 +206,18 @@ describe("User repository test", () => {
             expect(prisma.userSkill.create).toHaveBeenCalledWith({
                 data: {
                     userId: userIdMocked,
-                    skillName: mockedCreateSkillSchema.skill_name,
+                    skillName: mockedCreateSkillSchema.skillName,
                     proficiency: mockedCreateSkillSchema.proficiency,
-                    yearsExp: mockedCreateSkillSchema.years_exp
+                    yearsExp: mockedCreateSkillSchema.yearsExp
                 }
             })
         });
         it("should create a new skill and return the created skill", async () => {
             const mockedUserId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const mockedCreateSkillSchema: createSkillSchema = {
-                skill_name: "JavaScript",
+                skillName: "JavaScript",
                 proficiency: "expert",
-                years_exp: 5
+                yearsExp: 5
             };
             (prisma.userSkill.create as jest.Mock).mockResolvedValue(mockedReturnedSkill);
             const result = await UserRepository.createSkill("42b4cef5-8349-4786-bccf-a4ac3ad8da2e", mockedCreateSkillSchema);
@@ -226,9 +226,9 @@ describe("User repository test", () => {
             expect(prisma.userSkill.create).toHaveBeenCalledWith({
                 data: {
                     userId: mockedUserId,
-                    skillName: mockedCreateSkillSchema.skill_name,
+                    skillName: mockedCreateSkillSchema.skillName,
                     proficiency: mockedCreateSkillSchema.proficiency ?? "beginner",
-                    yearsExp: mockedCreateSkillSchema.years_exp ?? 0
+                    yearsExp: mockedCreateSkillSchema.yearsExp ?? 0
                 }
             });
         });
@@ -242,7 +242,7 @@ describe("User repository test", () => {
                 where: { id: mockedSkillId, userId: mockedUserId },
                 data: {
                     proficiency: mockedUpdateSkillSchema.proficiency,
-                    yearsExp: mockedUpdateSkillSchema.years_exp,
+                    yearsExp: mockedUpdateSkillSchema.yearsExp,
                 }
             });
         });
@@ -253,7 +253,7 @@ describe("User repository test", () => {
                 where: { id: mockedSkillId, userId: mockedUserId },
                 data: {
                     proficiency: mockedUpdateSkillSchema.proficiency,
-                    yearsExp: mockedUpdateSkillSchema.years_exp,
+                    yearsExp: mockedUpdateSkillSchema.yearsExp,
                 }
             });
         });
@@ -313,12 +313,12 @@ describe("User repository test", () => {
             expect(prisma.userExperience.create).toHaveBeenCalledWith({
                 data: {
                    userId: mockedUserId,
-                    jobTitle: mockedCreateExperienceSchema.job_title,
-                    companyName: mockedCreateExperienceSchema.company_name,
-                    startDate: mockedCreateExperienceSchema.start_date,
-                    endDate: mockedCreateExperienceSchema.end_date,
+                    jobTitle: mockedCreateExperienceSchema.jobTitle,
+                    companyName: mockedCreateExperienceSchema.companyName,
+                    startDate: mockedCreateExperienceSchema.startDate,
+                    endDate: mockedCreateExperienceSchema.endDate,
                     description: mockedCreateExperienceSchema.description,
-                    isCurrent: mockedCreateExperienceSchema.is_current ?? false
+                    isCurrent: mockedCreateExperienceSchema.isCurrent ?? false
                 }
             })
         });
@@ -331,11 +331,11 @@ describe("User repository test", () => {
             expect(prisma.userExperience.create).toHaveBeenCalledWith({
                 data: {
                     userId: mockedUserId,
-                    jobTitle: mockedCreateExperienceSchema.job_title,
-                    companyName: mockedCreateExperienceSchema.company_name,
-                    startDate: mockedCreateExperienceSchema.start_date,
-                    endDate: mockedCreateExperienceSchema.end_date,
-                    isCurrent: mockedCreateExperienceSchema.is_current,
+                    jobTitle: mockedCreateExperienceSchema.jobTitle,
+                    companyName: mockedCreateExperienceSchema.companyName,
+                    startDate: mockedCreateExperienceSchema.startDate,
+                    endDate: mockedCreateExperienceSchema.endDate,
+                    isCurrent: mockedCreateExperienceSchema.isCurrent,
                     description: mockedCreateExperienceSchema.description
                 }
             });
@@ -352,12 +352,12 @@ describe("User repository test", () => {
             expect(prisma.userExperience.update).toHaveBeenCalledWith({
                 where: { id: mockedExperienceId, userId: mockedUserId },
                 data: {
-                    jobTitle: mockedCreateExperienceSchema.job_title,
-                    companyName: mockedCreateExperienceSchema.company_name,
-                    startDate: mockedCreateExperienceSchema.start_date,
-                    endDate: mockedCreateExperienceSchema.end_date,
+                    jobTitle: mockedCreateExperienceSchema.jobTitle,
+                    companyName: mockedCreateExperienceSchema.companyName,
+                    startDate: mockedCreateExperienceSchema.startDate,
+                    endDate: mockedCreateExperienceSchema.endDate,
                     description: mockedCreateExperienceSchema.description,
-                    isCurrent: mockedCreateExperienceSchema.is_current ?? false
+                    isCurrent: mockedCreateExperienceSchema.isCurrent ?? false
                 }
             });
         });
@@ -367,12 +367,12 @@ describe("User repository test", () => {
             expect(prisma.userExperience.update).toHaveBeenCalledWith({
                 where: { id: mockedExperienceId, userId: mockedUserId },
                 data: {
-                    jobTitle: mockedCreateExperienceSchema.job_title,
-                    companyName: mockedCreateExperienceSchema.company_name,
-                    startDate: mockedCreateExperienceSchema.start_date,
-                    endDate: mockedCreateExperienceSchema.end_date,
+                    jobTitle: mockedCreateExperienceSchema.jobTitle,
+                    companyName: mockedCreateExperienceSchema.companyName,
+                    startDate: mockedCreateExperienceSchema.startDate,
+                    endDate: mockedCreateExperienceSchema.endDate,
                     description: mockedCreateExperienceSchema.description,
-                    isCurrent: mockedCreateExperienceSchema.is_current ?? false
+                    isCurrent: mockedCreateExperienceSchema.isCurrent ?? false
                 }
             });
         });

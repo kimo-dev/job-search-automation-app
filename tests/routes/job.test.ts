@@ -88,7 +88,7 @@ describe("GET /api/jobs/earch api endpoint test", () => {
         expect(response.status).toBe(200);
         expect(result.success).toBe(true);
         expect(result.message).toBe("Jobs retrieved successfully");
-        expect(result.jobs).toEqual(mockJobs);
+        expect(result.data).toEqual(mockJobs);
 
         expect(JobsService.search).toHaveBeenCalledWith(
             expect.objectContaining({

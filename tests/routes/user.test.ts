@@ -99,11 +99,11 @@ describe("testing user api endpoints", () => {
         updatedAt: new Date("2026-11-04T09:56:59.289Z")
     };
     const mockedvalidExperienceData = {
-        job_title: "Software Engineer",
-        company_name: "Test Company",
-        start_date: "2023-01-01",
-        end_date: "2026-01-01",
-        is_current: false,
+        jobTitle: "Software Engineer",
+        companyName: "Test Company",
+        startDate: "2023-01-01",
+        endDate: "2026-01-01",
+        isCurrent: false,
         description: "Working as a full stack developer"
     };
     const mockedSkillId = "607d7ba3-af5a-48a0-833b-d6f85cb83721";
@@ -118,13 +118,13 @@ describe("testing user api endpoints", () => {
         updatedAt: new Date("2026-10-19T21:08:33.671Z")
     };
     const mockedvalidSkillData = {
-        skill_name: "Javascript",
+        skillName: "Javascript",
         proficiency: "beginner",
-        years_exp: 3
+        yearsExp: 3
     };
     const mockedValidUpdateSkillData = {
         proficiency: "beginner",
-        years_exp: 3
+        yearsExp: 3
     }
     const createContext = <T extends string>(
         paramName: T,
@@ -194,7 +194,7 @@ describe("testing user api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("User profile retreived successfully");
-            expect(result.profile).toEqual(
+            expect(result.data).toEqual(
                 JSON.parse(JSON.stringify(mockedProfile))
             );
 
@@ -322,7 +322,7 @@ describe("testing user api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("User profile updated successfully");
-            expect(result.profile).toEqual(
+            expect(result.data).toEqual(
                 JSON.parse(JSON.stringify(mockedProfile))
             );
 
@@ -429,7 +429,7 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(true);
             expect(result.message).toBe("Experiences retrieved successfully");
 
-            expect(result.experiences).toEqual(
+            expect(result.data).toEqual(
                 JSON.parse(JSON.stringify([mockedExperience]))
             );
             expect(getAuthenticatedUser).toHaveBeenCalledTimes(1);
@@ -449,7 +449,7 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(true);
             expect(result.message).toBe("Experiences retrieved successfully");
 
-            expect(result.experiences).toEqual([]);
+            expect(result.data).toEqual([]);
             expect(getAuthenticatedUser).toHaveBeenCalledTimes(1);
             expect(UserService.getAllUsersExperiences).toHaveBeenCalledWith(mockedUser.userId);
         });
@@ -510,7 +510,7 @@ describe("testing user api endpoints", () => {
             const invalidData = {
                 job_title: "",
                 company_name: "",
-                is_current: "not-a-boolean"
+                isCurrent: "not-a-boolean"
             };
 
             const request = createRequest("/api/users/experience", "POST", invalidData);
@@ -546,8 +546,8 @@ describe("testing user api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedvalidExperienceData,
-                    start_date: new Date("2023-01-01"),
-                    end_date: new Date("2026-01-01")
+                    startDate: new Date("2023-01-01"),
+                    endDate: new Date("2026-01-01")
                 }
             );
         });
@@ -573,8 +573,8 @@ describe("testing user api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedvalidExperienceData,
-                    start_date: new Date("2023-01-01"),
-                    end_date: new Date("2026-01-01")
+                    startDate: new Date("2023-01-01"),
+                    endDate: new Date("2026-01-01")
                 }
             );
 
@@ -603,8 +603,8 @@ describe("testing user api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedvalidExperienceData,
-                    start_date: new Date("2023-01-01"),
-                    end_date: new Date("2026-01-01")
+                    startDate: new Date("2023-01-01"),
+                    endDate: new Date("2026-01-01")
                 }
             );
         });
@@ -670,8 +670,8 @@ describe("testing user api endpoints", () => {
                 mockedExperienceId,
                 {
                     ...mockedvalidExperienceData,
-                    start_date: new Date(mockedvalidExperienceData.start_date),
-                    end_date: new Date(mockedvalidExperienceData.end_date)
+                    startDate: new Date(mockedvalidExperienceData.startDate),
+                    endDate: new Date(mockedvalidExperienceData.endDate)
                 }
             );
         });
@@ -696,7 +696,7 @@ describe("testing user api endpoints", () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             const invalidExperience = {
                 job_title: "",
-                "is_current": "not boolean"
+                isCurrent: "not boolean"
             };
 
             const request = createRequest(
@@ -738,8 +738,8 @@ describe("testing user api endpoints", () => {
                 mockedExperienceId,
                 {
                     ...mockedvalidExperienceData,
-                    start_date: new Date(mockedvalidExperienceData.start_date),
-                    end_date: new Date(mockedvalidExperienceData.end_date)
+                    startDate: new Date(mockedvalidExperienceData.startDate),
+                    endDate: new Date(mockedvalidExperienceData.endDate)
                 }
             );
         });
@@ -768,8 +768,8 @@ describe("testing user api endpoints", () => {
                 mockedExperienceId,
                 {
                     ...mockedvalidExperienceData,
-                    start_date: new Date(mockedvalidExperienceData.start_date),
-                    end_date: new Date(mockedvalidExperienceData.end_date)
+                    startDate: new Date(mockedvalidExperienceData.startDate),
+                    endDate: new Date(mockedvalidExperienceData.endDate)
                 }
             );
         });
@@ -957,7 +957,7 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(true);
             expect(result.message).toBe("Skills retrieved successfully");
 
-            expect(result.skills).toEqual(
+            expect(result.data).toEqual(
                 JSON.parse(JSON.stringify([mockedskill]))
             );
             expect(getAuthenticatedUser).toHaveBeenCalledTimes(1);
@@ -977,7 +977,7 @@ describe("testing user api endpoints", () => {
             expect(result.success).toBe(true);
             expect(result.message).toBe("Skills retrieved successfully");
 
-            expect(result.skills).toEqual([]);
+            expect(result.data).toEqual([]);
             expect(getAuthenticatedUser).toHaveBeenCalledTimes(1);
             expect(UserService.getAllSkills).toHaveBeenCalledWith(mockedUser.userId);
         });
