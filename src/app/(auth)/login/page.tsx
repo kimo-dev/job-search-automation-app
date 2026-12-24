@@ -29,7 +29,7 @@ function LoginForm() {
             if (!result?.success || !result.user) {
                 throw new Error("The server returned an unexpected login response.");
             }
-            router.replace(safeRedirectPath(searchParams.get("next")) ?? "/profile/skills");
+            router.replace(safeRedirectPath(searchParams.get("next")) ?? "/dashboard");
             router.refresh();
         } catch (error) {
             if (error instanceof ApiError && error.status === 401) {

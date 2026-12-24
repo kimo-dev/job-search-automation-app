@@ -1,17 +1,14 @@
   import { Suspense, type ReactNode } from "react";
-  import { redirect } from "next/navigation";
-  import { GetPageUser } from "@/lib/auth";
   import { ProtectedNav } from "@/components/Nav";
+
+  export const instant = false;
 
   export async function ProtectedContent({
       children,
   }: {
       children: ReactNode;
   }) {
-    const user = await GetPageUser();
-    if(!user){
-      redirect("/login");
-    }
+    console.log("Protected Layout");
 
       return (
           <div className="min-h-dvh bg-slate-950 text-slate-100">
