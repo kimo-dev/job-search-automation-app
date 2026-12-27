@@ -46,7 +46,7 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
             }, { status: 400 });
         }
         const result = await UserService.uploadAndParse(file, user.userId);
-        return NextResponse.json({ success: true, result, message: "CV metadata retrieved"}, { status: 201 });
+        return NextResponse.json({ success: true, data: result, message: "CV metadata retrieved"}, { status: 201 });
     } catch (error) {
         if( error instanceof FileCleanupException){
             logger.error("CV processing failed and the uploaded file could not be deleted:", error);

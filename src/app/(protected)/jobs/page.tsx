@@ -36,7 +36,6 @@ function JobSearch() {
       setError("");
       try {
         const response = await apiRequest<SearchJobsResponse<SearchResponse>>(`/jobs/search?${params}`, { signal: controller.signal });
-        console.log("response", response);
         if (!controller.signal.aborted) setData(response.data ?? null);
       } catch (caught) {
         if (controller.signal.aborted) return;
@@ -108,9 +107,10 @@ function JobSearch() {
                 const params = new URLSearchParams(searchKey);
                 return (
                   <article key={job.id} className="rounded-xl border border-white/10 bg-slate-900 p-5">
-                    <Link href={`/jobs/${encodeURIComponent(job.id)}?${params}`} className="text-lg font-semibold text-white hover:text-indigo-300">
+                    {/* <Link href={`/jobs/${encodeURIComponent(job.id)}?${params}`} className="text-lg font-semibold text-white hover:text-indigo-300">
                       {job.job_title}
-                    </Link>
+                    </Link> */}
+                    <h3 className="text-lg font-semibold text-white hover:text-indigo-300">{job.job_title}</h3>
                     <p className="mt-1 text-slate-300">{job.company_name}</p>
                     <p className="mt-3 text-sm text-slate-400">
                       {[job.location, job.job_type, job.source].filter(Boolean).join(" · ")}

@@ -244,7 +244,7 @@ describe("testing user cv api endpoints", () => {
             expect(response.status).toBe(201);
             expect(result.success).toBe(true);
             expect(result.message).toBe("CV metadata retrieved");
-            expect(result.result).toEqual(mockedReturnedParsedData);
+            expect(result.data).toEqual(mockedReturnedParsedData);
             expect(UserService.uploadAndParse).toHaveBeenCalledWith(expect.any(File), mockedUser.userId)
 
         });

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { refreshToken, setTokenIntoCookie, verifiyToken } from "./lib/auth";
+import ms from "ms";
+import appconfig from "@/config";
+
 
 export async function proxy(request: NextRequest) {
     const accessToken = request.cookies.get("access_token")?.value;
@@ -25,8 +28,13 @@ export async function proxy(request: NextRequest) {
 
         const response = NextResponse.next();
 
-        setTokenIntoCookie(newAccessToken);
-
+        response.cookies.set("access_token", newAccessToken,
+            {
+                httpOnly: true,
+                secure: appconfig.isProduction,
+                maxAge: ms(appconfig.auth.tokenExpiration) / 1000,
+                path: '/'
+            });
         return response;
     } catch {
         return redirectToLogin(request);
@@ -49,5 +57,9 @@ function redirectToLogin(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ["/profile/:path*"],
+    matcher: ["/profile/:path*",
+        "/settings/:path*",
+        "/dashboard",
+        "/jobs"
+    ],
 };
