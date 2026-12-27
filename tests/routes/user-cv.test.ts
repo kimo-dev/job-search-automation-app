@@ -144,7 +144,7 @@ describe("testing user cv api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("CV metadata retrieved");
-            expect(result.userCV).toEqual(mockedReturnedUserCv);
+            expect(result.data).toEqual(mockedReturnedUserCv);
             expect(UserService.getUserCV).toHaveBeenCalledWith(mockedUser.userId);
         });
         it("should return 404 if the user cv does not exist", async () => {
@@ -244,7 +244,7 @@ describe("testing user cv api endpoints", () => {
             expect(response.status).toBe(201);
             expect(result.success).toBe(true);
             expect(result.message).toBe("CV metadata retrieved");
-            expect(result.result).toEqual(mockedReturnedParsedData);
+            expect(result.data).toEqual(mockedReturnedParsedData);
             expect(UserService.uploadAndParse).toHaveBeenCalledWith(expect.any(File), mockedUser.userId)
 
         });

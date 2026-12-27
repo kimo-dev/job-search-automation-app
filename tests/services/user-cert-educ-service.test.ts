@@ -42,17 +42,17 @@ describe("User service education and certification functions test", () => {
         };
     const mockedCreateUserEducationSchema : createUserEducationSchema = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: new Date("2018-05-20 00:00:00"),
+        gradDate: new Date("2018-05-20 00:00:00"),
     }
     const mockedUpdateUserEducationSchema : updateUserEducationSchema = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: new Date("2018-05-20 00:00:00"),
+        gradDate: new Date("2018-05-20 00:00:00"),
     }
 
 
@@ -69,14 +69,14 @@ describe("User service education and certification functions test", () => {
             updatedAt: new Date("2026-10-19 21:08:34.898")
         };
     const mockedCreateUserCertificationSchema : createUserCertificationsSchema = {
-        cert_name: "Certification1",
+        certName: "Certification1",
         issuer: "SE2",
-        issued_date: new Date("2026-11-04 00:00:00"),
+        issuedAt: new Date("2026-11-04 00:00:00"),
     }
     const mockedUpdateUserCertificationSchema : updateUserCertificationsSchema = {
-        cert_name: "Certification1",
+        certName: "Certification1",
         issuer: "SE2",
-        issued_date: new Date("2026-11-04 00:00:00"),
+        issuedAt: new Date("2026-11-04 00:00:00"),
     }
     beforeEach(() => {
         jest.clearAllMocks();

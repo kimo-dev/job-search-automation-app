@@ -66,24 +66,24 @@ describe("testing user education and certification api endpoints", () => {
     };
     const mockedCreateUserEducationSchema = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: "2018-05-20",
+        gradDate: "2018-05-20",
     }
     const mockedUpdateUserEducationSchema = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: "2018-05-20",
+        gradDate: "2018-05-20",
     }
     const mockedUpdateUserEducationSchemaAlreadyExist = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: "2018-05-20",
+        gradDate: "2018-05-20",
     }
     const mockedUserCertificationId = "0eeb9e9d-1750-4904-96b9-f3bbc1fddc34";
     const mockedUserCertification: UserCertification =
@@ -98,14 +98,14 @@ describe("testing user education and certification api endpoints", () => {
         updatedAt: new Date("2026-10-19 21:08:34.898")
     };
     const mockedCreateUserCertificationSchema = {
-        cert_name: "Certification1",
+        certName: "Certification1",
         issuer: "SE2",
-        issued_date: "2026-11-04",
+        issuedAt: "2026-11-04",
     }
     const mockedUpdateUserCertificationSchema = {
-        cert_name: "Certification1",
+        certName: "Certification1",
         issuer: "SE2",
-        issued_date: "2026-11-04",
+        issuedAt: "2026-11-04",
     }
     const createContext = <T extends string>(
         paramName: T,
@@ -163,7 +163,7 @@ describe("testing user education and certification api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("Education retrieved successfully");
-            expect(result.educations).toEqual(JSON.parse(JSON.stringify([mockedUserEducation])));
+            expect(result.data).toEqual(JSON.parse(JSON.stringify([mockedUserEducation])));
 
             expect(UserService.getAllUserEducations).toHaveBeenCalledWith(mockedUser.userId);
         });
@@ -178,7 +178,7 @@ describe("testing user education and certification api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("Education retrieved successfully");
-            expect(result.educations).toEqual(JSON.parse(JSON.stringify([])));
+            expect(result.data).toEqual(JSON.parse(JSON.stringify([])));
 
             expect(UserService.getAllUserEducations).toHaveBeenCalledWith(mockedUser.userId);
         });
@@ -270,7 +270,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedCreateUserEducationSchema,
-                    grad_date: new Date("2018-05-20"),
+                    gradDate: new Date("2018-05-20"),
                 }
             );
         });
@@ -296,7 +296,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedCreateUserEducationSchema,
-                    grad_date: new Date("2018-05-20"),
+                    gradDate: new Date("2018-05-20"),
                 }
             );
 
@@ -324,7 +324,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedCreateUserEducationSchema,
-                    grad_date: new Date("2018-05-20"),
+                    gradDate: new Date("2018-05-20"),
                 }
             );
         });
@@ -383,7 +383,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserEducationId,
                 {
                     ...mockedUpdateUserEducationSchema,
-                    grad_date: new Date(mockedUpdateUserEducationSchema.grad_date),
+                    gradDate: new Date(mockedUpdateUserEducationSchema.gradDate),
                 }
             );
         });
@@ -451,7 +451,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserEducationId,
                 {
                     ...mockedUpdateUserEducationSchema,
-                    grad_date: new Date(mockedUpdateUserEducationSchema.grad_date),
+                    gradDate: new Date(mockedUpdateUserEducationSchema.gradDate),
                 }
             );
         });
@@ -478,7 +478,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserEducationId,
                 {
                     ...mockedUpdateUserEducationSchema,
-                    grad_date: new Date(mockedUpdateUserEducationSchemaAlreadyExist.grad_date),
+                    gradDate: new Date(mockedUpdateUserEducationSchemaAlreadyExist.gradDate),
                 }
             );
         });
@@ -507,7 +507,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserEducationId,
                 {
                     ...mockedUpdateUserEducationSchema,
-                    grad_date: new Date(mockedUpdateUserEducationSchema.grad_date),
+                    gradDate: new Date(mockedUpdateUserEducationSchema.gradDate),
                 }
             );
         });
@@ -682,7 +682,7 @@ describe("testing user education and certification api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("Certifications retrieved successfully");
-            expect(result.certifications).toEqual(JSON.parse(JSON.stringify([mockedUserCertification])));
+            expect(result.data).toEqual(JSON.parse(JSON.stringify([mockedUserCertification])));
 
             expect(UserService.getAllUserCertifications).toHaveBeenCalledWith(mockedUser.userId);
         });
@@ -697,7 +697,7 @@ describe("testing user education and certification api endpoints", () => {
             expect(response.status).toBe(200);
             expect(result.success).toBe(true);
             expect(result.message).toBe("Certifications retrieved successfully");
-            expect(result.certifications).toEqual(JSON.parse(JSON.stringify([])));
+            expect(result.data).toEqual(JSON.parse(JSON.stringify([])));
 
             expect(UserService.getAllUserCertifications).toHaveBeenCalledWith(mockedUser.userId);
         });
@@ -751,9 +751,9 @@ describe("testing user education and certification api endpoints", () => {
         it("should return 400 if the request body is invalid", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             const invalidData = {
-                cert_name: "Master of Science",
+                certName: "Master of Science",
                 issuer: "",
-                issued_date: "",
+                issuedAt: "",
             };
 
             const request = createRequest("/api/users/certifications", "POST", invalidData);
@@ -789,7 +789,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedCreateUserCertificationSchema,
-                    issued_date: new Date("2026-11-04"),
+                    issuedAt: new Date("2026-11-04"),
                 }
             );
         });
@@ -815,7 +815,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedCreateUserCertificationSchema,
-                    issued_date: new Date("2026-11-04"),
+                    issuedAt: new Date("2026-11-04"),
                 }
             );
 
@@ -843,7 +843,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUser.userId,
                 {
                     ...mockedCreateUserCertificationSchema,
-                    issued_date: new Date("2026-11-04"),
+                    issuedAt: new Date("2026-11-04"),
                 }
             );
         });
@@ -902,7 +902,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserCertificationId,
                 {
                     ...mockedUpdateUserCertificationSchema,
-                    issued_date: new Date(mockedUpdateUserCertificationSchema.issued_date),
+                    issuedAt: new Date(mockedUpdateUserCertificationSchema.issuedAt),
                 }
             );
         });
@@ -926,9 +926,9 @@ describe("testing user education and certification api endpoints", () => {
         it("should return 400 if the request body is invalid", async () => {
             (getAuthenticatedUser as jest.Mock).mockResolvedValue(mockedUser);
             const invalidCertificaiton = {
-                cert_name: "",
+                certName: "",
                 issuer: "SE2",
-                issued_date: ""
+                issuedAt: ""
             };
 
             const request = createRequest(
@@ -970,7 +970,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserCertificationId,
                 {
                     ...mockedUpdateUserCertificationSchema,
-                    issued_date: new Date(mockedUpdateUserCertificationSchema.issued_date),
+                    issuedAt: new Date(mockedUpdateUserCertificationSchema.issuedAt),
                 }
             );
         });
@@ -998,7 +998,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserCertificationId,
                 {
                     ...mockedUpdateUserCertificationSchema,
-                    issued_date: new Date(mockedUpdateUserCertificationSchema.issued_date),
+                    issuedAt: new Date(mockedUpdateUserCertificationSchema.issuedAt),
                 }
             );
         });
@@ -1027,7 +1027,7 @@ describe("testing user education and certification api endpoints", () => {
                 mockedUserCertificationId,
                 {
                     ...mockedUpdateUserCertificationSchema,
-                    issued_date: new Date(mockedUpdateUserCertificationSchema.issued_date),
+                    issuedAt: new Date(mockedUpdateUserCertificationSchema.issuedAt),
                 }
             );
         });

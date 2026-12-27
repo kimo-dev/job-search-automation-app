@@ -11,7 +11,7 @@ export default {
     auth: {
         secretKey: (process.env.JWT_SECRET_KEY) as StringValue,
         tokenExpiration: (process.env.TOKEN_EXPIRATION || "15m") as StringValue, 
-        refreshTokenExpiration: (process.env.REFRESH_TOKEN_EXPIRATION || "15m") as StringValue, 
+        refreshTokenExpiration: (process.env.REFRESH_TOKEN_EXPIRATION || "7d") as StringValue, 
     },
     APIFY_TOKEN: process.env.APIFY_TOKEN,
     APIFY_LINKEDIN_ACTOR_ID: process.env.APIFY_LINKEDIN_ACTOR_ID || "piotrv1001/linkedin-jobs-search-scraper"

@@ -13,7 +13,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
     try {
         const userCV = await UserService.getUserCV(user.userId);
 
-        return NextResponse.json({ success: true, userCV, message: "CV metadata retrieved" }, { status: 200 });
+        return NextResponse.json({ success: true, data: userCV, message: "CV metadata retrieved" }, { status: 200 });
     } catch (error: any) {
         if(error instanceof NotFoundException){
             logger.warn("Attempted to fetch CV metadata for a user without a CV:", error.message);
@@ -46,7 +46,7 @@ export const POST = IsAuthenticated(async (req: NextRequest, user) => {
             }, { status: 400 });
         }
         const result = await UserService.uploadAndParse(file, user.userId);
-        return NextResponse.json({ success: true, result, message: "CV metadata retrieved"}, { status: 201 });
+        return NextResponse.json({ success: true, data: result, message: "CV metadata retrieved"}, { status: 201 });
     } catch (error) {
         if( error instanceof FileCleanupException){
             logger.error("CV processing failed and the uploaded file could not be deleted:", error);

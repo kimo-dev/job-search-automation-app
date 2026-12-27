@@ -42,17 +42,17 @@ describe("User repository - Education and certification test", () => {
     }
     const mockedCreateUserEducationSchema : createUserEducationSchema = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: new Date("2018-05-20 00:00:00"),
+        gradDate: new Date("2018-05-20 00:00:00"),
     }
     const mockedUpdateUserEducationSchema : updateUserEducationSchema = {
         degree: "Master of Science",
-        field_of_study: "Computer Science",
+        fieldOfStudy: "Computer Science",
         institution: "University of Washington",
         description: "Distributed systems concentration.",
-        grad_date: new Date("2018-05-20 00:00:00"),
+        gradDate: new Date("2018-05-20 00:00:00"),
     }
     const mockedUserCertification : UserCertification = {
         id: mockedUserCertificationId,
@@ -65,14 +65,14 @@ describe("User repository - Education and certification test", () => {
         updatedAt: new Date("2026-10-19 21:08:34.898")
     }
     const mockedCreateUserCertificationSchema : createUserCertificationsSchema = {
-        cert_name: "Certification1",
+        certName: "Certification1",
         issuer: "SE2",
-        issued_date: new Date("2026-11-03 00:00:00"),
+        issuedAt: new Date("2026-11-03 00:00:00"),
     }
     const mockedUpdateUserCertificationSchema : updateUserCertificationsSchema = {
-        cert_name: "Certification1",
+        certName: "Certification1",
         issuer: "SE2",
-        issued_date: new Date("2026-11-03 00:00:00"),
+        issuedAt: new Date("2026-11-03 00:00:00"),
     }
 
 
@@ -98,10 +98,10 @@ describe("User repository - Education and certification test", () => {
                 data: {
                     userId: mockedUserId,
                     degree: mockedCreateUserEducationSchema.degree,
-                    fieldOfStudy: mockedCreateUserEducationSchema.field_of_study,
+                    fieldOfStudy: mockedCreateUserEducationSchema.fieldOfStudy,
                     institution: mockedCreateUserEducationSchema.institution,
                     description: mockedCreateUserEducationSchema.description,
-                    gradDate: mockedCreateUserEducationSchema.grad_date
+                    gradDate: mockedCreateUserEducationSchema.gradDate
                 }
             });
             expect(result).toEqual(mockedUserEducation);
@@ -121,10 +121,10 @@ describe("User repository - Education and certification test", () => {
                 data: {
                     userId: mockedUserId,
                     degree: mockedCreateUserEducationSchema.degree,
-                    fieldOfStudy: mockedCreateUserEducationSchema.field_of_study,
+                    fieldOfStudy: mockedCreateUserEducationSchema.fieldOfStudy,
                     institution: mockedCreateUserEducationSchema.institution,
                     description: mockedCreateUserEducationSchema.description,
-                    gradDate: mockedCreateUserEducationSchema.grad_date
+                    gradDate: mockedCreateUserEducationSchema.gradDate
                 }
             });
 
@@ -137,10 +137,10 @@ describe("User repository - Education and certification test", () => {
                 where: { id: mockedUserEducationId, userId: mockedUserId  },
                 data: {
                     degree: mockedUpdateUserEducationSchema.degree,
-                    fieldOfStudy: mockedUpdateUserEducationSchema.field_of_study,
+                    fieldOfStudy: mockedUpdateUserEducationSchema.fieldOfStudy,
                     institution: mockedUpdateUserEducationSchema.institution,
                     description: mockedUpdateUserEducationSchema.description,
-                    gradDate: mockedUpdateUserEducationSchema.grad_date
+                    gradDate: mockedUpdateUserEducationSchema.gradDate
                 }
             });
             expect(result).toEqual(mockedUserEducation);
@@ -160,10 +160,10 @@ describe("User repository - Education and certification test", () => {
                 where: { id: mockedUserEducationId, userId: mockedUserId  },
                 data: {
                     degree: mockedUpdateUserEducationSchema.degree,
-                    fieldOfStudy: mockedUpdateUserEducationSchema.field_of_study,
+                    fieldOfStudy: mockedUpdateUserEducationSchema.fieldOfStudy,
                     institution: mockedUpdateUserEducationSchema.institution,
                     description: mockedUpdateUserEducationSchema.description,
-                    gradDate: mockedUpdateUserEducationSchema.grad_date
+                    gradDate: mockedUpdateUserEducationSchema.gradDate
                 }
             });
         });
@@ -182,10 +182,10 @@ describe("User repository - Education and certification test", () => {
                 where: { id: mockedUserEducationId, userId: mockedUserId  },
                 data: {
                     degree: mockedUpdateUserEducationSchema.degree,
-                    fieldOfStudy: mockedUpdateUserEducationSchema.field_of_study,
+                    fieldOfStudy: mockedUpdateUserEducationSchema.fieldOfStudy,
                     institution: mockedUpdateUserEducationSchema.institution,
                     description: mockedUpdateUserEducationSchema.description,
-                    gradDate: mockedUpdateUserEducationSchema.grad_date
+                    gradDate: mockedUpdateUserEducationSchema.gradDate
                 }
             });
         });
@@ -229,9 +229,9 @@ describe("User repository - Education and certification test", () => {
             expect(prisma.userCertification.create).toHaveBeenCalledWith({
                 data: {
                     userId: mockedUserId,
-                    certName: mockedCreateUserCertificationSchema.cert_name,
+                    certName: mockedCreateUserCertificationSchema.certName,
                     issuer: mockedCreateUserCertificationSchema.issuer,
-                    issuedAt: mockedCreateUserCertificationSchema.issued_date
+                    issuedAt: mockedCreateUserCertificationSchema.issuedAt
                 }
             });
             expect(result).toEqual(mockedUserCertification);
@@ -250,9 +250,9 @@ describe("User repository - Education and certification test", () => {
             expect(prisma.userCertification.create).toHaveBeenCalledWith({
                 data: {
                     userId: mockedUserId,
-                    certName: mockedCreateUserCertificationSchema.cert_name,
+                    certName: mockedCreateUserCertificationSchema.certName,
                     issuer: mockedCreateUserCertificationSchema.issuer,
-                    issuedAt: mockedCreateUserCertificationSchema.issued_date
+                    issuedAt: mockedCreateUserCertificationSchema.issuedAt
                 }
             });
 
@@ -264,9 +264,9 @@ describe("User repository - Education and certification test", () => {
             expect(prisma.userCertification.update).toHaveBeenCalledWith({
                 where: { id: mockedUserCertificationId, userId: mockedUserId  },
                 data: {
-                    certName: mockedUpdateUserCertificationSchema.cert_name,
+                    certName: mockedUpdateUserCertificationSchema.certName,
                     issuer: mockedUpdateUserCertificationSchema.issuer,
-                    issuedAt: mockedUpdateUserCertificationSchema.issued_date
+                    issuedAt: mockedUpdateUserCertificationSchema.issuedAt
             }});
             expect(result).toEqual(mockedUserCertification);
         });
@@ -284,9 +284,9 @@ describe("User repository - Education and certification test", () => {
             expect(prisma.userCertification.update).toHaveBeenCalledWith({
                 where: { id: mockedUserCertificationId, userId: mockedUserId  },
                 data: {
-                    certName: mockedUpdateUserCertificationSchema.cert_name,
+                    certName: mockedUpdateUserCertificationSchema.certName,
                     issuer: mockedUpdateUserCertificationSchema.issuer,
-                    issuedAt: mockedUpdateUserCertificationSchema.issued_date
+                    issuedAt: mockedUpdateUserCertificationSchema.issuedAt
                 }
             });
         });
@@ -304,9 +304,9 @@ describe("User repository - Education and certification test", () => {
             expect(prisma.userCertification.update).toHaveBeenCalledWith({
                 where: { id: mockedUserCertificationId, userId: mockedUserId  },
                 data: {
-                    certName: mockedUpdateUserCertificationSchema.cert_name,
+                    certName: mockedUpdateUserCertificationSchema.certName,
                     issuer: mockedUpdateUserCertificationSchema.issuer,
-                    issuedAt: mockedUpdateUserCertificationSchema.issued_date
+                    issuedAt: mockedUpdateUserCertificationSchema.issuedAt
                 }
             });
         });

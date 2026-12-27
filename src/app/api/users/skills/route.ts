@@ -10,7 +10,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
     try {
         const skills = await UserService.getAllSkills(user.userId);
 
-        return NextResponse.json({ success: true, skills, message: "Skills retrieved successfully" }, { status: 200 });
+        return NextResponse.json({ success: true, data: skills, message: "Skills retrieved successfully" }, { status: 200 });
     } catch (error: any) {
         logger.error("Error occurred while fetching user skills:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the skills!" }, { status: 500 });

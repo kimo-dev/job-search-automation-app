@@ -10,7 +10,7 @@ export const GET = IsAuthenticated(async (_req: NextRequest, user) => {
     try {
         const experiences = await UserService.getAllUsersExperiences(user.userId);
 
-        return NextResponse.json({ success: true, experiences, message: "Experiences retrieved successfully" }, { status: 200 });
+        return NextResponse.json({ success: true, data: experiences, message: "Experiences retrieved successfully" }, { status: 200 });
     } catch (error: any) {
         logger.error("Error occurred while fetching user experiences:", error);
         return NextResponse.json({ success: false, error: "Something went wrong. Failed to get the user Experiences!" }, { status: 500 });

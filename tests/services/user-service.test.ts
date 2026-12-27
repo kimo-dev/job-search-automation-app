@@ -119,9 +119,9 @@ describe("user service test", () => {
         it("should call UserRepository.createSkill and return the created skill", async () => {
             const mockedUserId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const createSkillMockedData: createSkillSchema = {
-                skill_name: "JavaScript",
+                skillName: "JavaScript",
                 proficiency: "advanced",
-                years_exp: 5
+                yearsExp: 5
             }
             const mockedReturnSkill = {
                 id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
@@ -149,7 +149,7 @@ describe("user service test", () => {
             const mockedSkillId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const updateSkillMockedData: updateSkillSchema = {
                 proficiency: "advanced",
-                years_exp: 5
+                yearsExp: 5
             };
             const mockedUpdatedSkill = {
                 id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
@@ -207,12 +207,12 @@ describe("user service test", () => {
         it("should call UserRepository.createUserExperience and return the created user experience", async () => {
             const mockedUserId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const createExperienceMockedData : createUserExperienceSchema = {
-                job_title: "Software Engineer",
-                company_name: "Tech Corp",
+                jobTitle: "Software Engineer",
+                companyName: "Tech Corp",
                 description: "Developed web applications using JavaScript and React.",
-                start_date: new Date("2020-01-01"),
-                end_date: new Date("2023-01-01"),
-                is_current: false,
+                startDate: new Date("2020-01-01"),
+                endDate: new Date("2023-01-01"),
+                isCurrent: false,
             };
             const mockedCreatedExperience = {
                 id: "42b4cef5-8349-4786-bccf-a4ac3ad8da2e",
@@ -239,12 +239,12 @@ describe("user service test", () => {
             const mockedUserId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const mockedExperienceId = "42b4cef5-8349-4786-bccf-a4ac3ad8da2e";
             const updateExperienceMockedData : updateUserExperienceSchema = {
-                job_title: "Senior Software Engineer",
-                company_name: "Tech Corp",
+                jobTitle: "Senior Software Engineer",
+                companyName: "Tech Corp",
                 description: "Led development of web applications using JavaScript and React.",
-                start_date: new Date("2020-01-01"),
-                end_date: new Date("2023-01-01"),
-                is_current: false,
+                startDate: new Date("2020-01-01"),
+                endDate: new Date("2023-01-01"),
+                isCurrent: false,
             };
 
             const mockedUpdatedExperience = {

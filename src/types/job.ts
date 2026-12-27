@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const jobSearchQuerySchema = z.object({
-  query: z.string().trim().min(1, "query is required"),
+  query: z.string({ error: "query is required" }).trim().min(1, "query is required"),
   location: z.string().trim().optional(),
   job_type: z
     .enum(["full-time", "part-time", "contract", "internship"])
