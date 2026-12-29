@@ -91,7 +91,7 @@ export default function CvPage() {
           <button disabled={busy || !file} className="mt-5 rounded-lg bg-indigo-500 px-5 py-3 font-semibold text-white disabled:opacity-60">{busy ? "Uploading…" : "Upload CV"}</button>
         </form>
       )}
-      {parsed && <section className="mt-6 rounded-xl border border-white/10 bg-slate-900 p-5"><h2 className="font-medium text-white">Parsed suggestions</h2>{parsed.skills?.length ? <p className="mt-2 text-sm text-slate-300">Skills: {parsed.skills.join(", ")}</p> : null}</section>}
+      {parsed && <section className="mt-6 rounded-xl border border-white/10 bg-slate-900 p-5"><h2 className="font-medium text-white">Parsed suggestions</h2>{parsed.skills?.length ? <p className="mt-2 text-sm text-slate-300">Skills: {parsed.skills.map(skill => skill.skill_name).join(", ")}</p> : null}</section>}
     </main>
   );
 }
