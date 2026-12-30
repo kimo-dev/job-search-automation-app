@@ -1,5 +1,14 @@
 
 services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    env_file:
+      - .env
+    profiles:
+      - test
   migrate:
     build:
       context: .

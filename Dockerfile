@@ -8,6 +8,13 @@ RUN apt-get update && apt-get install -y openssl \
 COPY package.json package-lock.json ./
 RUN npm ci
 
+FROM deps AS test
+
+COPY . .
+
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npx prisma generate
+
+CMD ["npm", "run", "test"]
 
 FROM node:22-bookworm-slim AS build
 
