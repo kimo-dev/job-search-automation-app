@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build production image
+    runs-on:  ubuntu-latest
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4 # Fetches the latest code from github
+      
+      - name: Build production image
+        run:  docker build --target runner --tag job-search:test .
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build test image
+        run: docker build --target test --tag job-search:test .
+
+      - name: Run tests
+        run: docker run --rm job-search:test

@@ -8,7 +8,6 @@
   }: {
       children: ReactNode;
   }) {
-    console.log("Protected Layout");
 
       return (
           <div className="min-h-dvh bg-slate-950 text-slate-100">

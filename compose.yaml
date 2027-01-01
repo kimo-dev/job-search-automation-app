@@ -1,0 +1,53 @@
+
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    env_file:
+      - .env
+    profiles:
+      - test
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrate
+
+    env_file:
+      - .env
+
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+
+    container_name: job-search-app
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      UPLOAD_DIR: /app/storage/pdfs
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - pdf_storage:/app/storage
+
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pdf_storage:
